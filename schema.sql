@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS players (name TEXT PRIMARY KEY, salt TEXT NOT NULL, digest TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, name TEXT NOT NULL REFERENCES players(name), expires INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS expires_at ON sessions(expires);
+CREATE TABLE IF NOT EXISTS journeys (name TEXT REFERENCES players(name), game TEXT, state TEXT NOT NULL, PRIMARY KEY(name,game));
