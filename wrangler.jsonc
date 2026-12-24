@@ -6,6 +6,7 @@
  "workers_dev":true,
  "routes":[{"pattern":"fieldlingo.jothable.online","custom_domain":true}],
  "assets":{"binding":"ASSETS"},
+ "services":[{"binding":"ACCOUNTS","service":"nocative","entrypoint":"Accounts"}],
  "d1_databases":[{"binding":"DB","database_name":"fieldlingo-db","database_id":"41039301-ef34-4884-bca0-79acba3b9cd4"}],
  "ratelimits":[{"name":"LIMITER","namespace_id":"1871","simple":{"limit":20,"period":60}}]
 }

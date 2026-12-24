@@ -31,7 +31,7 @@
 		pending,
 		timer;
 	let clean = $derived(name.trim().toLowerCase()),
-		score = $derived(strength(pwd, clean));
+		score = $derived(strength(pwd));
 	async function api(action, data = {}) {
 		const response = await fetch('/api', {
 			method: 'POST',
@@ -46,7 +46,7 @@
 	$effect(() => {
 		const value = clean;
 		availability = '';
-		if (auth !== 'signup' || !valid(value)) return;
+		if (!auth || !valid(value)) return;
 		let live = true;
 		availability = 'Checking…';
 		const delay = setTimeout(async () => {
@@ -296,6 +296,7 @@
 				bind:value={name}
 			/>
 		</label>
+		{#if auth === 'signup'}<p>Signing up creates accounts on Fieldlingo, Neu and Jothable with the same username and password. Paid plans are separate.</p>{:else}<p aria-live="polite">{availability==='Taken'?'Username registered':availability==='Available'?'Username not found':availability}</p>{/if}
 		{#if auth === 'signup'}<p aria-live="polite">
 				{valid(clean) ? availability : '3–24 letters, numbers or underscores'}
 			</p>{/if}
@@ -311,9 +312,9 @@
 		{#if auth === 'signup'}<meter min="0" max="2" value={score}></meter>
 			<p aria-live="polite">
 				{[
-					'Use 12+ characters with variety. Avoid your name and common sequences.',
-					'Good · 16 characters is even better.',
-					'Strong'
+					'Use 6+ characters including a digit (max 72 bytes).',
+					'Meets minimum · a longer password is safer.',
+					'Longer password'
 				][score]}
 			</p>{/if}
 		{#if error}<p role="alert">{error}</p>{/if}

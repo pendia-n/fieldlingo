@@ -35,23 +35,17 @@ export async function POST({ request, cookies, url }) {
 		)
 			return fail('Please wait a minute and try again.', 429);
 		const player = await query('SELECT salt,digest FROM players WHERE name=?', name).first();
-		if (action === 'available') return reply({ available: !player });
-		if (typeof pwd !== 'string' || pwd.length > 128) return fail('Invalid password');
-		if (action === 'signup') {
-			if (!strength(pwd, name)) return fail('Choose a longer, less predictable password.');
-			const salt = random(),
-				digest = derive(pwd, salt).toString('hex');
-			const { meta } = await query(
-				'INSERT OR IGNORE INTO players VALUES(?,?,?)',
-				name,
-				salt,
-				digest
-			).run();
-			if (!meta.changes) return fail('That username is taken.', 409);
-		} else {
-			const candidate = derive(pwd, player?.salt || random());
-			if (!player || !timingSafeEqual(candidate, Buffer.from(player.digest, 'hex')))
-				return fail('Incorrect username or password.', 401);
+		if (action === 'available') return reply({available:await env.ACCOUNTS.available(name)});
+		if(typeof pwd !== 'string'||pwd.length>256)return fail('Invalid password');
+		if(action==='signup'){
+			if(!strength(pwd,name))return fail('Use 6+ characters including a digit (maximum 72 bytes).');
+			const result=await env.ACCOUNTS.register(name,pwd);
+			if(!result.id)return fail(result.error,409);
+		}else{
+			const ok=player && (player.salt.startsWith('j:')
+				? await env.ACCOUNTS.authenticate(name,pwd,player.salt)
+				: timingSafeEqual(derive(pwd,player.salt), Buffer.from(player.digest,'hex')));
+			if(!ok)return fail('Incorrect username or password.',401);
 		}
 		const token = random(),
 			maxAge = 2592000;
