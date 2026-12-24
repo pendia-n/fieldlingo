@@ -1,4 +1,6 @@
 <script>
+ import {choices} from "../choices";
+ function suggestions(node){return {destroy:choices(node)}}
 	import { onMount, tick } from 'svelte';
 	import { valid, strength } from '#lib/rules';
 	const games = [
@@ -240,9 +242,9 @@
 			<img alt="" src="/fieldlingo.svg" />Fieldlingo
 			<nav>
 				{#if user}<span>{user}</span><button onclick={logout}>Sign out</button>{:else}
-					<button onclick={() => open('login')}>Sign in</button><button
+					<button disabled={!ready} onclick={() => open('login')}>Sign in</button><button
 						class="ink"
-						onclick={() => open('signup')}
+						disabled={!ready} onclick={() => open('signup')}
 					>
 						Join free
 					</button>{/if}
@@ -286,6 +288,7 @@
 >
 	<form onsubmit={account}>
 		<button type="button" class="close" aria-label="Close" onclick={() => dialog.close()}>×</button>
+		{#if auth === "login"}<div use:suggestions></div>{/if}
 		<h2>{auth === 'signup' ? 'Join Fieldlingo' : 'Welcome back'}</h2>
 		<label>
 			Username<input

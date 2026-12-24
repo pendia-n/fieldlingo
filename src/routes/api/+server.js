@@ -1,3 +1,4 @@
+import {lifetime} from '#lib/handoff';
 import { env } from 'cloudflare:workers';
 import { json } from '@sveltejs/kit';
 import { pbkdf2Sync, randomBytes, timingSafeEqual, createHash } from 'node:crypto';
@@ -22,8 +23,10 @@ export async function POST({ request, cookies, url }) {
 		now = Date.now(),
 		sid = hash(cookies.get('fl_session') || '');
 	const query = (sql, ...args) => DB.prepare(sql).bind(...args);
-	if (['available', 'signup', 'login'].includes(action)) {
-		const name = String(b.name || '')
+	if (['available', 'signup', 'login','continue'].includes(action)) {
+		const linked=action==='continue'?await env.ACCOUNTS.redeem(b.code,url.origin):null;
+		if(action==='continue'&&!linked)return fail('Expired sign-in.',401);
+		const name = String(linked?.username || b.name || '')
 				.trim()
 				.toLowerCase(),
 			pwd = b.password;
@@ -36,8 +39,8 @@ export async function POST({ request, cookies, url }) {
 			return fail('Please wait a minute and try again.', 429);
 		const player = await query('SELECT salt,digest FROM players WHERE name=?', name).first();
 		if (action === 'available') return reply({available:await env.ACCOUNTS.available(name)});
-		if(typeof pwd !== 'string'||pwd.length>256)return fail('Invalid password');
-		if(action==='signup'){
+		if(!linked && (typeof pwd !== 'string'||pwd.length>256))return fail('Invalid password');
+		if(linked){if(player?.salt!=='j:'+linked.id)return fail('Account not linked.',403)}else if(action==='signup'){
 			if(!strength(pwd,name))return fail('Use 6+ characters including a digit (maximum 72 bytes).');
 			const result=await env.ACCOUNTS.register(name,pwd);
 			if(!result.id)return fail(result.error,409);
@@ -48,7 +51,7 @@ export async function POST({ request, cookies, url }) {
 			if(!ok)return fail('Incorrect username or password.',401);
 		}
 		const token = random(),
-			maxAge = 2592000;
+			maxAge = lifetime();
 		await DB.batch([
 			query('DELETE FROM sessions WHERE expires<=? OR id=?', now, sid),
 			query('INSERT INTO sessions VALUES(?,?,?)', hash(token), name, now + maxAge * 1000)
