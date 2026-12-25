@@ -32,8 +32,12 @@
   const buttons=[];
   if(page+1<chapters.length)buttons.push(['Earlier chapter',()=>journal(page+1)]);
   if(page)buttons.push(['Later chapter',()=>journal(page-1)]);
-  buttons.push(['Story so far',story],['Back to the trail',hide]);
+  buttons.push(['My notes',notes],['Story so far',story],['Back to the trail',hide]);
   panel('Fieldbook',cards.join('')||para('Solved cases appear here.'),buttons,n===undefined?'Field notes':'Chapter '+(n+1));
+ }
+ function notes(){
+  panel('My notes','<textarea aria-label="Personal notes" id="journalText" rows="6" maxlength="2000" style="width:95%"></textarea>',[['Save notes',()=>request('note',{text:byId('journalText').value})],['Back',()=>journal()]]);
+  const input=byId('journalText');input.value=state.note||'';input.onkeydown=e=>e.stopPropagation();input.focus()
  }
  function guideCase(){
   if(!state.task)return pause();
@@ -80,7 +84,7 @@
    let before=state?.unlocked.length||0;
    state=result;
    populate();
-   if(action==='finish')return exhibit();
+   if(action==='finish')return exhibit();if(action==='note')return journal();
    if(state.feedback){
     const f=state.feedback;
     const buttons=[[state.task?'Follow the next clue':'Visit the desk',()=>go(focus)]];

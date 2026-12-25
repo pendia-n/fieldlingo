@@ -41,7 +41,10 @@ export async function play(env, name, sid, b, inventory = catalog.cases, now = D
 	const rows = timeline(game, inventory[game]);
 	if (row?.active_session && row.active_session !== sid && now - row.touched < 90000)
 		throw Error('Another device has an active journey. Close it and wait 90 seconds.');
-	if (action === 'activate') activate(profile, game, access, b.replace, b.expectedRun);
+	if (action === 'activate') {
+		activate(profile, game, access, b.replace, b.expectedRun);
+		if (access.plan !== 'free') for (const run of Object.values(profile.runs)) run.protected = true;
+	}
 	const run = profile.runs[game];
 	if (!run || !allowed(profile, game, access)) throw Error('Select this campaign first.');
 	if (!run.ids) run.ids = rows.map((c) => c.id);
@@ -51,6 +54,8 @@ export async function play(env, name, sid, b, inventory = catalog.cases, now = D
 	const current = offer(profile, game, access, day);
 	if (action === 'answer') {
 		const prior = run.history.find((h) => h.appearance === b.appearance);
+		if (run.waiting?.appearance === b.appearance)
+			return play(env, name, sid, { game, action: 'journey' }, inventory, now);
 		if (run.waiting) throw Error('Evidence is being reviewed.');
 		if (!prior && (!current || current.appearance !== b.appearance))
 			throw Error('This case is closed. Refresh the trail.');
@@ -91,9 +96,12 @@ export async function play(env, name, sid, b, inventory = catalog.cases, now = D
 			delete run.waiting;
 		}
 	}
+	if (action === 'leave' && run.success > 0)
+		profile.events.pauses = (profile.events.pauses || 0) + 1;
 	const { unlocked, ending } = chapterMap(run, rows);
 	if (action === 'finish') {
 		if (!ending) throw Error('Finish every chapter first.');
+		if (!run.exhibited) profile.events.exhibits = (profile.events.exhibits || 0) + 1;
 		run.exhibited = true;
 	}
 	if (action === 'note') {
@@ -103,6 +111,10 @@ export async function play(env, name, sid, b, inventory = catalog.cases, now = D
 	}
 	const next = run.waiting ? null : offer(profile, game, access, day);
 	let task = null;
+	if (next && action !== 'leave' && run.shown !== next.appearance) {
+		run.shown = next.appearance;
+		profile.events.shown = (profile.events.shown || 0) + 1;
+	}
 	if (next) {
 		const c = rows[next.index];
 		task = {

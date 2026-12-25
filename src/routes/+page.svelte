@@ -3,9 +3,29 @@
 	let atlas = $state(null),
 		campaign = $state(false),
 		replacement = $state(null);
+	let progress = $state({});
+	async function readProgress() {
+		const local = {};
+		const who = user;
+		if (who) {
+			const { summaries } = await api('summaries', { name: who });
+			if (user === who) progress = summaries;
+		} else {
+			for (const [id] of games) {
+				try {
+					const item = JSON.parse(localStorage.getItem('fl:~:' + id));
+					if (item) local[id] = { solved: item.done.length, chapter: item.ch + 1 };
+				} catch {
+					/* Empty or unavailable local storage. */
+				}
+			}
+			progress = local;
+		}
+	}
 	async function reloadAtlas() {
 		try {
 			atlas = await api('atlas');
+			await readProgress();
 		} catch {
 			error = 'Could not refresh campaign access.';
 		}
@@ -236,6 +256,7 @@
 			return;
 		}
 		active = null;
+		await reloadAtlas();
 		busy = false;
 		error = '';
 	}
@@ -251,11 +272,13 @@
 	}
 	onMount(() => {
 		audio.volume = volume;
-		reloadAtlas();
 		api('me')
 			.then((r) => (user = r.name))
 			.catch(() => (error = 'Accounts unavailable. Guest play is still available.'))
-			.finally(() => (ready = true));
+			.finally(() => {
+				ready = true;
+				reloadAtlas();
+			});
 		window.addEventListener('message', receive);
 		window.addEventListener('pagehide', flush);
 		return () => {
@@ -370,6 +393,14 @@
 					</small><strong>
 						{game[2]} <span>↗</span>
 					</strong>
+					{#if progress[game[0]]}
+						{@const row = progress[game[0]]}
+						<span class="trail">
+							{row.solved === 15
+								? 'Completed · Revisit'
+								: 'Chapter ' + row.chapter + ' · ' + row.solved + '/15 clues'}
+						</span>
+					{/if}
 				</button>
 			{/each}
 		</div>
@@ -537,6 +568,19 @@
 			0 2px 0 #c9b797,
 			0 6px 21px #352a1110;
 		transition: 0.18s;
+	}
+	.trail {
+		margin: 12px 15px 0;
+		color: #7d4525;
+		font: 600 13px system-ui;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.card:hover {
+			transform: none !important;
+		}
+		.card {
+			transition: none !important;
+		}
 	}
 	.card:hover {
 		transform: translateY(-4px);

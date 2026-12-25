@@ -97,3 +97,100 @@ test('commercial rules validate ownership and restore entitlements by account', 
 	assert.deepEqual((await accessFor(env.DB, 'test')).permanent, chosen);
 	assert.deepEqual((await accessFor(env.DB, 'other')).permanent, []);
 });
+import Stripe from 'stripe';
+import { webhook, forSale } from '../src/lib/server/billing.js';
+test('Stripe test events require valid signatures, paid status and a matching amount; retries do not duplicate ownership', async () => {
+	const env = mk();
+	env.STRIPE_SECRET_KEY = crypto.randomUUID();
+	env.STRIPE_WEBHOOK_SECRET = crypto.randomUUID();
+	assert.equal(forSale(env), false);
+	env.DB.batch = (stmts) => stmts.map((stmt) => stmt.run());
+	const api = new Stripe(env.STRIPE_SECRET_KEY);
+	const event = {
+		id: 'evt_fixture',
+		created: (Date.now() / 1000) | 0,
+		type: 'checkout.session.completed',
+		data: {
+			object: {
+				mode: 'payment',
+				customer: 'customer',
+				id: 'purchase',
+				amount_total: 9000,
+				currency: 'usd',
+				payment_status: 'paid',
+				metadata: {
+					app: 'fieldlingo',
+					name: 'test',
+					product: 'keep3',
+					selected: 'we_ir,ca_ba,ic_on'
+				}
+			}
+		}
+	};
+	const send = (changes = {}, valid = true) => {
+		const payload = JSON.stringify({
+			...event,
+			data: { object: { ...event.data.object, ...changes } }
+		});
+		const signature = api.webhooks.generateTestHeaderString({
+			payload,
+			secret: valid ? env.STRIPE_WEBHOOK_SECRET : crypto.randomUUID()
+		});
+		return webhook(
+			env,
+			new Request('https://example.test', {
+				method: 'POST',
+				body: payload,
+				headers: { 'stripe-signature': signature }
+			})
+		);
+	};
+	assert.equal((await send({}, false)).status, 400);
+	await send({ amount_total: 1 });
+	await send({ payment_status: 'unpaid' });
+	assert.deepEqual((await accessFor(env.DB, 'test')).permanent, []);
+	await send();
+	await send();
+	assert.deepEqual((await accessFor(env.DB, 'test')).permanent, ['we_ir', 'ca_ba', 'ic_on']);
+	assert.equal(env.sqlite.prepare('select count(*) n from field_events').get().n, 1);
+	env.sqlite.exec(readFileSync('scripts/metrics.sql', 'utf8'));
+});
+test('editorial simulation replays all 222 actual English–Danish dispatches without publishing drafts', async (t) => {
+	const file = '../game-demo/fieldlingo/json/english-danish.json';
+	if (!existsSync(file)) return t.skip('Authoring inventory unavailable');
+	const env = mk(),
+		rows = JSON.parse(readFileSync(file, 'utf8')).cases;
+	rows.sort((a, b) => {
+		const order = (c) => {
+			const n = Number(c.id.slice(-3));
+			return n >= 191 && n <= 200 ? n + 32 : n;
+		};
+		return order(a) - order(b);
+	});
+	const request = (action, data, day) =>
+		play(
+			env,
+			'test',
+			'device',
+			{ game: 'en_da', action, ...data },
+			{ en_da: rows },
+			day * 86400000
+		);
+	let state = await request('activate', {}, 0);
+	for (let i = 0; i < 222; i++) {
+		const day = Math.floor(i / 3);
+		if (!state.task) state = await request('journey', {}, day);
+		const task = state.task;
+		assert.equal(task.id, rows[i].id);
+		assert(!('correctAnswer' in task));
+		state = await request(
+			'answer',
+			{ appearance: task.appearance, answer: rows[i].correctAnswer },
+			day
+		);
+		assert.equal(state.passed, i + 1);
+	}
+	assert.equal(state.ending, true);
+	assert.equal(state.book.at(-1).id, 'english-danish-200');
+});
+import { existsSync } from 'node:fs';

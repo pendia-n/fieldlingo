@@ -104,6 +104,17 @@ export async function POST({ request, cookies, url }) {
 		}
 	}
 	if (!name || name !== b.name) return fail('Please sign in again.', 401);
+	if (action === 'summaries') {
+		const { results } = await query(
+			"SELECT game,json_array_length(state,'$.done') solved, json_extract(state,'$.ch')+1 chapter FROM journeys WHERE name=? AND json_valid(state)",
+			name
+		).all();
+		return reply({
+			summaries: Object.fromEntries(
+				results.map((r) => [r.game, { solved: r.solved, chapter: r.chapter }])
+			)
+		});
+	}
 	if (
 		![
 			'en_da',
