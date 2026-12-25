@@ -1,6 +1,6 @@
 import catalog from './catalog.json' with { type: 'json' };
 import openings from './openings.json' with { type: 'json' };
-import { syncSlots, deselect } from './progress.js';
+import { release, syncSlots, deselect } from './progress.js';
 const library = { ...openings, ...catalog.cases };
 export const gameDay = (now) => new Date(now + 175 * 60000).toISOString().slice(0, 10);
 import { timeline } from './story.js';
@@ -27,6 +27,16 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 	const profile = row ? JSON.parse(row.body) : newProfile();
 	syncSlots(profile, access);
 	if (action === 'atlas') {
+		const totals = Object.fromEntries(
+			Object.entries(inventory).map(([id, rows]) => [id, rows.length])
+		);
+		if (inventory === library) {
+			const result = await query(
+				'SELECT game,count(*) total FROM field_editorial WHERE approval IS NOT NULL GROUP BY game'
+			).all();
+			for (const r of result.results)
+				if (pairs.includes(r.game) && r.total === count(r.game)) totals[r.game] = r.total;
+		}
 		const runs = Object.entries(profile.runs).map(([id, r]) => ({
 			game: id,
 			id: r.id,
@@ -42,7 +52,7 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 				passed: 0,
 				remaining: remaining(profile, 'en_da', access, day)
 			});
-		return { access, runs, ready: Object.keys(inventory), forSale: forSale(env) };
+		return { access, runs, totals, ready: Object.keys(inventory), forSale: forSale(env) };
 	}
 	if (!name) throw Error('Sign in first.');
 	if (['purchase', 'portal'].includes(action)) {
@@ -50,6 +60,18 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 		return { url };
 	}
 	if (!pairs.includes(game) || !inventory[game]) throw Error('This campaign is under review.');
+	if (inventory === library) {
+		const approved = await query(
+			'SELECT id,approval FROM field_editorial WHERE game=? AND approval IS NOT NULL ORDER BY position',
+			game
+		).all();
+		if (approved.results.length === count(game)) {
+			const full = approved.results.map((r) => JSON.parse(r.approval));
+			if (!release(game, full) || full.some((r, i) => r.id !== approved.results[i].id))
+				throw Error('The campaign edition is inconsistent.');
+			inventory = { ...inventory, [game]: full };
+		}
+	}
 	const rows =
 		inventory[game] === openings[game] ? openings[game] : timeline(game, inventory[game]);
 	if (row?.active_session && row.active_session !== sid && now - row.touched < 90000)
@@ -74,6 +96,12 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 		return { saved: true };
 	}
 	if (action === 'activate') {
+		const before = profile.runs[game];
+		if (before?.ids?.length === openings[game].length && rows.length === count(game)) {
+			profile.archives ??= {};
+			profile.archives[game] = before;
+			delete profile.runs[game];
+		}
 		const started = activate(profile, game, access, b.replace, b.expectedRun, rows.length);
 		// Old saves only apply to the opening edition, never to paid campaign scores.
 		profile.imported ??= {};
@@ -180,7 +208,14 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 		const c = rows[next.index];
 		task = {
 			...next,
-			scene: c.scene,
+			scene: c.scene ?? {
+				room: Math.min(2, Math.floor((next.index * 3) / rows.length)),
+				lead: openings[game][Math.min(2, Math.floor((next.index * 3) / rows.length)) * 5].scene
+					.lead,
+				title: c.rpg_location,
+				intro: c.playerAction || 'Follow the gold marker and inspect the record.',
+				context: c.objective || ''
+			},
 			id: c.id,
 			location: c.rpg_location,
 			action: c.playerAction,
@@ -226,6 +261,8 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 		});
 	return {
 		book,
+		edition: rows === openings[game] ? 'Opening journey' : 'Campaign',
+		archive: profile.archives?.[game]?.passed?.length || 0,
 		unlocked,
 		ending,
 		exhibited: !!run.exhibited,

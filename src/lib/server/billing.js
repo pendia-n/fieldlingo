@@ -74,7 +74,7 @@ export function checkoutParams(name, p, chosen, existing) {
 				: { customer_creation: 'always' }),
 		...(p.interval ? { subscription_data: { metadata } } : { payment_intent_data: { metadata } }),
 		success_url: origin + '/?purchase=return',
-		cancel_url: origin + '/#plans',
+		cancel_url: origin + '/plans',
 		line_items: [{ quantity: 1, price_data }]
 	};
 }

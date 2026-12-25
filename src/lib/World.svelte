@@ -24,6 +24,12 @@
 		physics = { player, objects: [], path: [], face: 1, dz: 1, phase: 0, moving: false },
 		keys = new Set();
 	let heading = [0, 1];
+	let journal = $state(''),
+		response = $state(''),
+		notice = $state(''),
+		roundPassed = $state(false);
+	const direction = (k) =>
+		({ arrowup: 'w', arrowdown: 's', arrowleft: 'a', arrowright: 'd' })[k] || k;
 	function place() {
 		const n = task?.scene?.room ?? Math.min(2, Math.floor(state.passed / 5));
 		if (n !== room) {
@@ -85,13 +91,22 @@
 		busy = true;
 		error = '';
 		try {
-			const prev = state.unlocked.length;
+			const prev = state.unlocked.length,
+				priorRound = state.round;
+			notice = '';
 			snapshot = await api(action, { game, ...fields });
 			if (action === 'answer') {
+				roundPassed = state.round !== priorRound || state.ending;
+				response = '';
 				text = state.unlocked.slice(prev).join(' ');
 				panel = 'feedback';
-			} else if (action === 'note') panel = 'book';
-			else {
+			} else if (action === 'note' || action === 'finish') {
+				notice = action === 'note' ? 'Saved' : 'Exhibit opened';
+				panel = 'book';
+			} else if (state.feedback) {
+				text = state.unlocked.slice(prev).join(' ');
+				panel = 'feedback';
+			} else {
 				close();
 				place();
 			}
@@ -110,7 +125,8 @@
 	}
 	function key(e) {
 		if (e.target.matches('input,textarea,select') || busy) return;
-		const k = e.key.toLowerCase();
+		const k = direction(e.key.toLowerCase());
+		if (e.key.startsWith('Arrow')) e.preventDefault();
 		if (panel) {
 			if (e.repeat) return;
 			if (panel === 'case' && task?.options?.[Number(k) - 1]) choose(task.options[Number(k) - 1]);
@@ -120,6 +136,7 @@
 			}
 			return;
 		}
+		if (k === 'shift') keys.add(k);
 		if ('wasd'.includes(k)) {
 			keys.add(k);
 			walking = auto = false;
@@ -149,11 +166,12 @@
 		joy = [x / f, y / f];
 	}
 	onMount(() => {
+		journal = initial.note || '';
 		let id,
 			dead = false,
 			last = 0;
 		function frame(now) {
-			const dt = Math.min(0.06, (now - last) / 1000);
+			const dt = Math.min(0.06, (now - last) / 1000) * (keys.has('shift') ? 1.7 : 1);
 			last = now;
 			let x = +keys.has('d') - keys.has('a') + joy[0],
 				z = +keys.has('w') - keys.has('s') + joy[1];
@@ -197,7 +215,11 @@
 	});
 </script>
 
-<svelte:window onkeydown={key} onkeyup={(e) => keys.delete(e.key.toLowerCase())} onblur={stop} />
+<svelte:window
+	onkeydown={key}
+	onkeyup={(e) => keys.delete(direction(e.key.toLowerCase()))}
+	onblur={stop}
+/>
 <div class="field">
 	<canvas
 		bind:this={cv}
@@ -219,6 +241,8 @@
 		}}
 	>
 		☰　Journal · {state.passed}/{state.total}　·　{state.remaining} left today
+		<br />Round {state.round} · {state.success}/{state.required}
+		<progress value={state.success} max={state.required || 1}></progress>
 	</button>
 	{#if task}
 		<button class="goal" onclick={interact}>
@@ -272,15 +296,19 @@
 						<h2 dir="auto">{task.question}</h2>
 						<p>{task.scene?.context || ''}</p>
 						<p dir="auto">{task.evidence}</p>
+						{#if task.locator}<p>Source · {task.locator}</p>{/if}
+						{#if task.rubric?.length}<ul>
+								{#each task.rubric as criterion}<li>{criterion}</li>{/each}
+							</ul>{/if}
 						{#each task.options || [] as option, i}<button
 								disabled={busy}
 								onclick={() => choose(option)}
 							>
 								{i + 1}　<bdi>{option}</bdi>
 							</button>{/each}
-						{#if !task.options}<textarea bind:value={text} placeholder="Evidence and source"
+						{#if !task.options}<textarea bind:value={response} placeholder="Evidence and source"
 							></textarea><button
-								onclick={() => send('answer', { response: text, appearance: task.appearance })}
+								onclick={() => send('answer', { response, appearance: task.appearance })}
 							>
 								Submit
 							</button>{/if}
@@ -296,6 +324,7 @@
 									? 'Under review'
 									: 'Try this clue later'}
 						</h2>
+						{#if roundPassed}<p>Round complete · {state.passed} clues recovered.</p>{/if}
 						<p>{state.feedback?.why}</p>
 						<p>
 							{state.feedback?.ok
@@ -313,9 +342,31 @@
 							</p>
 							<button onclick={() => send('journey')}>Refresh</button>{/if}
 						<button onclick={close}>Explore</button>
+						<p>{state.edition} · {state.returning} clues to revisit</p>
+						{#if state.archive}<p>{state.archive} opening clues archived</p>{/if}
+						{#if state.ending}
+							{#if state.exhibited}<p>
+									Your exhibit is open. Revisit your discoveries below.
+								</p>{:else}
+								<button disabled={busy} onclick={() => send('finish')}>
+									Open the final exhibit
+								</button>{/if}
+						{/if}
+						<textarea
+							aria-label="Private field notes"
+							maxlength="2000"
+							bind:value={journal}
+							placeholder="What did you notice?"></textarea>
+						<button disabled={busy} onclick={() => send('note', { text: journal })}>
+							Save field notes
+						</button>
+						<small aria-live="polite">{notice}</small>
 						{#each state.unlocked as line}<p>{line}</p>{/each}
 						{#each state.book as item}<details>
-								<summary>{item.location} · {item.question}</summary>{item.why}
+								<summary>
+									Round {item.round + 1} · {item.location} · {item.question}
+								</summary>{item.why}
+								{#if item.locator}<p>{item.locator}</p>{/if}
 							</details>{/each}
 					{/if}
 				</div>
@@ -326,6 +377,29 @@
 </div>
 
 <style>
+	textarea {
+		width: 100%;
+		box-sizing: border-box;
+		min-height: 110px;
+		border: 1px solid #bd9974;
+		background: #fffaf0;
+		color: #292318;
+		padding: 12px;
+		border-radius: 12px;
+		font: 16px Georgia;
+	}
+	progress {
+		width: 58px;
+		height: 7px;
+		accent-color: #87502c;
+	}
+	@media (min-width: 740px) {
+		.wheel {
+			background:
+				linear-gradient(90deg, transparent 42%, #9f805777 42% 58%, transparent 58%),
+				linear-gradient(transparent 42%, #9f805777 42% 58%, transparent 58%);
+		}
+	}
 	.field {
 		position: relative;
 		flex: 1;

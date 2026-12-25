@@ -1,4 +1,6 @@
 <script>
+	import { page } from '$app/state';
+	import { pushState } from '$app/navigation';
 	import Plans from '#lib/Plans.svelte';
 	import World from '#lib/World.svelte';
 	let initial = $state(null);
@@ -44,6 +46,7 @@
 				expectedRun: replace?.id
 			});
 			active = g;
+			if (location.pathname != '/journey/' + g[0]) pushState('/journey/' + g[0], {});
 			status = 'Online';
 			replacement = null;
 			error = '';
@@ -134,6 +137,7 @@
 			user = r.name;
 			await reloadAtlas();
 			dialog.close();
+			if (['/login', '/signup'].includes(location.pathname)) pushState('/atlas', {});
 			pwd = '';
 			auth = '';
 		} catch (e) {
@@ -162,6 +166,7 @@
 			error = 'Your session will unlock after 90 seconds.';
 		}
 		active = null;
+		if (location.pathname !== '/atlas') pushState('/atlas', {});
 		audio.pause();
 		await reloadAtlas();
 		busy = false;
@@ -177,13 +182,38 @@
 	}
 	onMount(() => {
 		audio.volume = volume;
+		const handleBack = () => {
+			if (active && location.pathname !== '/journey/' + active[0]) {
+				api('leave', { game: active[0] }).catch(() => {});
+				active = null;
+				audio.pause();
+				reloadAtlas();
+			} else if (!active && user) {
+				const g = games.find((g) => location.pathname === '/journey/' + g[0]);
+				if (g && atlas?.runs.some((r) => r.game === g[0] && r.active)) startCampaign(g);
+			}
+		};
+		window.addEventListener('popstate', handleBack);
 		api('me')
 			.then((r) => (user = r.name))
 			.catch(() => (error = 'Accounts unavailable. Please retry.'))
 			.finally(() => {
 				ready = true;
-				reloadAtlas();
+				reloadAtlas().then(() => {
+					const wanted = games.find((g) => location.pathname === '/journey/' + g[0]);
+					if (
+						wanted &&
+						user &&
+						(atlas?.runs.some((r) => r.active && r.game === wanted[0]) ||
+							atlas?.access.permanent.includes(wanted[0]))
+					)
+						startCampaign(wanted);
+					else if (wanted && !user) open('login');
+					if (!user && ['/login', '/signup'].includes(location.pathname))
+						open(location.pathname.slice(1));
+				});
 			});
+		return () => window.removeEventListener('popstate', handleBack);
 	});
 </script>
 
@@ -242,60 +272,81 @@
 					</button>{/if}
 			</nav>
 		</header>
+		<aside
+			style="margin:18px 0;padding:16px 20px;background:#244536;color:#fff4d8;border-radius:16px"
+		>
+			Keep a record of your discoveries.　<a
+				style="color:inherit"
+				href="https://neu.jothable.online"
+			>
+				Map ideas in Neu ↗
+			</a>　<a style="color:inherit" href="https://jothable.online">Write on Jothable ↗</a>
+		</aside>
 		<div class="atlasTools">
-			<a href="#plans">Plans &amp; pricing ↓</a>
+			<a href="/atlas">Atlas</a><a href="/plans">Plans &amp; pricing</a><a href="/guide">
+				How to play
+			</a>
 			<div class="bar soundtrack"><small>Fieldlingo music</small>{@render controls()}</div>
 		</div>
-		<section>
-			<small>FIELD NOTES　/　01 — 10</small>
-			<h1>Choose your journey</h1>
-			<p>
-				Ten language pairs. Each opening journey has 15 clues. Full campaigns are still in review.
-				{#if !user}Sign in to begin. Free includes English–Danish and three more pairs of your
-					choice.
-				{:else if atlas}
-					{atlas.runs.filter((r) => r.active).length} active · {atlas.access.plan === 'free' &&
-					!atlas.access.permanent.length
-						? 'English–Danish is required on Free.'
-						: ''}
-					{#if (atlas.access.plan !== 'free' || atlas.access.permanent.length) && atlas.runs.some((r) => r.game === 'en_da' && r.active)}
-						<button onclick={removeStarter}>Deselect English–Danish</button>{/if}
-				{/if}
-			</p>
-		</section>
-		{#if error && !auth}<p role="alert">{error}</p>{/if}
-		{#if replacement}
+		{#if page.url.pathname !== '/plans'}
 			<section>
-				<h2>Which campaign should {replacement[1]} replace?</h2>
-				{#each atlas.runs.filter((r) => r.active && (r.game !== 'en_da' || atlas.access.plan !== 'free') && !atlas.access.permanent.includes(r.game)) as r}
-					<button onclick={() => startCampaign(replacement, r)}>
-						{games.find((x) => x[0] === r.game)[1]} · {r.passed} passed
+				<small>FIELD NOTES　/　01 — 10</small>
+				<h1>Choose your journey</h1>
+				{#each games.filter(g=>page.url.pathname==='/journey/'+g[0]) as requested}
+					<section class="direct">
+						<strong>{requested[1]} · {requested[2]}</strong>
+						<button disabled={!ready || busy} onclick={()=>startCampaign(requested)}>{user ? atlas?.runs.some(r=>r.active && r.game===requested[0]) ? 'Continue journey' : 'Select this pair' : 'Sign in to play'}</button>
+					</section>
+				{/each}
+				<p>
+					Ten language pairs. Your journal tracks each round and the next available clue.
+					{#if !user}Sign in to begin. Free includes English–Danish and three more pairs of your
+						choice.
+					{:else if atlas}
+						{atlas.runs.filter((r) => r.active).length} active · {atlas.access.plan === 'free' &&
+						!atlas.access.permanent.length
+							? 'English–Danish is required on Free.'
+							: ''}
+						{#if (atlas.access.plan !== 'free' || atlas.access.permanent.length) && atlas.runs.some((r) => r.game === 'en_da' && r.active)}
+							<button onclick={removeStarter}>Deselect English–Danish</button>{/if}
+					{/if}
+				</p>
+			</section>
+			{#if error && !auth}<p role="alert">{error}</p>{/if}
+			{#if replacement}
+				<section>
+					<h2>Which campaign should {replacement[1]} replace?</h2>
+					{#each atlas.runs.filter((r) => r.active && (r.game !== 'en_da' || atlas.access.plan !== 'free') && !atlas.access.permanent.includes(r.game)) as r}
+						<button onclick={() => startCampaign(replacement, r)}>
+							{games.find((x) => x[0] === r.game)[1]} · {r.passed} passed
+						</button>
+					{/each}
+					<button onclick={() => (replacement = null)}>Cancel</button>
+				</section>
+			{/if}
+			<div class="grid">
+				{#each games as game, i}
+					<button class="card" disabled={!ready || busy} onclick={() => startCampaign(game)}>
+						<img src={'/' + game[0] + '.jpg'} alt="" /><small>
+							{String(i + 1).padStart(2, '0')}　{game[1]}
+						</small><strong>
+							{game[2]} <span>↗</span>
+						</strong>
+						<span class="trail">
+							{atlas?.totals?.[game[0]] ?? 15} clues ·
+							{#if user && atlas}
+								{@const run = atlas.runs.find((r) => r.game === game[0])}
+								{run?.active
+									? run.passed + ' solved · ' + run.remaining + ' left today'
+									: atlas.access.permanent.includes(game[0])
+										? 'Owned · Play'
+										: 'Select pair'}
+							{:else}Sign in to play{/if}
+						</span>
 					</button>
 				{/each}
-				<button onclick={() => (replacement = null)}>Cancel</button>
-			</section>
+			</div>
 		{/if}
-		<div class="grid">
-			{#each games as game, i}
-				<button class="card" disabled={!ready || busy} onclick={() => startCampaign(game)}>
-					<img src={'/' + game[0] + '.jpg'} alt="" /><small>
-						{String(i + 1).padStart(2, '0')}　{game[1]}
-					</small><strong>
-						{game[2]} <span>↗</span>
-					</strong>
-					<span class="trail">
-						{#if user && atlas}
-							{@const run = atlas.runs.find((r) => r.game === game[0])}
-							{run?.active
-								? run.passed + ' solved · ' + run.remaining + ' left today'
-								: atlas.access.permanent.includes(game[0])
-									? 'Owned · Play'
-									: 'Select pair'}
-						{:else}Sign in to play{/if}
-					</span>
-				</button>
-			{/each}
-		</div>
 		<Plans {games} {atlas} {user} {api} signin={() => open('login')} />
 		<footer>
 			Fieldlingo · Language adventures <a href="https://jothable.online">Jothable</a><a
@@ -643,6 +694,8 @@
 			font-size: 24px;
 		}
 	}
+	.direct {display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin:1rem 0;}
+	.direct button {background:#214338;color:#fff;padding:.8rem 1rem;border-radius:1rem;cursor:pointer}
 	.atlasTools {
 		display: flex;
 		align-items: center;

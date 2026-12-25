@@ -1,3 +1,5 @@
+CREATE TABLE IF NOT EXISTS field_editorial(id TEXT PRIMARY KEY, game TEXT NOT NULL, position INTEGER NOT NULL, draft TEXT NOT NULL, approval TEXT, UNIQUE(game,position));
+CREATE INDEX IF NOT EXISTS field_editorial_game ON field_editorial(game,position);
 CREATE TABLE IF NOT EXISTS field_profiles(
  name TEXT PRIMARY KEY REFERENCES players(name),
  revision INTEGER NOT NULL,
