@@ -1,4 +1,5 @@
-import {lifetime} from '#lib/handoff';
+import { play } from '#lib/server/play';
+import { lifetime } from '#lib/handoff';
 import { env } from 'cloudflare:workers';
 import { json } from '@sveltejs/kit';
 import { pbkdf2Sync, randomBytes, timingSafeEqual, createHash } from 'node:crypto';
@@ -23,9 +24,9 @@ export async function POST({ request, cookies, url }) {
 		now = Date.now(),
 		sid = hash(cookies.get('fl_session') || '');
 	const query = (sql, ...args) => DB.prepare(sql).bind(...args);
-	if (['available', 'signup', 'login','continue'].includes(action)) {
-		const linked=action==='continue'?await env.ACCOUNTS.redeem(b.code,url.origin):null;
-		if(action==='continue'&&!linked)return fail('Expired sign-in.',401);
+	if (['available', 'signup', 'login', 'continue'].includes(action)) {
+		const linked = action === 'continue' ? await env.ACCOUNTS.redeem(b.code, url.origin) : null;
+		if (action === 'continue' && !linked) return fail('Expired sign-in.', 401);
 		const name = String(linked?.username || b.name || '')
 				.trim()
 				.toLowerCase(),
@@ -38,17 +39,22 @@ export async function POST({ request, cookies, url }) {
 		)
 			return fail('Please wait a minute and try again.', 429);
 		const player = await query('SELECT salt,digest FROM players WHERE name=?', name).first();
-		if (action === 'available') return reply({available:await env.ACCOUNTS.available(name)});
-		if(!linked && (typeof pwd !== 'string'||pwd.length>256))return fail('Invalid password');
-		if(linked){if(player?.salt!=='j:'+linked.id)return fail('Account not linked.',403)}else if(action==='signup'){
-			if(!strength(pwd,name))return fail('Use 6+ characters including a digit (maximum 72 bytes).');
-			const result=await env.ACCOUNTS.register(name,pwd);
-			if(!result.id)return fail(result.error,409);
-		}else{
-			const ok=player && (player.salt.startsWith('j:')
-				? await env.ACCOUNTS.authenticate(name,pwd,player.salt)
-				: timingSafeEqual(derive(pwd,player.salt), Buffer.from(player.digest,'hex')));
-			if(!ok)return fail('Incorrect username or password.',401);
+		if (action === 'available') return reply({ available: await env.ACCOUNTS.available(name) });
+		if (!linked && (typeof pwd !== 'string' || pwd.length > 256)) return fail('Invalid password');
+		if (linked) {
+			if (player?.salt !== 'j:' + linked.id) return fail('Account not linked.', 403);
+		} else if (action === 'signup') {
+			if (!strength(pwd, name))
+				return fail('Use 6+ characters including a digit (maximum 72 bytes).');
+			const result = await env.ACCOUNTS.register(name, pwd);
+			if (!result.id) return fail(result.error, 409);
+		} else {
+			const ok =
+				player &&
+				(player.salt.startsWith('j:')
+					? await env.ACCOUNTS.authenticate(name, pwd, player.salt)
+					: timingSafeEqual(derive(pwd, player.salt), Buffer.from(player.digest, 'hex')));
+			if (!ok) return fail('Incorrect username or password.', 401);
 		}
 		const token = random(),
 			maxAge = lifetime();
@@ -73,8 +79,45 @@ export async function POST({ request, cookies, url }) {
 	const name = (await query('SELECT name FROM sessions WHERE id=? AND expires>?', sid, now).first())
 		?.name;
 	if (action === 'me') return reply({ name: name || '' });
+	if (
+		[
+			'atlas',
+			'activate',
+			'journey',
+			'answer',
+			'note',
+			'finish',
+			'leave',
+			'purchase',
+			'portal'
+		].includes(action)
+	) {
+		try {
+			return reply(await play(env, name, sid, b));
+		} catch (e) {
+			return fail(
+				e.message?.length < 100 && !/D1|SQL|stripe|key|token|secret/i.test(e.message)
+					? e.message
+					: 'Unable to sync. Please try again.',
+				409
+			);
+		}
+	}
 	if (!name || name !== b.name) return fail('Please sign in again.', 401);
-	if (!['en_da','we_ir','ak_su', 'at_ko', 'ca_ba', 'de_co', 'es_na', 'fa_op', 'he_la', 'ic_on'].includes(game))
+	if (
+		![
+			'en_da',
+			'we_ir',
+			'ak_su',
+			'at_ko',
+			'ca_ba',
+			'de_co',
+			'es_na',
+			'fa_op',
+			'he_la',
+			'ic_on'
+		].includes(game)
+	)
 		return fail('Unknown game');
 	if (action === 'load')
 		return reply({
@@ -91,7 +134,8 @@ export async function POST({ request, cookies, url }) {
 		!['opened', 'held', 'done', 'chests'].every((k) => Array.isArray(p[k])) ||
 		!p.chests.every((i) => [0, 1, 2].includes(i)) ||
 		!p.opened.every((v) => typeof v === 'boolean') ||
-		(![null, 0, 1, 2].includes(p.carried) && !(game==='en_da' && typeof p.carried==='string' && p.carried.length<=80))
+		(![null, 0, 1, 2].includes(p.carried) &&
+			!(game === 'en_da' && typeof p.carried === 'string' && p.carried.length <= 80))
 	)
 		return fail('Invalid progress');
 	await query(

@@ -1,11 +1,66 @@
 <script>
- import {choices} from "../choices";
- function suggestions(node){return {destroy:choices(node)}}
+	import Plans from '#lib/Plans.svelte';
+	let atlas = $state(null),
+		campaign = $state(false),
+		replacement = $state(null);
+	async function reloadAtlas() {
+		try {
+			atlas = await api('atlas');
+		} catch {
+			error = 'Could not refresh campaign access.';
+		}
+	}
+	async function startCampaign(g, replace) {
+		if (!user) return open('login');
+		if (busy) return;
+		busy = true;
+		try {
+			if (
+				replace &&
+				!confirm(
+					'Replace ' +
+						games.find((x) => x[0] === replace.game)[1] +
+						' (' +
+						replace.passed +
+						' cases passed)? ' +
+						(atlas.access.plan === 'free' && !replace.protected
+							? 'This permanently resets this free campaign.'
+							: 'Your saved campaign is preserved.')
+				)
+			)
+				return;
+			await api('activate', { game: g[0], replace: replace?.game, expectedRun: replace?.id });
+			campaign = true;
+			active = g;
+			status = 'Online';
+			replacement = null;
+			error = '';
+			if (!localStorage.getItem('fl-muted')) audio.play().catch(() => {});
+		} catch (e) {
+			if (e.message.includes('Confirm the exact')) replacement = g;
+			else error = e.message;
+		} finally {
+			busy = false;
+		}
+	}
+	function loaded() {
+		if (campaign && frame?.contentDocument) {
+			const script = frame.contentDocument.createElement('script');
+			script.src = '/campaign.js';
+			frame.contentDocument.body.append(script);
+		}
+		frame?.focus();
+	}
+
+	import { choices } from '../choices';
+	function suggestions(node) {
+		return { destroy: choices(node) };
+	}
 	import { onMount, tick } from 'svelte';
 	import { valid, strength } from '#lib/rules';
 	const games = [
-        ['en_da','English · Danish','The Missing Page'],
-        ['we_ir','Welsh · Irish','The Glas Trail'],
+		['en_da', 'English · Danish', 'The Missing Page'],
+		['we_ir', 'Welsh · Irish', 'The Glas Trail'],
 		['he_la', 'Hebrew · Ladino', 'The Printer’s Window'],
 		['ic_on', 'Icelandic · Old Norse', 'The Winter Beacon'],
 		['ak_su', 'Akkadian · Sumerian', 'The Clay Courier'],
@@ -79,6 +134,7 @@
 		try {
 			const r = await api(auth, { name: clean, password: pwd });
 			user = r.name;
+			await reloadAtlas();
 			dialog.close();
 			pwd = '';
 			auth = '';
@@ -92,6 +148,9 @@
 		try {
 			await api('logout');
 			user = '';
+			atlas = null;
+			replacement = null;
+			await reloadAtlas();
 			name = '';
 		} catch (e) {
 			error = e.message;
@@ -116,6 +175,7 @@
 	function receive(e) {
 		if (
 			busy ||
+			campaign ||
 			!active ||
 			e.origin !== location.origin ||
 			e.source !== frame?.contentWindow ||
@@ -151,6 +211,17 @@
 		}
 	}
 	async function leave() {
+		if (campaign) {
+			try {
+				await api('leave', { game: active[0] });
+			} catch {
+				error = 'Session will unlock after 90 seconds.';
+			}
+			active = null;
+			campaign = false;
+			await reloadAtlas();
+			return;
+		}
 		busy = true;
 		if (user) {
 			const game = active[0];
@@ -180,6 +251,7 @@
 	}
 	onMount(() => {
 		audio.volume = volume;
+		reloadAtlas();
 		api('me')
 			.then((r) => (user = r.name))
 			.catch(() => (error = 'Accounts unavailable. Guest play is still available.'))
@@ -202,40 +274,41 @@
 	onplay={() => (playing = true)}
 	onpause={() => (playing = false)}
 ></audio>
-{#snippet controls()}			<button onclick={music}>{playing ? 'Ⅱ Pause' : '♫ Play'}</button>
-			<input
-				aria-label="Volume"
-				type="range"
-				min="0"
-				max="1"
-				step=".01"
-				bind:value={volume}
-				oninput={(e) => (audio.volume = +e.currentTarget.value)}
-			/>
-			<select
-				aria-label="Speed"
-				bind:value={speed}
-				onchange={(e) => {
-					audio.playbackRate = +e.currentTarget.value;
-					frame?.focus();
-				}}
-			>
-				{#each [0.5, 0.8, 1, 1.2, 1.5] as v}<option value={v}>{v}×</option>{/each}
-			</select>{/snippet}
+{#snippet controls()}
+	<button onclick={music}>{playing ? 'Ⅱ Pause' : '♫ Play'}</button>
+	<input
+		aria-label="Volume"
+		type="range"
+		min="0"
+		max="1"
+		step=".01"
+		bind:value={volume}
+		oninput={(e) => (audio.volume = +e.currentTarget.value)}
+	/>
+	<select
+		aria-label="Speed"
+		bind:value={speed}
+		onchange={(e) => {
+			audio.playbackRate = +e.currentTarget.value;
+			frame?.focus();
+		}}
+	>
+		{#each [0.5, 0.8, 1, 1.2, 1.5] as v}<option value={v}>{v}×</option>{/each}
+	</select>{/snippet}
 {#if active}
 	<div class="stage">
 		<div class="bar">
 			<button onclick={leave} disabled={busy}>← Atlas</button><b>{active[1]}</b><small>
 				{status}
 			</small>
-{@render controls()}
+			{@render controls()}
 		</div>
 		{#if error}<div role="alert">{error}</div>{/if}
 		<iframe
 			bind:this={frame}
 			title={active[2]}
-			src={'/' + active[0] + '?' + (user || '~')}
-			onload={() => frame.focus()}
+			src={'/' + active[0] + '?' + (campaign ? '~campaign' : user || '~')}
+			onload={loaded}
 		></iframe>
 	</div>
 {:else}
@@ -246,13 +319,17 @@
 				{#if user}<span>{user}</span><button onclick={logout}>Sign out</button>{:else}
 					<button disabled={!ready} onclick={() => open('login')}>Sign in</button><button
 						class="ink"
-						disabled={!ready} onclick={() => open('signup')}
+						disabled={!ready}
+						onclick={() => open('signup')}
 					>
 						Join free
 					</button>{/if}
 			</nav>
 		</header>
-        <div class="bar soundtrack"><small>Fieldlingo music</small>{@render controls()}</div>
+		<div class="atlasTools">
+			<a href="#plans">Plans &amp; pricing ↓</a>
+			<div class="bar soundtrack"><small>Fieldlingo music</small>{@render controls()}</div>
+		</div>
 		<section>
 			<small>FIELD NOTES　/　01 — 10</small>
 			<h1>Choose your journey</h1>
@@ -263,15 +340,40 @@
 			</p>
 		</section>
 		{#if error && !auth}<p role="alert">{error}</p>{/if}
+		{#if replacement}
+			<section>
+				<h2>Which campaign should {replacement[1]} replace?</h2>
+				{#each atlas.runs.filter((r) => r.active && r.game !== 'en_da' && !atlas.access.permanent.includes(r.game)) as r}
+					<button onclick={() => startCampaign(replacement, r)}>
+						{games.find((x) => x[0] === r.game)[1]} · {r.passed} passed
+					</button>
+				{/each}
+				<button onclick={() => (replacement = null)}>Cancel</button>
+			</section>
+		{/if}
+		{#if atlas?.ready.length}
+			<section>
+				<h2>Full campaigns</h2>
+				{#each games.filter((g) => atlas.ready.includes(g[0])) as g}
+					{@const r = atlas.runs.find((x) => x.game === g[0])}
+					<button class="ink" disabled={busy} onclick={() => startCampaign(g)}>
+						{g[1]} · {r ? r.passed + ' solved · ' + r.remaining + ' left today' : 'Start'}
+					</button>
+				{/each}
+			</section>
+		{/if}
 		<div class="grid">
 			{#each games as game, i}
 				<button class="card" disabled={!ready || busy} onclick={() => launch(game)}>
-					<img src={'/' + game[0] + '.jpg'} alt="" /><small>{String(i + 1).padStart(2,'0')}　{game[1]}</small><strong>
+					<img src={'/' + game[0] + '.jpg'} alt="" /><small>
+						{String(i + 1).padStart(2, '0')}　{game[1]}
+					</small><strong>
 						{game[2]} <span>↗</span>
 					</strong>
 				</button>
 			{/each}
 		</div>
+		<Plans {games} {atlas} {user} {api} signin={() => open('login')} />
 		<footer>
 			Fieldlingo · RPG demos <a href="https://jothable.online">Jothable</a><a
 				href="https://neu.jothable.online"
@@ -291,7 +393,7 @@
 >
 	<form onsubmit={account}>
 		<button type="button" class="close" aria-label="Close" onclick={() => dialog.close()}>×</button>
-		{#if auth === "login"}<div use:suggestions></div>{/if}
+		{#if auth === 'login'}<div use:suggestions></div>{/if}
 		<h2>{auth === 'signup' ? 'Join Fieldlingo' : 'Welcome back'}</h2>
 		<label>
 			Username<input
@@ -302,7 +404,16 @@
 				bind:value={name}
 			/>
 		</label>
-		{#if auth === 'signup'}<p>Signing up creates accounts on Fieldlingo, Neu and Jothable with the same username and password. Paid plans are separate.</p>{:else}<p aria-live="polite">{availability==='Taken'?'Username registered':availability==='Available'?'Username not found':availability}</p>{/if}
+		{#if auth === 'signup'}<p>
+				Signing up creates accounts on Fieldlingo, Neu and Jothable with the same username and
+				password. Paid plans are separate.
+			</p>{:else}<p aria-live="polite">
+				{availability === 'Taken'
+					? 'Username registered'
+					: availability === 'Available'
+						? 'Username not found'
+						: availability}
+			</p>{/if}
 		{#if auth === 'signup'}<p aria-live="polite">
 				{valid(clean) ? availability : '3–24 letters, numbers or underscores'}
 			</p>{/if}
@@ -412,11 +523,11 @@
 		gap: 22px;
 	}
 	.card {
-		display:flex;
-		flex-direction:column;
-		justify-content:flex-start;
-		align-items:stretch;
-		min-width:0;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-start;
+		align-items: stretch;
+		min-width: 0;
 		border-radius: 18px 18px 8px 8px;
 		overflow: hidden;
 		padding: 0 0 18px;
@@ -431,7 +542,7 @@
 		transform: translateY(-4px);
 	}
 	.card img {
-		flex:none;
+		flex: none;
 		width: 100%;
 		display: block;
 		aspect-ratio: 1.56;
@@ -446,14 +557,14 @@
 		letter-spacing: 0.25px;
 	}
 	strong {
-		display:flex;
-		justify-content:space-between;
-		gap:6px;
+		display: flex;
+		justify-content: space-between;
+		gap: 6px;
 		font: bold 21px Georgia;
 		margin-top: 8px;
 	}
 	strong span {
-		flex:none;
+		flex: none;
 		color: #9e552f;
 	}
 	footer {
@@ -602,6 +713,29 @@
 			font-size: 24px;
 		}
 	}
-.soundtrack { margin: 14px 0 0 auto; border-radius: 28px; width:fit-content; max-width:100%; flex-wrap:wrap; justify-content:center }
-@media(max-width:600px){.soundtrack{margin:auto;margin-top:12px;gap:6px}}
+	.atlasTools {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+	.atlasTools a {
+		font: 600 14px system-ui;
+		margin-top: 14px;
+	}
+	.soundtrack {
+		margin: 14px 0 0 auto;
+		border-radius: 28px;
+		width: fit-content;
+		max-width: 100%;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+	@media (max-width: 600px) {
+		.soundtrack {
+			margin: auto;
+			margin-top: 12px;
+			gap: 6px;
+		}
+	}
 </style>

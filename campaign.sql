@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS field_profiles(
+ name TEXT PRIMARY KEY REFERENCES players(name),
+ revision INTEGER NOT NULL,
+ body TEXT NOT NULL,
+ active_session TEXT,
+ touched INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS field_licenses(
+ purchase TEXT PRIMARY KEY, name TEXT NOT NULL REFERENCES players(name),
+ product TEXT NOT NULL, selected TEXT NOT NULL, customer TEXT NOT NULL,
+ state TEXT NOT NULL, until INTEGER, updated INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS field_licenses_owner ON field_licenses(name);
+CREATE TABLE IF NOT EXISTS field_events(
+ id TEXT PRIMARY KEY, category TEXT NOT NULL, game TEXT, stamp INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS field_evidence(
+ id TEXT PRIMARY KEY, name TEXT NOT NULL REFERENCES players(name), game TEXT NOT NULL,
+ case_id TEXT NOT NULL, response TEXT NOT NULL, verdict INTEGER, feedback TEXT, reviewed_by TEXT,
+ submitted INTEGER NOT NULL
+);

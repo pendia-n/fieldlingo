@@ -1,0 +1,65 @@
+{
+  "cases": {},
+  "report": {
+    "en_da": {
+      "total": 222,
+      "ready": 0,
+      "draft": 222,
+      "pendingRights": 0
+    },
+    "we_ir": {
+      "total": 555,
+      "ready": 0,
+      "draft": 555,
+      "pendingRights": 555
+    },
+    "he_la": {
+      "total": 555,
+      "ready": 0,
+      "draft": 555,
+      "pendingRights": 555
+    },
+    "ic_on": {
+      "total": 555,
+      "ready": 0,
+      "draft": 555,
+      "pendingRights": 555
+    },
+    "ca_ba": {
+      "total": 555,
+      "ready": 0,
+      "draft": 555,
+      "pendingRights": 555
+    },
+    "es_na": {
+      "total": 555,
+      "ready": 0,
+      "draft": 555,
+      "pendingRights": 555
+    },
+    "fa_op": {
+      "total": 555,
+      "ready": 0,
+      "draft": 555,
+      "pendingRights": 555
+    },
+    "de_co": {
+      "total": 555,
+      "ready": 0,
+      "draft": 555,
+      "pendingRights": 555
+    },
+    "at_ko": {
+      "total": 555,
+      "ready": 0,
+      "draft": 555,
+      "pendingRights": 555
+    },
+    "ak_su": {
+      "total": 555,
+      "ready": 0,
+      "draft": 555,
+      "pendingRights": 555
+    }
+  }
+}
