@@ -103,6 +103,31 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 			delete profile.runs[game];
 		}
 		const started = activate(profile, game, access, b.replace, b.expectedRun, rows.length);
+		if (game === 'en_da' && before && before !== started && profile.archives?.[game] === before) {
+			started.protected ||= before.protected;
+			for (const oldIndex of before.passed) {
+				const old = openings[game][oldIndex];
+				const index = rows.findIndex(
+					(c) =>
+						c.id === before.ids[oldIndex] &&
+						old?.id === c.id &&
+						c.correctAnswer === old.correctAnswer
+				);
+				if (index < 0 || started.passed.includes(index)) continue;
+				started.passed.push(index);
+				started.history.push({
+					index,
+					round: started.round,
+					ok: true,
+					imported: true,
+					appearance: 'ledger-' + index
+				});
+				if (++started.success === started.sizes[started.round]) {
+					started.round++;
+					started.success = 0;
+				}
+			}
+		}
 		// Old saves only apply to the opening edition, never to paid campaign scores.
 		profile.imported ??= {};
 		if (rows === openings[game] && !profile.imported[game] && !started.ids) {
@@ -261,7 +286,12 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 		});
 	return {
 		book,
-		edition: rows === openings[game] ? 'Opening journey' : 'Campaign',
+		edition:
+			rows === openings[game]
+				? 'Opening journey'
+				: game === 'en_da'
+					? 'Campaign · AI-edited fiction'
+					: 'Campaign',
 		archive: profile.archives?.[game]?.passed?.length || 0,
 		unlocked,
 		ending,

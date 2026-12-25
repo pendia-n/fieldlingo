@@ -81,5 +81,15 @@ export function timeline(game, rows) {
 		game === 'en_da'
 			? [10, 20, 30, 40, 80, 120, 150, 170, 190, 212, 222]
 			: [75, 190, 325, 470, 555];
-	return rows.map((row, i) => ({ ...row, milestone: strands[game][ends.indexOf(i + 1)] }));
+	// Interleave the four reconciliation tasks with reverse readings in each dispatch.
+	const ordered = rows.slice();
+	if (game === 'en_da' && rows[0]?.id === 'english-danish-001' && rows[0].reviewStatus === 'published') {
+		for (const start of [...Array.from({ length: 19 }, (_, i) => 10 * i), 212]) {
+			const order = [0, 1, 2, 6, 4, 8, 3, 7, 5, 9];
+			order.forEach((offset, i) => {
+				ordered[start + i] = rows[start + offset];
+			});
+		}
+	}
+	return ordered.map((row, i) => ({ ...row, milestone: strands[game][ends.indexOf(i + 1)] }));
 }

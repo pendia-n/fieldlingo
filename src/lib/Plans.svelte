@@ -28,7 +28,13 @@
 		Free includes English–Danish and three pairs you choose. Subscribers can replace English–Danish.
 		Permanent bundles include English–Danish free alongside your chosen specialist pairs. Paid
 		players can remove it and add it back.
-		Each journey currently includes 15 playable clues. Full campaigns are still in review.
+		{#if atlas?.totals?.en_da === 222}
+			English–Danish includes 222 AI-edited fictional clues.
+		{:else}
+			English–Danish includes 15 opening clues.
+		{/if}
+		Each specialist journey currently includes 15 playable clues. Full specialist campaigns are under
+		review.
 		{#if atlas && !atlas.forSale}Checkout is currently unavailable.{/if}
 	</p>
 	{#if user && atlas}<p>

@@ -27,6 +27,47 @@ const mk = () => {
 		}
 	};
 };
+test('Actual bilingual edition preserves opening credits and finishes the 222-case ledger', async () => {
+	const env = mk();
+	let day = 0;
+	const send = (action, data = {}) =>
+		play(env, 'test', 'device', { game: 'en_da', action, ...data }, undefined, day * 86400000);
+	let s = await send('activate');
+	assert.equal(s.total, 15);
+	await send('answer', { appearance: s.task.appearance, answer: 'sailor' });
+	const cases = JSON.parse(readFileSync('tests/ledger.json', 'utf8'));
+	const add = env.sqlite.prepare(
+		"INSERT INTO field_editorial(id,game,position,draft,approval) VALUES(?,'en_da',?,'{}',?)"
+	);
+	for (const c of cases) {
+		const n = Number(c.id.slice(-3));
+		add.run(c.id, n >= 191 && n <= 200 ? n + 32 : n, JSON.stringify(c));
+	}
+	assert.equal((await send('atlas')).totals.en_da, 222);
+	s = await send('activate');
+	assert.equal(s.passed, 1);
+	assert.equal(s.remaining, 2);
+	const seen = new Set(['english-danish-001']);
+	while (!s.ending) {
+		if (!s.task) {
+			assert(++day < 75);
+			s = await send('journey');
+			continue;
+		}
+		assert(!seen.has(s.task.id));
+		seen.add(s.task.id);
+		const answer = JSON.parse(
+			env.sqlite.prepare('SELECT approval FROM field_editorial WHERE id=?').get(s.task.id).approval
+		).correctAnswer;
+		assert(s.task.options.includes(answer));
+		assert(!s.task.correctAnswer);
+		s = await send('answer', { appearance: s.task.appearance, answer });
+	}
+	assert.equal(seen.size, 222);
+	assert.equal(s.unlocked.length, 11);
+	assert.equal(s.book.length, 222);
+	assert((await send('finish')).exhibited);
+});
 const fixture = () =>
 	Array.from({ length: 222 }, (_, i) => ({
 		id: String(i),
