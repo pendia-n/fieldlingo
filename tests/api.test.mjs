@@ -103,7 +103,11 @@ test('Stripe test events require valid signatures, paid status and a matching am
 	const env = mk();
 	env.STRIPE_SECRET_KEY = crypto.randomUUID();
 	env.STRIPE_WEBHOOK_SECRET = crypto.randomUUID();
-	assert.equal(forSale(env), false);
+	assert.equal(forSale({}), false);
+	assert.equal(forSale({ STRIPE_SECRET_KEY: 'fixture' }), false);
+	assert.equal(forSale({ STRIPE_WEBHOOK_SECRET: 'fixture' }), false);
+	assert.equal(forSale(env), true);
+	assert.equal((await play(env, 'test', 'A', { action: 'atlas' })).forSale, true);
 	env.DB.batch = (stmts) => stmts.map((stmt) => stmt.run());
 	const api = new Stripe(env.STRIPE_SECRET_KEY);
 	const event = {

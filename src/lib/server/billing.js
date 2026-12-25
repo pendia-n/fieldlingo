@@ -1,17 +1,11 @@
 import Stripe from 'stripe';
 import { plans } from '../plans.js';
 import { pairs } from './progress.js';
-import catalog from './catalog.json' with { type: 'json' };
 const origin = 'https://fieldlingo.jothable.online';
 const product = (id) => plans.find((p) => p.id === id && p.amount);
 const stripe = (e) =>
 	new Stripe(e.STRIPE_SECRET_KEY, { httpClient: Stripe.createFetchHttpClient() });
-export const forSale = (e) =>
-	!!(
-		e.STRIPE_SECRET_KEY &&
-		e.STRIPE_WEBHOOK_SECRET &&
-		pairs.slice(1).every((g) => catalog.cases[g])
-	);
+export const forSale = (e) => Boolean(e.STRIPE_SECRET_KEY && e.STRIPE_WEBHOOK_SECRET);
 export async function accessFor(db, name) {
 	const { results } = await db
 		.prepare(
@@ -41,7 +35,7 @@ export function selection(p, chosen) {
 }
 export async function checkout(e, name, b) {
 	if (b.action !== 'portal' && !forSale(e))
-		throw Error('Purchases are closed while campaigns are under review.');
+		throw Error('Checkout is currently unavailable.');
 	const api = stripe(e),
 		db = e.DB;
 	const existing = await db
