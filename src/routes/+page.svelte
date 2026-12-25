@@ -1,31 +1,20 @@
 <script>
 	import Plans from '#lib/Plans.svelte';
-	let atlas = $state(null),
-		campaign = $state(false),
-		replacement = $state(null);
-	let progress = $state({});
-	async function readProgress() {
-		const local = {};
-		const who = user;
-		if (who) {
-			const { summaries } = await api('summaries', { name: who });
-			if (user === who) progress = summaries;
-		} else {
-			for (const [id] of games) {
-				try {
-					const item = JSON.parse(localStorage.getItem('fl:~:' + id));
-					if (item) local[id] = { solved: item.done.length, chapter: item.ch + 1 };
-				} catch {
-					/* Empty or unavailable local storage. */
-				}
-			}
-			progress = local;
+	import World from '#lib/World.svelte';
+	let initial = $state(null);
+	async function removeStarter() {
+		try {
+			await api('deselect', { game: 'en_da' });
+			await reloadAtlas();
+		} catch (e) {
+			error = e.message;
 		}
 	}
+	let atlas = $state(null),
+		replacement = $state(null);
 	async function reloadAtlas() {
 		try {
 			atlas = await api('atlas');
-			await readProgress();
 		} catch {
 			error = 'Could not refresh campaign access.';
 		}
@@ -49,8 +38,11 @@
 				)
 			)
 				return;
-			await api('activate', { game: g[0], replace: replace?.game, expectedRun: replace?.id });
-			campaign = true;
+			initial = await api('activate', {
+				game: g[0],
+				replace: replace?.game,
+				expectedRun: replace?.id
+			});
 			active = g;
 			status = 'Online';
 			replacement = null;
@@ -63,20 +55,11 @@
 			busy = false;
 		}
 	}
-	function loaded() {
-		if (campaign && frame?.contentDocument) {
-			const script = frame.contentDocument.createElement('script');
-			script.src = '/campaign.js';
-			frame.contentDocument.body.append(script);
-		}
-		frame?.focus();
-	}
-
 	import { choices } from '../choices';
 	function suggestions(node) {
 		return { destroy: choices(node) };
 	}
-	import { onMount, tick } from 'svelte';
+	import { onMount } from 'svelte';
 	import { valid, strength } from '#lib/rules';
 	const games = [
 		['en_da', 'English · Danish', 'The Missing Page'],
@@ -103,12 +86,7 @@
 		playing = $state(false),
 		volume = $state(0.32),
 		speed = $state(1);
-	let audio,
-		frame = $state(),
-		dialog,
-		queue = Promise.resolve(),
-		pending,
-		timer;
+	let audio, dialog;
 	let clean = $derived(name.trim().toLowerCase()),
 		score = $derived(strength(pwd));
 	async function api(action, data = {}) {
@@ -176,89 +154,17 @@
 			error = e.message;
 		}
 	}
-	function flush() {
-		clearTimeout(timer);
-		if (!pending) return queue;
-		const item = pending;
-		pending = null;
-		queue = queue
-			.then(() => api('save', item))
-			.then(() => {
-				if (!pending) status = 'Saved';
-			})
-			.catch(() => {
-				status = 'Local save only';
-				if (!pending) pending = item;
-			});
-		return queue;
-	}
-	function receive(e) {
-		if (
-			busy ||
-			campaign ||
-			!active ||
-			e.origin !== location.origin ||
-			e.source !== frame?.contentWindow ||
-			e.data?.game !== active[0] ||
-			!user
-		)
-			return;
-		pending = { name: user, game: active[0], state: e.data.state };
-		status = 'Saving…';
-		clearTimeout(timer);
-		timer = setTimeout(flush, 650);
-	}
-	async function launch(g) {
-		if (busy || !ready) return;
-		error = '';
-		busy = true;
-		status = 'Guest';
-		if (!localStorage.getItem('fl-muted')) audio.play().catch(() => {});
-		try {
-			if (user) {
-				const data = await api('load', { name: user, game: g[0] });
-				if (data.state) localStorage.setItem('fl:' + user + ':' + g[0], data.state);
-				status = 'Saved';
-			}
-			active = g;
-			await tick();
-			frame?.focus();
-		} catch (e) {
-			error = e.message;
-			audio.pause();
-		} finally {
-			busy = false;
-		}
-	}
 	async function leave() {
-		if (campaign) {
-			try {
-				await api('leave', { game: active[0] });
-			} catch {
-				error = 'Session will unlock after 90 seconds.';
-			}
-			active = null;
-			campaign = false;
-			await reloadAtlas();
-			return;
-		}
 		busy = true;
-		if (user) {
-			const game = active[0];
-			frame.contentWindow?.save?.();
-			const state = localStorage.getItem('fl:' + user + ':' + game);
-			if (state) pending = { game, name: user, state };
-		}
-		await flush();
-		if (pending) {
-			error = 'Still offline. Your progress is on this device. Try leaving again to sync.';
-			busy = false;
-			return;
+		try {
+			await api('leave', { game: active[0] });
+		} catch {
+			error = 'Your session will unlock after 90 seconds.';
 		}
 		active = null;
+		audio.pause();
 		await reloadAtlas();
 		busy = false;
-		error = '';
 	}
 	function music() {
 		if (audio.paused) {
@@ -268,23 +174,16 @@
 			audio.pause();
 			localStorage.setItem('fl-muted', '1');
 		}
-		frame?.focus();
 	}
 	onMount(() => {
 		audio.volume = volume;
 		api('me')
 			.then((r) => (user = r.name))
-			.catch(() => (error = 'Accounts unavailable. Guest play is still available.'))
+			.catch(() => (error = 'Accounts unavailable. Please retry.'))
 			.finally(() => {
 				ready = true;
 				reloadAtlas();
 			});
-		window.addEventListener('message', receive);
-		window.addEventListener('pagehide', flush);
-		return () => {
-			window.removeEventListener('message', receive);
-			window.removeEventListener('pagehide', flush);
-		};
 	});
 </script>
 
@@ -313,7 +212,6 @@
 		bind:value={speed}
 		onchange={(e) => {
 			audio.playbackRate = +e.currentTarget.value;
-			frame?.focus();
 		}}
 	>
 		{#each [0.5, 0.8, 1, 1.2, 1.5] as v}<option value={v}>{v}×</option>{/each}
@@ -327,12 +225,7 @@
 			{@render controls()}
 		</div>
 		{#if error}<div role="alert">{error}</div>{/if}
-		<iframe
-			bind:this={frame}
-			title={active[2]}
-			src={'/' + active[0] + '?' + (campaign ? '~campaign' : user || '~')}
-			onload={loaded}
-		></iframe>
+		<World game={active[0]} {initial} {api} />
 	</div>
 {:else}
 	<main>
@@ -357,16 +250,24 @@
 			<small>FIELD NOTES　/　01 — 10</small>
 			<h1>Choose your journey</h1>
 			<p>
-				Ten language pairs. Explore three opening chapters in each demo. {user
-					? 'Your discoveries travel with you.'
-					: 'Play as a guest on this device or sign in for separate cloud saves.'}
+				Ten language pairs. Each opening journey has 15 clues. Full campaigns are still in review.
+				{#if !user}Sign in to begin. Free includes English–Danish and three more pairs of your
+					choice.
+				{:else if atlas}
+					{atlas.runs.filter((r) => r.active).length} active · {atlas.access.plan === 'free' &&
+					!atlas.access.permanent.length
+						? 'English–Danish is required on Free.'
+						: ''}
+					{#if (atlas.access.plan !== 'free' || atlas.access.permanent.length) && atlas.runs.some((r) => r.game === 'en_da' && r.active)}
+						<button onclick={removeStarter}>Deselect English–Danish</button>{/if}
+				{/if}
 			</p>
 		</section>
 		{#if error && !auth}<p role="alert">{error}</p>{/if}
 		{#if replacement}
 			<section>
 				<h2>Which campaign should {replacement[1]} replace?</h2>
-				{#each atlas.runs.filter((r) => r.active && r.game !== 'en_da' && !atlas.access.permanent.includes(r.game)) as r}
+				{#each atlas.runs.filter((r) => r.active && (r.game !== 'en_da' || atlas.access.plan !== 'free') && !atlas.access.permanent.includes(r.game)) as r}
 					<button onclick={() => startCampaign(replacement, r)}>
 						{games.find((x) => x[0] === r.game)[1]} · {r.passed} passed
 					</button>
@@ -374,39 +275,30 @@
 				<button onclick={() => (replacement = null)}>Cancel</button>
 			</section>
 		{/if}
-		{#if atlas?.ready.length}
-			<section>
-				<h2>Full campaigns</h2>
-				{#each games.filter((g) => atlas.ready.includes(g[0])) as g}
-					{@const r = atlas.runs.find((x) => x.game === g[0])}
-					<button class="ink" disabled={busy} onclick={() => startCampaign(g)}>
-						{g[1]} · {r ? r.passed + ' solved · ' + r.remaining + ' left today' : 'Start'}
-					</button>
-				{/each}
-			</section>
-		{/if}
 		<div class="grid">
 			{#each games as game, i}
-				<button class="card" disabled={!ready || busy} onclick={() => launch(game)}>
+				<button class="card" disabled={!ready || busy} onclick={() => startCampaign(game)}>
 					<img src={'/' + game[0] + '.jpg'} alt="" /><small>
 						{String(i + 1).padStart(2, '0')}　{game[1]}
 					</small><strong>
 						{game[2]} <span>↗</span>
 					</strong>
-					{#if progress[game[0]]}
-						{@const row = progress[game[0]]}
-						<span class="trail">
-							{row.solved === 15
-								? 'Completed · Revisit'
-								: 'Chapter ' + row.chapter + ' · ' + row.solved + '/15 clues'}
-						</span>
-					{/if}
+					<span class="trail">
+						{#if user && atlas}
+							{@const run = atlas.runs.find((r) => r.game === game[0])}
+							{run?.active
+								? run.passed + ' solved · ' + run.remaining + ' left today'
+								: atlas.access.permanent.includes(game[0])
+									? 'Owned · Play'
+									: 'Select pair'}
+						{:else}Sign in to play{/if}
+					</span>
 				</button>
 			{/each}
 		</div>
 		<Plans {games} {atlas} {user} {api} signin={() => open('login')} />
 		<footer>
-			Fieldlingo · RPG demos <a href="https://jothable.online">Jothable</a><a
+			Fieldlingo · Language adventures <a href="https://jothable.online">Jothable</a><a
 				href="https://neu.jothable.online"
 			>
 				Neu
@@ -687,12 +579,6 @@
 	}
 	.bar option {
 		color: #172924;
-	}
-	iframe {
-		flex: 1;
-		width: 100%;
-		min-height: 0;
-		border: none;
 	}
 	@media (max-width: 1050px) {
 		.grid {

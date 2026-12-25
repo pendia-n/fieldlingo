@@ -40,21 +40,29 @@ export function selection(p, chosen) {
 	return chosen;
 }
 export async function checkout(e, name, b) {
-	if (!forSale(e)) throw Error('Purchases are closed while campaigns are under review.');
+	if (b.action !== 'portal' && !forSale(e))
+		throw Error('Purchases are closed while campaigns are under review.');
 	const api = stripe(e),
 		db = e.DB;
 	const existing = await db
 		.prepare('SELECT customer FROM field_licenses WHERE name=? ORDER BY updated DESC LIMIT 1')
 		.bind(name)
 		.first();
-	if (b.action === 'portal' && existing)
+	if (b.action === 'portal') {
+		if (!existing) throw Error('No billing account.');
 		return api.billingPortal.sessions.create({ customer: existing.customer, return_url: origin });
+	}
 	const p = product(b.product);
 	if (!p) throw Error('Unknown product.');
 	const chosen = selection(p, b.selected);
 	const access = await accessFor(db, name);
 	if ((p.interval && access.plan !== 'free') || chosen.some((g) => access.permanent.includes(g)))
 		throw Error('You already own this access.');
+	return api.checkout.sessions.create(checkoutParams(name, p, chosen, existing), {
+		idempotencyKey: [name, p.id, ...chosen, Math.floor(Date.now() / 60000)].join('-')
+	});
+}
+export function checkoutParams(name, p, chosen, existing) {
 	const metadata = { app: 'fieldlingo', name, product: p.id, selected: chosen.join(',') };
 	const price_data = {
 		currency: 'usd',
@@ -62,22 +70,19 @@ export async function checkout(e, name, b) {
 		product_data: { name: 'Fieldlingo · ' + p.name }
 	};
 	if (p.interval) price_data.recurring = { interval: p.interval };
-	return api.checkout.sessions.create(
-		{
-			mode: p.interval ? 'subscription' : 'payment',
-			metadata,
-			...(existing
-				? { customer: existing.customer }
-				: p.interval
-					? {}
-					: { customer_creation: 'always' }),
-			...(p.interval ? { subscription_data: { metadata } } : {}),
-			success_url: origin + '/?purchase=return',
-			cancel_url: origin + '/#plans',
-			line_items: [{ quantity: 1, price_data }]
-		},
-		{ idempotencyKey: [name, p.id, ...chosen, Math.floor(Date.now() / 60000)].join('-') }
-	);
+	return {
+		mode: p.interval ? 'subscription' : 'payment',
+		metadata,
+		...(existing
+			? { customer: existing.customer }
+			: p.interval
+				? {}
+				: { customer_creation: 'always' }),
+		...(p.interval ? { subscription_data: { metadata } } : { payment_intent_data: { metadata } }),
+		success_url: origin + '/?purchase=return',
+		cancel_url: origin + '/#plans',
+		line_items: [{ quantity: 1, price_data }]
+	};
 }
 export async function webhook(e, request) {
 	if (!e.STRIPE_WEBHOOK_SECRET || !e.STRIPE_SECRET_KEY)

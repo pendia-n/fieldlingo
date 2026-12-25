@@ -22,21 +22,24 @@ export function plan(total, draw = Math.random) {
 }
 export function allowance(game, access) {
 	if (!pairs.includes(game)) throw Error('Unknown campaign');
-	if (game === 'en_da') return 3;
+
 	if (access.permanent.includes(game)) return 15;
 	return access.plan === 'free' ? 3 : 5;
 }
 export function newProfile() {
-	return { slots: [], runs: {}, days: {}, events: {} };
+	return { slots: ['en_da'], runs: {}, days: {}, events: {} };
 }
 function event(profile, key) {
 	profile.events[key] = (profile.events[key] || 0) + 1;
 }
-export function activate(profile, game, access, replace, expectedRun) {
+export function activate(profile, game, access, replace, expectedRun, total = count(game)) {
+	syncSlots(profile, access);
+	if (replace === 'en_da' && !paid(access)) throw Error('English–Danish is required on Free.');
+	if (game === 'en_da') profile.hideStarter = false;
 	if (!pairs.includes(game)) throw Error('Unknown campaign');
 	const { slots, runs } = profile;
 	const permanent = access.permanent.includes(game);
-	if (!permanent && game !== 'en_da') {
+	if (!permanent && !(game === 'en_da' && access.permanent.length)) {
 		const limit = { free: 4, monthly: 7, annual: 9 }[access.plan];
 		if (!limit) throw Error('Invalid plan');
 		const active = slots.filter((g) => !access.permanent.includes(g));
@@ -44,7 +47,7 @@ export function activate(profile, game, access, replace, expectedRun) {
 			if (active.length >= limit) {
 				if (!active.slice(0, limit).includes(replace) || runs[replace]?.id !== expectedRun)
 					throw Error('Confirm the exact campaign to replace');
-				if (access.plan === 'free' && !runs[replace].protected) {
+				if (access.plan === 'free' && !runs[replace]?.protected) {
 					delete runs[replace];
 					event(profile, 'resets');
 				}
@@ -57,7 +60,7 @@ export function activate(profile, game, access, replace, expectedRun) {
 	if (!runs[game]) {
 		runs[game] = {
 			id: crypto.randomUUID(),
-			sizes: plan(count(game)),
+			sizes: plan(total),
 			round: 0,
 			success: 0,
 			passed: [],
@@ -67,7 +70,8 @@ export function activate(profile, game, access, replace, expectedRun) {
 		};
 		event(profile, 'starts');
 	}
-	if (access.plan !== 'free' || permanent) runs[game].protected = true;
+	if (access.plan !== 'free' || permanent || (game === 'en_da' && access.permanent.length))
+		runs[game].protected = true;
 	return runs[game];
 }
 export function remaining(profile, game, access, day) {
@@ -122,7 +126,10 @@ export function submit(profile, game, access, day, appearance, ok, reviewed = fa
 			run.success = 0;
 			event(profile, 'rounds');
 		}
-		if (run.passed.length === count(game) && run.round === run.sizes.length) {
+		if (
+			run.passed.length === run.sizes.reduce((a, b) => a + b, 0) &&
+			run.round === run.sizes.length
+		) {
 			run.completed = true;
 			event(profile, 'completions');
 		}
@@ -133,7 +140,7 @@ export function submit(profile, game, access, day, appearance, ok, reviewed = fa
 
 export function allowed(profile, game, access) {
 	return (
-		game === 'en_da' ||
+		(game === 'en_da' && (access.permanent.length ? !profile.hideStarter : !paid(access))) ||
 		access.permanent.includes(game) ||
 		profile.slots
 			.filter((g) => !access.permanent.includes(g))
@@ -180,4 +187,22 @@ export function chapterMap(run, cases) {
 		.filter((c) => c.milestone)
 		.map((c) => c.milestone);
 	return { unlocked, verified, ending: run.completed && verified === cases.length };
+}
+
+export const paid = (a) => a.plan !== 'free' || a.permanent.length > 0;
+export function syncSlots(p, a) {
+	if (!paid(a)) {
+		p.hideStarter = false;
+		p.slots = ['en_da', ...p.slots.filter((g) => g !== 'en_da')];
+	}
+	if (a.permanent.length) {
+		if (!p.hasBundle) p.hideStarter = false;
+		p.hasBundle = true;
+		p.slots = p.slots.filter((g) => g !== 'en_da');
+	} else p.hasBundle = false;
+}
+export function deselect(p, a) {
+	if (!paid(a)) throw Error('English–Danish is required on Free.');
+	p.slots = p.slots.filter((g) => g !== 'en_da');
+	p.hideStarter = true;
 }

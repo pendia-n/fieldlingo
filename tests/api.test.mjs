@@ -194,3 +194,100 @@ test('editorial simulation replays all 222 actual English–Danish dispatches wi
 	assert.equal(state.book.at(-1).id, 'english-danish-200');
 });
 import { existsSync } from 'node:fs';
+import { checkoutParams } from '../src/lib/server/billing.js';
+import { gameDay } from '../src/lib/server/play.js';
+import openings from '../src/lib/server/openings.json' with { type: 'json' };
+test('all ten opening journeys can be completed without shipping answer keys', async () => {
+	for (const [game, rows] of Object.entries(openings)) {
+		const env = mk();
+		const send = (action, i, fields = {}) =>
+			play(
+				env,
+				'test',
+				'sid',
+				{ action, game, ...fields },
+				undefined,
+				Math.floor(i / 3) * 86400000
+			);
+		let state = await send('activate', 0);
+		for (const [i, row] of rows.entries()) {
+			if (!state.task) state = await send('journey', i);
+			assert.equal(state.task.id, row.id);
+			assert.equal(state.task.correctAnswer, undefined);
+			assert.ok(state.task.options.includes(row.correctAnswer));
+			state = await send('answer', i, {
+				appearance: state.task.appearance,
+				answer: row.correctAnswer
+			});
+		}
+		assert.equal(state.ending, true);
+		assert.equal(state.unlocked.length, 3);
+	}
+});
+test('matching archived discoveries import once and a free replacement still resets', async () => {
+	const env = mk();
+	env.sqlite
+		.prepare('INSERT INTO journeys VALUES(?,?,?)')
+		.run('test', 'we_ir', JSON.stringify({ done: [openings.we_ir[0].id, 'unrelated'] }));
+	const start = (game, replace, expectedRun) =>
+		play(env, 'test', 'sid', { action: 'activate', game, replace, expectedRun });
+	const id = async (game) =>
+		(await play(env, 'test', 'sid', { action: 'atlas' })).runs.find((r) => r.game === game).id;
+	assert.equal((await start('we_ir')).passed, 1);
+	await start('he_la');
+	await start('ic_on');
+	await start('ca_ba', 'we_ir', await id('we_ir'));
+	assert.equal((await start('we_ir', 'ca_ba', await id('ca_ba'))).passed, 0);
+});
+test('starter counts towards four, paid opt out, expiration restores without losing saves', async () => {
+	const e = mk(),
+		send = (action, game = 'en_da', extra = {}) =>
+			play(e, 'test', 'sid', { action, game, ...extra });
+	assert.deepEqual(
+		(await send('atlas')).runs.map((r) => r.game),
+		['en_da']
+	);
+	for (const id of ['we_ir', 'ic_on', 'he_la']) await send('activate', id);
+	await assert.rejects(send('activate', 'ca_ba'), /Confirm/);
+	await assert.rejects(send('activate', 'ca_ba', { replace: 'en_da' }), /required/);
+	await assert.rejects(send('deselect'), /required/);
+	e.sqlite.exec(
+		"INSERT INTO field_licenses VALUES('sub','test','monthly','[]','cus','active',4000000000000,1)"
+	);
+	await send('deselect');
+	assert.equal((await send('atlas')).runs.length, 3);
+	e.sqlite.exec('UPDATE field_licenses SET until=0');
+	assert.equal((await send('atlas')).runs.length, 4);
+	e.sqlite.exec(
+		`INSERT INTO field_licenses VALUES('cs','test','keep3','["he_la","de_co","ic_on"]','cus','paid',NULL,2)`
+	);
+	assert.equal((await send('atlas')).runs.find((r) => r.game === 'en_da').active, true);
+	await send('deselect');
+	assert.equal(
+		(await send('atlas')).runs.some((r) => r.game === 'en_da'),
+		false
+	);
+	await send('activate');
+	assert.equal((await send('atlas')).runs.find((r) => r.game === 'en_da').active, true);
+});
+test('checkout modes, prices, selections and daily boundary', () => {
+	for (const p of plans.slice(1)) {
+		const chosen = selection(
+			p,
+			['we_ir', 'he_la', 'de_co', 'ic_on', 'ca_ba', 'fa_op', 'at_ko', 'ak_su', 'es_na'].slice(
+				0,
+				p.slots
+			)
+		);
+		const c = checkoutParams('test', p, chosen);
+		assert.equal(c.mode, p.interval ? 'subscription' : 'payment');
+		assert.equal(c.line_items[0].price_data.unit_amount, p.amount * 100);
+		assert.equal(c.line_items[0].price_data.recurring?.interval, p.interval);
+		assert.equal(
+			(c.subscription_data || c.payment_intent_data).metadata.selected,
+			chosen.join(',')
+		);
+	}
+	assert.equal(gameDay(Date.parse('2026-01-01T21:04:59Z')), '2026-01-01');
+	assert.equal(gameDay(Date.parse('2026-01-01T21:05:00Z')), '2026-01-02');
+});

@@ -20,7 +20,7 @@ export async function POST({ request, cookies, url }) {
 	const { DB, LIMITER } = env;
 	const b = await request.json().catch(() => null);
 	if (!b || typeof b.action !== 'string') return fail('Invalid request');
-	const { action, game, state } = b,
+	const { action } = b,
 		now = Date.now(),
 		sid = hash(cookies.get('fl_session') || '');
 	const query = (sql, ...args) => DB.prepare(sql).bind(...args);
@@ -83,6 +83,7 @@ export async function POST({ request, cookies, url }) {
 		[
 			'atlas',
 			'activate',
+			'deselect',
 			'journey',
 			'answer',
 			'note',
@@ -103,57 +104,5 @@ export async function POST({ request, cookies, url }) {
 			);
 		}
 	}
-	if (!name || name !== b.name) return fail('Please sign in again.', 401);
-	if (action === 'summaries') {
-		const { results } = await query(
-			"SELECT game,json_array_length(state,'$.done') solved, json_extract(state,'$.ch')+1 chapter FROM journeys WHERE name=? AND json_valid(state)",
-			name
-		).all();
-		return reply({
-			summaries: Object.fromEntries(
-				results.map((r) => [r.game, { solved: r.solved, chapter: r.chapter }])
-			)
-		});
-	}
-	if (
-		![
-			'en_da',
-			'we_ir',
-			'ak_su',
-			'at_ko',
-			'ca_ba',
-			'de_co',
-			'es_na',
-			'fa_op',
-			'he_la',
-			'ic_on'
-		].includes(game)
-	)
-		return fail('Unknown game');
-	if (action === 'load')
-		return reply({
-			state: (await query('SELECT state FROM journeys WHERE name=? AND game=?', name, game).first())
-				?.state
-		});
-	if (action !== 'save' || typeof state !== 'string' || state.length > 4096)
-		return fail('Invalid save');
-	const p = JSON.parse(state);
-	if (
-		!p ||
-		![0, 1, 2].includes(p.ch) ||
-		![p.x, p.z, p.turn, p.used].every(Number.isFinite) ||
-		!['opened', 'held', 'done', 'chests'].every((k) => Array.isArray(p[k])) ||
-		!p.chests.every((i) => [0, 1, 2].includes(i)) ||
-		!p.opened.every((v) => typeof v === 'boolean') ||
-		(![null, 0, 1, 2].includes(p.carried) &&
-			!(game === 'en_da' && typeof p.carried === 'string' && p.carried.length <= 80))
-	)
-		return fail('Invalid progress');
-	await query(
-		'INSERT INTO journeys VALUES(?,?,?) ON CONFLICT(name,game) DO UPDATE SET state=excluded.state',
-		name,
-		game,
-		state
-	).run();
-	return reply({ saved: true });
+	return fail('Unknown action', 400);
 }

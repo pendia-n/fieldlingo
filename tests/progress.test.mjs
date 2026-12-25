@@ -55,7 +55,7 @@ test('miss consumes one, network replay consumes nothing, allowance survives log
 });
 test('only replaced free run restarts, upgrade retains current run, permanent adds independent slots', () => {
 	const p = newProfile(),
-		g = pairs.slice(1);
+		g = pairs;
 	g.slice(0, 4).forEach((id) => activate(p, id, free));
 	const before = structuredClone(p.runs);
 	assert.throws(() => activate(p, g[4], free, g[2], 'stale'));

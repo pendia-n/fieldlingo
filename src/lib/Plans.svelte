@@ -23,15 +23,18 @@
 
 <section id="plans" aria-label="Plans">
 	<small>FIELD ACCESS　/　USD</small>
-	<h2>{atlas?.forSale ? 'Choose your plan' : 'Planned campaign pricing'}</h2>
+	<h2>Plans &amp; pricing</h2>
 	<p>
-		{atlas?.forSale
-			? 'Plans apply to the nine specialist campaigns.'
-			: 'All ten demos are free. Full campaigns are under review and purchases are closed.'} English–Danish
-		stays free, outside your specialist slots.
+		Free includes English–Danish and three pairs you choose. Subscribers can replace English–Danish.
+		Permanent bundles include English–Danish free alongside your chosen specialist pairs. Paid
+		players can remove it and add it back.
+		{#if !atlas?.forSale}
+			Checkout is closed while full campaigns are under review.{/if}
 	</p>
-	{#if user}<p>
-			Current access · {atlas?.access.plan || 'free'}
+	{#if user && atlas}<p>
+			Current access · {atlas.access.plan === 'free' && atlas.access.permanent.length
+				? 'Permanent bundle'
+				: atlas.access.plan}
 			{#if atlas?.access.permanent.length}
 				· {atlas.access.permanent.length} permanent{/if}
 			{#if atlas?.access.portal}<button onclick={() => buy(null)}>Manage subscription</button>{/if}
@@ -53,7 +56,14 @@
 						{plan.interval ? ' / ' + plan.interval : plan.amount ? ' once' : ''}
 					</span>
 				</h3>
-				<p>{plan.slots} specialist pairs<br />{plan.daily} new cases per pair daily</p>
+				<p>
+					{plan.id === 'free'
+						? '4 pairs including English–Danish'
+						: plan.interval
+							? plan.slots + ' pairs of your choice'
+							: plan.slots + ' specialist pairs + English–Danish'}<br />{plan.daily} daily attempts per
+					{plan.amount && !plan.interval ? 'purchased ' : ''}pair
+				</p>
 				{#if plan.amount && atlas?.forSale}<button disabled={working} onclick={() => buy(plan)}>
 						Choose {plan.name}
 					</button>{/if}
@@ -61,7 +71,7 @@
 		{/each}
 	</div>
 	<p>
-		Allowances reset at 00:00 UTC. A wrong answer uses one case. On Free, replacing a pair resets
+		Allowances reset at 00:05 UTC+3. A wrong answer uses one case. On Free, replacing a pair resets
 		only that pair’s free progress. Paid progress is preserved. Permanent access still has a daily
 		limit. All campaigns require an internet connection.
 	</p>

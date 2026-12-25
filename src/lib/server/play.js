@@ -1,4 +1,8 @@
 import catalog from './catalog.json' with { type: 'json' };
+import openings from './openings.json' with { type: 'json' };
+import { syncSlots, deselect } from './progress.js';
+const library = { ...openings, ...catalog.cases };
+export const gameDay = (now) => new Date(now + 175 * 60000).toISOString().slice(0, 10);
 import { timeline } from './story.js';
 import {
 	newProfile,
@@ -13,14 +17,15 @@ import {
 	pairs
 } from './progress.js';
 import { accessFor, checkout, forSale } from './billing.js';
-export async function play(env, name, sid, b, inventory = catalog.cases, now = Date.now()) {
+export async function play(env, name, sid, b, inventory = library, now = Date.now()) {
 	const { game, action } = b,
 		db = env.DB;
 	const query = (sql, ...args) => db.prepare(sql).bind(...args);
-	const day = new Date(now).toISOString().slice(0, 10);
+	const day = gameDay(now);
 	const access = name ? await accessFor(db, name) : { plan: 'free', permanent: [] };
 	const row = name ? await query('SELECT * FROM field_profiles WHERE name=?', name).first() : null;
 	const profile = row ? JSON.parse(row.body) : newProfile();
+	syncSlots(profile, access);
 	if (action === 'atlas') {
 		const runs = Object.entries(profile.runs).map(([id, r]) => ({
 			game: id,
@@ -30,6 +35,13 @@ export async function play(env, name, sid, b, inventory = catalog.cases, now = D
 			protected: !!r.protected,
 			remaining: remaining(profile, id, access, day)
 		}));
+		if (!profile.runs.en_da && allowed(profile, 'en_da', access))
+			runs.push({
+				game: 'en_da',
+				active: true,
+				passed: 0,
+				remaining: remaining(profile, 'en_da', access, day)
+			});
 		return { access, runs, ready: Object.keys(inventory), forSale: forSale(env) };
 	}
 	if (!name) throw Error('Sign in first.');
@@ -38,11 +50,60 @@ export async function play(env, name, sid, b, inventory = catalog.cases, now = D
 		return { url };
 	}
 	if (!pairs.includes(game) || !inventory[game]) throw Error('This campaign is under review.');
-	const rows = timeline(game, inventory[game]);
+	const rows =
+		inventory[game] === openings[game] ? openings[game] : timeline(game, inventory[game]);
 	if (row?.active_session && row.active_session !== sid && now - row.touched < 90000)
 		throw Error('Another device has an active journey. Close it and wait 90 seconds.');
+	if (action === 'deselect') {
+		if (game !== 'en_da') throw Error('Invalid selection');
+		deselect(profile, access);
+		const result = row
+			? await query(
+					'UPDATE field_profiles SET revision=revision+1,body=? WHERE name=? AND revision=?',
+					JSON.stringify(profile),
+					name,
+					row.revision
+				).run()
+			: await query(
+					'INSERT OR IGNORE INTO field_profiles VALUES(?,1,?,NULL,?)',
+					name,
+					JSON.stringify(profile),
+					now
+				).run();
+		if (!result.meta.changes) throw Error('Reload your atlas.');
+		return { saved: true };
+	}
 	if (action === 'activate') {
-		activate(profile, game, access, b.replace, b.expectedRun);
+		const started = activate(profile, game, access, b.replace, b.expectedRun, rows.length);
+		// Old saves only apply to the opening edition, never to paid campaign scores.
+		profile.imported ??= {};
+		if (rows === openings[game] && !profile.imported[game] && !started.ids) {
+			const old = await query(
+				'SELECT state FROM journeys WHERE name=? AND game=? AND json_valid(state)',
+				name,
+				game
+			).first();
+			const done = old && JSON.parse(old.state)?.done;
+			if (Array.isArray(done)) {
+				for (const [index, c] of rows.entries()) {
+					if (!done.includes(c.id)) continue;
+					started.passed.push(index);
+					started.history.push({
+						index,
+						round: started.round,
+						ok: true,
+						imported: true,
+						appearance: 'archive-' + index
+					});
+					if (++started.success === started.sizes[started.round]) {
+						started.round++;
+						started.success = 0;
+					}
+				}
+				started.completed = started.passed.length === rows.length;
+			}
+			profile.imported[game] = true;
+		}
 		if (access.plan !== 'free') for (const run of Object.values(profile.runs)) run.protected = true;
 	}
 	const run = profile.runs[game];
@@ -119,6 +180,7 @@ export async function play(env, name, sid, b, inventory = catalog.cases, now = D
 		const c = rows[next.index];
 		task = {
 			...next,
+			scene: c.scene,
 			id: c.id,
 			location: c.rpg_location,
 			action: c.playerAction,
@@ -176,7 +238,7 @@ export async function play(env, name, sid, b, inventory = catalog.cases, now = D
 		required: run.sizes[run.round] || 0,
 		success: run.success,
 		passed: run.passed.length,
-		total: count(game),
+		total: rows.length,
 		returning: Object.keys(run.missed).length,
 		remaining: remaining(profile, game, access, day),
 		daily: allowance(game, access)

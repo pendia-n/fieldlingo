@@ -1,0 +1,3527 @@
+{
+  "ak_su": [
+    {
+      "question": "bītu",
+      "evidence": "Which meaning fits?",
+      "lesson": "A roof and walls shelter a family.",
+      "answerOptions": [
+        "House",
+        "Water",
+        "Mountain"
+      ],
+      "correctAnswer": "House",
+      "explanation": "bītu · house — A roof and walls shelter a family. ",
+      "reinforcement": "A student’s seal turns up under the first shard.",
+      "id": "akkadian-sumerian-extension-21",
+      "rpg_location": "Picture posts",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Nara",
+        "intro": "A tray of school tablets broke on the road to the kiln. The apprentice left five picture seals to guide us.",
+        "title": "Canal school",
+        "context": ""
+      }
+    },
+    {
+      "question": "šadû · šamšu · mû",
+      "evidence": "Find the word for “water”.",
+      "lesson": "Look for the label beginning with “m”.",
+      "answerOptions": [
+        "šadû",
+        "šamšu",
+        "mû"
+      ],
+      "correctAnswer": "mû",
+      "explanation": "mû · water — A clear drop falls into the drinking jar. ",
+      "reinforcement": "Next stop · Canal school / 3 of 5",
+      "id": "akkadian-sumerian-extension-03",
+      "rpg_location": "Supply stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Nara",
+        "intro": "A tray of school tablets broke on the road to the kiln. The apprentice left five picture seals to guide us.",
+        "title": "Canal school",
+        "context": ""
+      }
+    },
+    {
+      "question": "bītu · šarru · šadû",
+      "evidence": "Find the word for “king”.",
+      "lesson": "Look for the label beginning with “š”.",
+      "answerOptions": [
+        "bītu",
+        "šarru",
+        "šadû"
+      ],
+      "correctAnswer": "šarru",
+      "explanation": "šarru · king — The crown stands for the ruler. ",
+      "reinforcement": "Two broken corners fit. The reed marks point to the school.",
+      "id": "akkadian-sumerian-extension-23",
+      "rpg_location": "Writing desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Nara",
+        "intro": "A tray of school tablets broke on the road to the kiln. The apprentice left five picture seals to guide us.",
+        "title": "Canal school",
+        "context": "The school tablet has lost its caption. The crown stands for the ruler."
+      }
+    },
+    {
+      "question": "šadû",
+      "evidence": "Which meaning fits?",
+      "lesson": "A high peak breaks the skyline.",
+      "answerOptions": [
+        "Mountain",
+        "House",
+        "Water"
+      ],
+      "correctAnswer": "Mountain",
+      "explanation": "šadû · mountain — A high peak breaks the skyline. ",
+      "reinforcement": "Next stop · Canal school / 5 of 5",
+      "id": "akkadian-sumerian-extension-36",
+      "rpg_location": "Trail signs",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Nara",
+        "intro": "A tray of school tablets broke on the road to the kiln. The apprentice left five picture seals to guide us.",
+        "title": "Canal school",
+        "context": ""
+      }
+    },
+    {
+      "question": "šamšu",
+      "evidence": "Recover the meaning.",
+      "lesson": "The round golden disc marks daylight.",
+      "answerOptions": [
+        "House",
+        "King",
+        "Sun"
+      ],
+      "correctAnswer": "Sun",
+      "explanation": "šamšu · sun — The round golden disc marks daylight. Normalised words and sign readings. The little ₂ distinguishes sign readings. It is not a second syllable.",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "akkadian-sumerian-extension-13",
+      "rpg_location": "Sorting case",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Nara",
+        "intro": "A tray of school tablets broke on the road to the kiln. The apprentice left five picture seals to guide us.",
+        "title": "Canal school",
+        "context": "The pictures are missing from this tray. Read the label and choose the meaning. Open the hint if you need a clue."
+      },
+      "milestone": "Five pieces fit. A note from Iddin points towards Reed landing. Take the second trail."
+    },
+    {
+      "question": "kur",
+      "evidence": "Which meaning fits?",
+      "lesson": "A high peak breaks the skyline.",
+      "answerOptions": [
+        "House",
+        "Water",
+        "Mountain"
+      ],
+      "correctAnswer": "Mountain",
+      "explanation": "kur · mountain — A high peak breaks the skyline. ",
+      "reinforcement": "A boatman slips a second list out of the reed basket.",
+      "id": "akkadian-sumerian-extension-28",
+      "rpg_location": "Landing signs",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Iddin",
+        "intro": "The reed boat carried a second list. Read the Sumerian labels to recover the other half of the lesson.",
+        "title": "Reed landing",
+        "context": ""
+      }
+    },
+    {
+      "question": "lugal · utu · e₂",
+      "evidence": "Find the word for “sun”.",
+      "lesson": "Look for the label beginning with “u”.",
+      "answerOptions": [
+        "lugal",
+        "utu",
+        "e₂"
+      ],
+      "correctAnswer": "utu",
+      "explanation": "utu · sun — The round golden disc marks daylight. ",
+      "reinforcement": "Next stop · Reed landing / 3 of 5",
+      "id": "akkadian-sumerian-extension-11",
+      "rpg_location": "Proof table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Iddin",
+        "intro": "The reed boat carried a second list. Read the Sumerian labels to recover the other half of the lesson.",
+        "title": "Reed landing",
+        "context": "The school tablet has lost its caption. The round golden disc marks daylight."
+      }
+    },
+    {
+      "question": "e₂ · lugal · kur",
+      "evidence": "Find the word for “house”.",
+      "lesson": "Look for the label beginning with “e”.",
+      "answerOptions": [
+        "e₂",
+        "lugal",
+        "kur"
+      ],
+      "correctAnswer": "e₂",
+      "explanation": "e₂ · house — A roof and walls shelter a family. ",
+      "reinforcement": "Next stop · Reed landing / 4 of 5",
+      "id": "akkadian-sumerian-extension-18",
+      "rpg_location": "Supply stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Iddin",
+        "intro": "The reed boat carried a second list. Read the Sumerian labels to recover the other half of the lesson.",
+        "title": "Reed landing",
+        "context": ""
+      }
+    },
+    {
+      "question": "a",
+      "evidence": "Recover the meaning.",
+      "lesson": "A clear drop falls into the drinking jar.",
+      "answerOptions": [
+        "King",
+        "Sun",
+        "Water"
+      ],
+      "correctAnswer": "Water",
+      "explanation": "a · water — A clear drop falls into the drinking jar. ",
+      "reinforcement": "The last wet tablet is ready for its two columns.",
+      "id": "akkadian-sumerian-extension-02",
+      "rpg_location": "Reading desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Iddin",
+        "intro": "The reed boat carried a second list. Read the Sumerian labels to recover the other half of the lesson.",
+        "title": "Reed landing",
+        "context": "The pictures are missing from this tray. Read the label and choose the meaning. Open the hint if you need a clue."
+      }
+    },
+    {
+      "question": "lugal",
+      "evidence": "Which meaning fits?",
+      "lesson": "The crown stands for the ruler.",
+      "answerOptions": [
+        "House",
+        "King",
+        "Sun"
+      ],
+      "correctAnswer": "King",
+      "explanation": "lugal · king — The crown stands for the ruler. Normalised words and sign readings. The little ₂ distinguishes sign readings. It is not a second syllable.",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "akkadian-sumerian-extension-14",
+      "rpg_location": "Last markers",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Iddin",
+        "intro": "The reed boat carried a second list. Read the Sumerian labels to recover the other half of the lesson.",
+        "title": "Reed landing",
+        "context": ""
+      },
+      "milestone": "Your two sets are ready. Aya needs them at Kiln courtyard before dark."
+    },
+    {
+      "question": "lugal",
+      "evidence": "Find the Akkadian partner.",
+      "lesson": "The crown stands for the ruler. The partner starts with “š”.",
+      "answerOptions": [
+        "bītu",
+        "šarru",
+        "šadû"
+      ],
+      "correctAnswer": "šarru",
+      "explanation": "šarru ↔ lugal · king — The crown stands for the ruler. ",
+      "reinforcement": "Next stop · Kiln courtyard / 2 of 5",
+      "id": "akkadian-sumerian-extension-04",
+      "rpg_location": "Pairing table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Aya",
+        "intro": "The clay is still soft. Pair the two lists and stamp the school tablet before it dries.",
+        "title": "Kiln courtyard",
+        "context": "Choose the matching label for the facing page."
+      }
+    },
+    {
+      "question": "šamšu",
+      "evidence": "Find the Sumerian partner.",
+      "lesson": "The partner starts with “u”.",
+      "answerOptions": [
+        "utu",
+        "a",
+        "lugal"
+      ],
+      "correctAnswer": "utu",
+      "explanation": "šamšu ↔ utu · sun — The round golden disc marks daylight. ",
+      "reinforcement": "Next stop · Kiln courtyard / 3 of 5",
+      "id": "akkadian-sumerian-extension-16",
+      "rpg_location": "Exchange stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Aya",
+        "intro": "The clay is still soft. Pair the two lists and stamp the school tablet before it dries.",
+        "title": "Kiln courtyard",
+        "context": ""
+      }
+    },
+    {
+      "question": "bīt＿",
+      "evidence": "Finish the Akkadian word.",
+      "lesson": "The matching label in Sumerian reads e₂.",
+      "answerOptions": [
+        "û",
+        "b",
+        "u"
+      ],
+      "correctAnswer": "u",
+      "explanation": "bītu ↔ e₂ · house — A roof and walls shelter a family. ",
+      "reinforcement": "The kiln door swings open.",
+      "id": "akkadian-sumerian-extension-22",
+      "rpg_location": "Repair desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Aya",
+        "intro": "The clay is still soft. Pair the two lists and stamp the school tablet before it dries.",
+        "title": "Kiln courtyard",
+        "context": "The last stroke on the school tablet has faded. Choose the missing ending for “house”."
+      }
+    },
+    {
+      "question": "＿",
+      "evidence": "Finish the Sumerian word.",
+      "lesson": "The matching label in Akkadian reads mû.",
+      "answerOptions": [
+        "₂",
+        "a",
+        "l"
+      ],
+      "correctAnswer": "a",
+      "explanation": "mû ↔ a · water — A clear drop falls into the drinking jar. ",
+      "reinforcement": "Next stop · Kiln courtyard / 5 of 5",
+      "id": "akkadian-sumerian-extension-29",
+      "rpg_location": "Last impression",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Aya",
+        "intro": "The clay is still soft. Pair the two lists and stamp the school tablet before it dries.",
+        "title": "Kiln courtyard",
+        "context": "The last stroke on the school tablet has faded. Choose the missing ending for “water”."
+      }
+    },
+    {
+      "question": "Fired in clay",
+      "evidence": "Match in order · šamšu / a / šadû",
+      "lesson": "The round golden disc marks daylight. · A clear drop falls into the drinking jar. · A high peak breaks the skyline.",
+      "answerOptions": [
+        "Mountain · Sun · Water",
+        "Mountain · Water · Sun",
+        "Sun · Mountain · Water",
+        "Sun · Water · Mountain",
+        "Water · Mountain · Sun",
+        "Water · Sun · Mountain"
+      ],
+      "correctAnswer": "Sun · Water · Mountain",
+      "explanation": "Fired in clay — šamšu = Sun • a = Water • šadû = Mountain",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "akkadian-sumerian-extension-30",
+      "rpg_location": "Closing arch",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Aya",
+        "intro": "The clay is still soft. Pair the two lists and stamp the school tablet before it dries.",
+        "title": "Kiln courtyard",
+        "context": ""
+      },
+      "milestone": "The two columns survive the firing. The next class can read the lesson together."
+    }
+  ],
+  "at_ko": [
+    {
+      "question": "θάλαττα",
+      "evidence": "Which meaning fits?",
+      "lesson": "Several waves mark the open salt water.",
+      "answerOptions": [
+        "Water",
+        "Sea",
+        "Sun"
+      ],
+      "correctAnswer": "Sea",
+      "explanation": "θάλαττα · sea — Several waves mark the open salt water. ",
+      "reinforcement": "A stagehand rolls a painted backdrop into place.",
+      "id": "attic-koine-extension-06",
+      "rpg_location": "Picture posts",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Thaleia",
+        "intro": "A travelling theatre has lost the painted cues for its sea voyage. Rebuild the first scene from the Attic script.",
+        "title": "Hill theatre",
+        "context": ""
+      }
+    },
+    {
+      "question": "ἥλιος · ὕδωρ · βιβλίον",
+      "evidence": "Find the word for “sun”.",
+      "lesson": "Look for the label beginning with “ἥ”.",
+      "answerOptions": [
+        "ἥλιος",
+        "ὕδωρ",
+        "βιβλίον"
+      ],
+      "correctAnswer": "ἥλιος",
+      "explanation": "ἥλιος · sun — The round golden disc marks daylight. ",
+      "reinforcement": "Next stop · Hill theatre / 3 of 5",
+      "id": "attic-koine-extension-18",
+      "rpg_location": "Supply stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Thaleia",
+        "intro": "A travelling theatre has lost the painted cues for its sea voyage. Rebuild the first scene from the Attic script.",
+        "title": "Hill theatre",
+        "context": ""
+      }
+    },
+    {
+      "question": "ὕδωρ · θάλαττα · οἶκος",
+      "evidence": "Find the word for “house”.",
+      "lesson": "Look for the label beginning with “ο”.",
+      "answerOptions": [
+        "ὕδωρ",
+        "θάλαττα",
+        "οἶκος"
+      ],
+      "correctAnswer": "οἶκος",
+      "explanation": "οἶκος · house — A roof and walls shelter a family. ",
+      "reinforcement": "A missing cue turns up inside a rolled sail.",
+      "id": "attic-koine-extension-12",
+      "rpg_location": "Writing desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Thaleia",
+        "intro": "A travelling theatre has lost the painted cues for its sea voyage. Rebuild the first scene from the Attic script.",
+        "title": "Hill theatre",
+        "context": "The stage cue has lost its caption. A roof and walls shelter a family."
+      }
+    },
+    {
+      "question": "ὕδωρ",
+      "evidence": "Which meaning fits?",
+      "lesson": "A clear drop falls into the drinking jar.",
+      "answerOptions": [
+        "Sun",
+        "Water",
+        "Sea"
+      ],
+      "correctAnswer": "Water",
+      "explanation": "ὕδωρ · water — A clear drop falls into the drinking jar. ",
+      "reinforcement": "Next stop · Hill theatre / 5 of 5",
+      "id": "attic-koine-extension-01",
+      "rpg_location": "Trail signs",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Thaleia",
+        "intro": "A travelling theatre has lost the painted cues for its sea voyage. Rebuild the first scene from the Attic script.",
+        "title": "Hill theatre",
+        "context": ""
+      }
+    },
+    {
+      "question": "βιβλίον",
+      "evidence": "Recover the meaning.",
+      "lesson": "A stack of bound pages opens at the spine.",
+      "answerOptions": [
+        "Book",
+        "Sea",
+        "House"
+      ],
+      "correctAnswer": "Book",
+      "explanation": "βιβλίον · book — A stack of bound pages opens at the spine. These are two stages of Greek. Watch for Attic ττ and Koine σσ in the word for sea. Many forms are shared.",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "attic-koine-extension-43",
+      "rpg_location": "Sorting case",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Thaleia",
+        "intro": "A travelling theatre has lost the painted cues for its sea voyage. Rebuild the first scene from the Attic script.",
+        "title": "Hill theatre",
+        "context": "The pictures are missing from this tray. Read the label and choose the meaning. Open the hint if you need a clue."
+      },
+      "milestone": "Five pieces fit. A note from Leon points towards Island quay. Take the second trail."
+    },
+    {
+      "question": "ὕδωρ",
+      "evidence": "Which meaning fits?",
+      "lesson": "A clear drop falls into the drinking jar.",
+      "answerOptions": [
+        "Water",
+        "Sea",
+        "Sun"
+      ],
+      "correctAnswer": "Water",
+      "explanation": "ὕδωρ · water — A clear drop falls into the drinking jar. ",
+      "reinforcement": "The second troupe answers with a different spelling.",
+      "id": "attic-koine-extension-23",
+      "rpg_location": "Landing signs",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Leon",
+        "intro": "The island troupe uses a later Greek script. Find the cues that still work and the ones with different spelling.",
+        "title": "Island quay",
+        "context": ""
+      }
+    },
+    {
+      "question": "θάλασσα · οἶκος · βιβλίον",
+      "evidence": "Find the word for “book”.",
+      "lesson": "Look for the label beginning with “β”.",
+      "answerOptions": [
+        "θάλασσα",
+        "οἶκος",
+        "βιβλίον"
+      ],
+      "correctAnswer": "βιβλίον",
+      "explanation": "βιβλίον · book — A stack of bound pages opens at the spine. ",
+      "reinforcement": "Next stop · Island quay / 3 of 5",
+      "id": "attic-koine-extension-33",
+      "rpg_location": "Proof table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Leon",
+        "intro": "The island troupe uses a later Greek script. Find the cues that still work and the ones with different spelling.",
+        "title": "Island quay",
+        "context": "The stage cue has lost its caption. A stack of bound pages opens at the spine."
+      }
+    },
+    {
+      "question": "ὕδωρ · θάλασσα · οἶκος",
+      "evidence": "Find the word for “sea”.",
+      "lesson": "Look for the label beginning with “θ”.",
+      "answerOptions": [
+        "ὕδωρ",
+        "θάλασσα",
+        "οἶκος"
+      ],
+      "correctAnswer": "θάλασσα",
+      "explanation": "θάλασσα · sea — Several waves mark the open salt water. ",
+      "reinforcement": "Next stop · Island quay / 4 of 5",
+      "id": "attic-koine-extension-37",
+      "rpg_location": "Supply stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Leon",
+        "intro": "The island troupe uses a later Greek script. Find the cues that still work and the ones with different spelling.",
+        "title": "Island quay",
+        "context": ""
+      }
+    },
+    {
+      "question": "ἥλιος",
+      "evidence": "Recover the meaning.",
+      "lesson": "The round golden disc marks daylight.",
+      "answerOptions": [
+        "Sun",
+        "House",
+        "Book"
+      ],
+      "correctAnswer": "Sun",
+      "explanation": "ἥλιος · sun — The round golden disc marks daylight. ",
+      "reinforcement": "The orchestra waits for the stage signals.",
+      "id": "attic-koine-extension-26",
+      "rpg_location": "Reading desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Leon",
+        "intro": "The island troupe uses a later Greek script. Find the cues that still work and the ones with different spelling.",
+        "title": "Island quay",
+        "context": "The pictures are missing from this tray. Read the label and choose the meaning. Open the hint if you need a clue."
+      }
+    },
+    {
+      "question": "οἶκος",
+      "evidence": "Which meaning fits?",
+      "lesson": "A roof and walls shelter a family.",
+      "answerOptions": [
+        "Book",
+        "Sea",
+        "House"
+      ],
+      "correctAnswer": "House",
+      "explanation": "οἶκος · house — A roof and walls shelter a family. These are two stages of Greek. Watch for Attic ττ and Koine σσ in the word for sea. Many forms are shared.",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "attic-koine-extension-52",
+      "rpg_location": "Last markers",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Leon",
+        "intro": "The island troupe uses a later Greek script. Find the cues that still work and the ones with different spelling.",
+        "title": "Island quay",
+        "context": ""
+      },
+      "milestone": "Your two sets are ready. Melia needs them at Harbour stage before dark."
+    },
+    {
+      "question": "οἶκος",
+      "evidence": "Find the Attic Greek partner.",
+      "lesson": "A roof and walls shelter a family. The partner starts with “ο”.",
+      "answerOptions": [
+        "ὕδωρ",
+        "θάλαττα",
+        "οἶκος"
+      ],
+      "correctAnswer": "οἶκος",
+      "explanation": "οἶκος ↔ οἶκος · house — A roof and walls shelter a family. ",
+      "reinforcement": "Next stop · Harbour stage / 2 of 5",
+      "id": "attic-koine-extension-05",
+      "rpg_location": "Pairing table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Melia",
+        "intro": "Two troupes share one stage tonight. Order their cue cards so the painted ship can sail.",
+        "title": "Harbour stage",
+        "context": "Choose the matching label for the facing page."
+      }
+    },
+    {
+      "question": "βιβλίον",
+      "evidence": "Find the Koine Greek partner.",
+      "lesson": "The partner starts with “β”.",
+      "answerOptions": [
+        "οἶκος",
+        "βιβλίον",
+        "ἥλιος"
+      ],
+      "correctAnswer": "βιβλίον",
+      "explanation": "βιβλίον ↔ βιβλίον · book — A stack of bound pages opens at the spine. ",
+      "reinforcement": "Next stop · Harbour stage / 3 of 5",
+      "id": "attic-koine-extension-25",
+      "rpg_location": "Exchange stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Melia",
+        "intro": "Two troupes share one stage tonight. Order their cue cards so the painted ship can sail.",
+        "title": "Harbour stage",
+        "context": ""
+      }
+    },
+    {
+      "question": "θάλαττ＿",
+      "evidence": "Finish the Attic Greek word.",
+      "lesson": "The matching label in Koine Greek reads θάλασσα.",
+      "answerOptions": [
+        "α",
+        "ς",
+        "ρ"
+      ],
+      "correctAnswer": "α",
+      "explanation": "θάλαττα ↔ θάλασσα · sea — Several waves mark the open salt water. ",
+      "reinforcement": "The curtain ropes draw tight.",
+      "id": "attic-koine-extension-36",
+      "rpg_location": "Repair desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Melia",
+        "intro": "Two troupes share one stage tonight. Order their cue cards so the painted ship can sail.",
+        "title": "Harbour stage",
+        "context": "The last stroke on the stage cue has faded. Choose the missing ending for “sea”."
+      }
+    },
+    {
+      "question": "ἥλιο＿",
+      "evidence": "Finish the Koine Greek word.",
+      "lesson": "The matching label in Attic Greek reads ἥλιος.",
+      "answerOptions": [
+        "α",
+        "ρ",
+        "ς"
+      ],
+      "correctAnswer": "ς",
+      "explanation": "ἥλιος ↔ ἥλιος · sun — The round golden disc marks daylight. ",
+      "reinforcement": "Next stop · Harbour stage / 5 of 5",
+      "id": "attic-koine-extension-47",
+      "rpg_location": "Last impression",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Melia",
+        "intro": "Two troupes share one stage tonight. Order their cue cards so the painted ship can sail.",
+        "title": "Harbour stage",
+        "context": "The last stroke on the stage cue has faded. Choose the missing ending for “sun”."
+      }
+    },
+    {
+      "question": "Curtain call",
+      "evidence": "Match in order · ὕδωρ / βιβλίον / ἥλιος",
+      "lesson": "A clear drop falls into the drinking jar. · A stack of bound pages opens at the spine. · The round golden disc marks daylight.",
+      "answerOptions": [
+        "Sun · Water · Book",
+        "Sun · Book · Water",
+        "Water · Sun · Book",
+        "Water · Book · Sun",
+        "Book · Sun · Water",
+        "Book · Water · Sun"
+      ],
+      "correctAnswer": "Water · Book · Sun",
+      "explanation": "Curtain call — ὕδωρ = Water • βιβλίον = Book • ἥλιος = Sun",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "attic-koine-extension-50",
+      "rpg_location": "Closing arch",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Melia",
+        "intro": "Two troupes share one stage tonight. Order their cue cards so the painted ship can sail.",
+        "title": "Harbour stage",
+        "context": ""
+      },
+      "milestone": "Both choruses take their cue. The painted waves roll apart and a little ship appears."
+    }
+  ],
+  "ca_ba": [
+    {
+      "question": "muntanya",
+      "evidence": "Which meaning fits?",
+      "lesson": "A high peak breaks the skyline.",
+      "answerOptions": [
+        "River",
+        "Sun",
+        "Mountain"
+      ],
+      "correctAnswer": "Mountain",
+      "explanation": "muntanya · mountain — A high peak breaks the skyline. ",
+      "reinforcement": "A little bronze bell rings beyond the mist.",
+      "id": "catalan-basque-extension-03",
+      "rpg_location": "Picture posts",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Laia",
+        "intro": "A fog bank has swallowed the flock. Refit the Catalan waymarks before the shepherds climb the pass.",
+        "title": "Stone terraces",
+        "context": ""
+      }
+    },
+    {
+      "question": "aigua · riu · sol",
+      "evidence": "Find the word for “river”.",
+      "lesson": "Look for the label beginning with “r”.",
+      "answerOptions": [
+        "aigua",
+        "riu",
+        "sol"
+      ],
+      "correctAnswer": "riu",
+      "explanation": "riu · river — A winding current runs between two banks. ",
+      "reinforcement": "Next stop · Stone terraces / 3 of 5",
+      "id": "catalan-basque-extension-08",
+      "rpg_location": "Supply stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Laia",
+        "intro": "A fog bank has swallowed the flock. Refit the Catalan waymarks before the shepherds climb the pass.",
+        "title": "Stone terraces",
+        "context": ""
+      }
+    },
+    {
+      "question": "casa · sol · muntanya",
+      "evidence": "Find the word for “house”.",
+      "lesson": "Look for the label beginning with “c”.",
+      "answerOptions": [
+        "casa",
+        "sol",
+        "muntanya"
+      ],
+      "correctAnswer": "casa",
+      "explanation": "casa · house — A roof and walls shelter a family. ",
+      "reinforcement": "Hoofprints lead to a painted stone by the ford.",
+      "id": "catalan-basque-extension-02",
+      "rpg_location": "Writing desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Laia",
+        "intro": "A fog bank has swallowed the flock. Refit the Catalan waymarks before the shepherds climb the pass.",
+        "title": "Stone terraces",
+        "context": "The waymark has lost its caption. A roof and walls shelter a family."
+      }
+    },
+    {
+      "question": "sol",
+      "evidence": "Which meaning fits?",
+      "lesson": "The round golden disc marks daylight.",
+      "answerOptions": [
+        "Mountain",
+        "River",
+        "Sun"
+      ],
+      "correctAnswer": "Sun",
+      "explanation": "sol · sun — The round golden disc marks daylight. ",
+      "reinforcement": "Next stop · Stone terraces / 5 of 5",
+      "id": "catalan-basque-extension-07",
+      "rpg_location": "Trail signs",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Laia",
+        "intro": "A fog bank has swallowed the flock. Refit the Catalan waymarks before the shepherds climb the pass.",
+        "title": "Stone terraces",
+        "context": ""
+      }
+    },
+    {
+      "question": "aigua",
+      "evidence": "Recover the meaning.",
+      "lesson": "A clear drop falls into the drinking jar.",
+      "answerOptions": [
+        "House",
+        "Water",
+        "Mountain"
+      ],
+      "correctAnswer": "Water",
+      "explanation": "aigua · water — A clear drop falls into the drinking jar. These are bare vocabulary forms. Basque signs can add endings to the same stem.",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "catalan-basque-extension-13",
+      "rpg_location": "Sorting case",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Laia",
+        "intro": "A fog bank has swallowed the flock. Refit the Catalan waymarks before the shepherds climb the pass.",
+        "title": "Stone terraces",
+        "context": "The pictures are missing from this tray. Read the label and choose the meaning. Open the hint if you need a clue."
+      },
+      "milestone": "Five pieces fit. A note from Iker points towards River bend. Take the second trail."
+    },
+    {
+      "question": "eguzki",
+      "evidence": "Which meaning fits?",
+      "lesson": "The round golden disc marks daylight.",
+      "answerOptions": [
+        "River",
+        "Sun",
+        "Mountain"
+      ],
+      "correctAnswer": "Sun",
+      "explanation": "eguzki · sun — The round golden disc marks daylight. ",
+      "reinforcement": "A shepherd waves from the opposite bank.",
+      "id": "catalan-basque-extension-24",
+      "rpg_location": "Landing signs",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Iker",
+        "intro": "We heard a bell downstream. The second map has Basque labels. Trace the safe path to the shelter.",
+        "title": "River bend",
+        "context": ""
+      }
+    },
+    {
+      "question": "ur · mendi · etxe",
+      "evidence": "Find the word for “water”.",
+      "lesson": "Look for the label beginning with “u”.",
+      "answerOptions": [
+        "ur",
+        "mendi",
+        "etxe"
+      ],
+      "correctAnswer": "ur",
+      "explanation": "ur · water — A clear drop falls into the drinking jar. ",
+      "reinforcement": "Next stop · River bend / 3 of 5",
+      "id": "catalan-basque-extension-31",
+      "rpg_location": "Proof table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Iker",
+        "intro": "We heard a bell downstream. The second map has Basque labels. Trace the safe path to the shelter.",
+        "title": "River bend",
+        "context": "The waymark has lost its caption. A clear drop falls into the drinking jar."
+      }
+    },
+    {
+      "question": "etxe · eguzki · mendi",
+      "evidence": "Find the word for “mountain”.",
+      "lesson": "Look for the label beginning with “m”.",
+      "answerOptions": [
+        "etxe",
+        "eguzki",
+        "mendi"
+      ],
+      "correctAnswer": "mendi",
+      "explanation": "mendi · mountain — A high peak breaks the skyline. ",
+      "reinforcement": "Next stop · River bend / 4 of 5",
+      "id": "catalan-basque-extension-51",
+      "rpg_location": "Supply stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Iker",
+        "intro": "We heard a bell downstream. The second map has Basque labels. Trace the safe path to the shelter.",
+        "title": "River bend",
+        "context": ""
+      }
+    },
+    {
+      "question": "ibai",
+      "evidence": "Recover the meaning.",
+      "lesson": "A winding current runs between two banks.",
+      "answerOptions": [
+        "Water",
+        "River",
+        "House"
+      ],
+      "correctAnswer": "River",
+      "explanation": "ibai · river — A winding current runs between two banks. ",
+      "reinforcement": "The last lamb is following your signs.",
+      "id": "catalan-basque-extension-21",
+      "rpg_location": "Reading desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Iker",
+        "intro": "We heard a bell downstream. The second map has Basque labels. Trace the safe path to the shelter.",
+        "title": "River bend",
+        "context": "The pictures are missing from this tray. Read the label and choose the meaning. Open the hint if you need a clue."
+      }
+    },
+    {
+      "question": "etxe",
+      "evidence": "Which meaning fits?",
+      "lesson": "A roof and walls shelter a family.",
+      "answerOptions": [
+        "House",
+        "Water",
+        "Mountain"
+      ],
+      "correctAnswer": "House",
+      "explanation": "etxe · house — A roof and walls shelter a family. These are bare vocabulary forms. Basque signs can add endings to the same stem.",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "catalan-basque-extension-29",
+      "rpg_location": "Last markers",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Iker",
+        "intro": "We heard a bell downstream. The second map has Basque labels. Trace the safe path to the shelter.",
+        "title": "River bend",
+        "context": ""
+      },
+      "milestone": "Your two sets are ready. Ane needs them at Shepherds’ fair before dark."
+    },
+    {
+      "question": "etxe",
+      "evidence": "Find the Catalan partner.",
+      "lesson": "A roof and walls shelter a family. The partner starts with “c”.",
+      "answerOptions": [
+        "casa",
+        "sol",
+        "muntanya"
+      ],
+      "correctAnswer": "casa",
+      "explanation": "casa ↔ etxe · house — A roof and walls shelter a family. ",
+      "reinforcement": "Next stop · Shepherds’ fair / 2 of 5",
+      "id": "catalan-basque-extension-28",
+      "rpg_location": "Pairing table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Ane",
+        "intro": "The shepherds have returned with the flock. Hang a two-language route board for tomorrow’s walkers.",
+        "title": "Shepherds’ fair",
+        "context": "Choose the matching label for the facing page."
+      }
+    },
+    {
+      "question": "aigua",
+      "evidence": "Find the Basque partner.",
+      "lesson": "The partner starts with “u”.",
+      "answerOptions": [
+        "ibai",
+        "etxe",
+        "ur"
+      ],
+      "correctAnswer": "ur",
+      "explanation": "aigua ↔ ur · water — A clear drop falls into the drinking jar. ",
+      "reinforcement": "Next stop · Shepherds’ fair / 3 of 5",
+      "id": "catalan-basque-extension-39",
+      "rpg_location": "Exchange stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Ane",
+        "intro": "The shepherds have returned with the flock. Hang a two-language route board for tomorrow’s walkers.",
+        "title": "Shepherds’ fair",
+        "context": ""
+      }
+    },
+    {
+      "question": "muntany＿",
+      "evidence": "Finish the Catalan word.",
+      "lesson": "The matching label in Basque reads mendi.",
+      "answerOptions": [
+        "u",
+        "a",
+        "l"
+      ],
+      "correctAnswer": "a",
+      "explanation": "muntanya ↔ mendi · mountain — A high peak breaks the skyline. ",
+      "reinforcement": "The village band strikes up.",
+      "id": "catalan-basque-extension-40",
+      "rpg_location": "Repair desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Ane",
+        "intro": "The shepherds have returned with the flock. Hang a two-language route board for tomorrow’s walkers.",
+        "title": "Shepherds’ fair",
+        "context": "The last stroke on the waymark has faded. Choose the missing ending for “mountain”."
+      }
+    },
+    {
+      "question": "iba＿",
+      "evidence": "Finish the Basque word.",
+      "lesson": "The matching label in Catalan reads riu.",
+      "answerOptions": [
+        "i",
+        "e",
+        "r"
+      ],
+      "correctAnswer": "i",
+      "explanation": "riu ↔ ibai · river — A winding current runs between two banks. ",
+      "reinforcement": "Next stop · Shepherds’ fair / 5 of 5",
+      "id": "catalan-basque-extension-48",
+      "rpg_location": "Last impression",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Ane",
+        "intro": "The shepherds have returned with the flock. Hang a two-language route board for tomorrow’s walkers.",
+        "title": "Shepherds’ fair",
+        "context": "The last stroke on the waymark has faded. Choose the missing ending for “river”."
+      }
+    },
+    {
+      "question": "Bells at dusk",
+      "evidence": "Match in order · riu / eguzki / aigua",
+      "lesson": "A winding current runs between two banks. · The round golden disc marks daylight. · A clear drop falls into the drinking jar.",
+      "answerOptions": [
+        "Water · River · Sun",
+        "Water · Sun · River",
+        "River · Water · Sun",
+        "River · Sun · Water",
+        "Sun · Water · River",
+        "Sun · River · Water"
+      ],
+      "correctAnswer": "River · Sun · Water",
+      "explanation": "Bells at dusk — riu = River • eguzki = Sun • aigua = Water",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "catalan-basque-extension-50",
+      "rpg_location": "Closing arch",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Ane",
+        "intro": "The shepherds have returned with the flock. Hang a two-language route board for tomorrow’s walkers.",
+        "title": "Shepherds’ fair",
+        "context": ""
+      },
+      "milestone": "The last lamb trots beneath your board. Its bell joins the music at the fair."
+    }
+  ],
+  "de_co": [
+    {
+      "question": "mw",
+      "evidence": "Which meaning fits?",
+      "lesson": "A clear drop falls into the drinking jar.",
+      "answerOptions": [
+        "Water",
+        "House",
+        "King"
+      ],
+      "correctAnswer": "Water",
+      "explanation": "mw · water — A clear drop falls into the drinking jar. ",
+      "reinforcement": "A fleck of reed sticks out of the first drawer.",
+      "id": "demotic-coptic-extension-02",
+      "rpg_location": "Picture posts",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Meri",
+        "intro": "A leaking roof mixed two drawers of teaching copies. Use the picture tags to rebuild the Demotic drawer.",
+        "title": "Delta workshop",
+        "context": ""
+      }
+    },
+    {
+      "question": "pr-ꜥꜣ · rn · pr",
+      "evidence": "Find the word for “house”.",
+      "lesson": "Look for the label beginning with “p”.",
+      "answerOptions": [
+        "pr-ꜥꜣ",
+        "rn",
+        "pr"
+      ],
+      "correctAnswer": "pr",
+      "explanation": "pr · house — A roof and walls shelter a family. ",
+      "reinforcement": "Next stop · Delta workshop / 3 of 5",
+      "id": "demotic-coptic-extension-11",
+      "rpg_location": "Supply stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Meri",
+        "intro": "A leaking roof mixed two drawers of teaching copies. Use the picture tags to rebuild the Demotic drawer.",
+        "title": "Delta workshop",
+        "context": ""
+      }
+    },
+    {
+      "question": "mw · rꜥ · pr-ꜥꜣ",
+      "evidence": "Find the word for “sun”.",
+      "lesson": "Look for the label beginning with “r”.",
+      "answerOptions": [
+        "mw",
+        "rꜥ",
+        "pr-ꜥꜣ"
+      ],
+      "correctAnswer": "rꜥ",
+      "explanation": "rꜥ · sun — The round golden disc marks daylight. ",
+      "reinforcement": "A wax seal carries the mark of the riverside depot.",
+      "id": "demotic-coptic-extension-17",
+      "rpg_location": "Writing desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Meri",
+        "intro": "A leaking roof mixed two drawers of teaching copies. Use the picture tags to rebuild the Demotic drawer.",
+        "title": "Delta workshop",
+        "context": "The gallery tag has lost its caption. The round golden disc marks daylight."
+      }
+    },
+    {
+      "question": "pr-ꜥꜣ",
+      "evidence": "Which meaning fits?",
+      "lesson": "The crown stands for the ruler.",
+      "answerOptions": [
+        "King",
+        "Water",
+        "House"
+      ],
+      "correctAnswer": "King",
+      "explanation": "pr-ꜥꜣ · king — The crown stands for the ruler. ",
+      "reinforcement": "Next stop · Delta workshop / 5 of 5",
+      "id": "demotic-coptic-extension-15",
+      "rpg_location": "Trail signs",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Meri",
+        "intro": "A leaking roof mixed two drawers of teaching copies. Use the picture tags to rebuild the Demotic drawer.",
+        "title": "Delta workshop",
+        "context": ""
+      }
+    },
+    {
+      "question": "rn",
+      "evidence": "Recover the meaning.",
+      "lesson": "The tag tells us what a person is called.",
+      "answerOptions": [
+        "Water",
+        "Sun",
+        "Name"
+      ],
+      "correctAnswer": "Name",
+      "explanation": "rn · name — The tag tells us what a person is called. Demotic is represented by scholarly transliteration. The Coptic column uses Sahidic letters. These are teaching forms, not facsimiles.",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "demotic-coptic-extension-08",
+      "rpg_location": "Sorting case",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Meri",
+        "intro": "A leaking roof mixed two drawers of teaching copies. Use the picture tags to rebuild the Demotic drawer.",
+        "title": "Delta workshop",
+        "context": "The pictures are missing from this tray. Read the label and choose the meaning. Open the hint if you need a clue."
+      },
+      "milestone": "Five pieces fit. A note from Mina points towards Papyrus quay. Take the second trail."
+    },
+    {
+      "question": "ⲣⲣⲟ",
+      "evidence": "Which meaning fits?",
+      "lesson": "The crown stands for the ruler.",
+      "answerOptions": [
+        "Water",
+        "House",
+        "King"
+      ],
+      "correctAnswer": "King",
+      "explanation": "ⲣⲣⲟ · king — The crown stands for the ruler. ",
+      "reinforcement": "A dry strip of papyrus fits the empty frame.",
+      "id": "demotic-coptic-extension-14",
+      "rpg_location": "Landing signs",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Mina",
+        "intro": "The dry case on the riverbank contains later Coptic copies. Reassemble its index without mixing the scripts.",
+        "title": "Papyrus quay",
+        "context": ""
+      }
+    },
+    {
+      "question": "ⲣⲏ · ⲣⲁⲛ · ⲙⲟⲟⲩ",
+      "evidence": "Find the word for “name”.",
+      "lesson": "Look for the label beginning with “ⲣ”.",
+      "answerOptions": [
+        "ⲣⲏ",
+        "ⲣⲁⲛ",
+        "ⲙⲟⲟⲩ"
+      ],
+      "correctAnswer": "ⲣⲁⲛ",
+      "explanation": "ⲣⲁⲛ · name — The tag tells us what a person is called. ",
+      "reinforcement": "Next stop · Papyrus quay / 3 of 5",
+      "id": "demotic-coptic-extension-21",
+      "rpg_location": "Proof table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Mina",
+        "intro": "The dry case on the riverbank contains later Coptic copies. Reassemble its index without mixing the scripts.",
+        "title": "Papyrus quay",
+        "context": "The gallery tag has lost its caption. The tag tells us what a person is called."
+      }
+    },
+    {
+      "question": "ⲙⲟⲟⲩ · ⲣⲏ · ⲣⲣⲟ",
+      "evidence": "Find the word for “water”.",
+      "lesson": "Look for the label beginning with “ⲙ”.",
+      "answerOptions": [
+        "ⲙⲟⲟⲩ",
+        "ⲣⲏ",
+        "ⲣⲣⲟ"
+      ],
+      "correctAnswer": "ⲙⲟⲟⲩ",
+      "explanation": "ⲙⲟⲟⲩ · water — A clear drop falls into the drinking jar. ",
+      "reinforcement": "Next stop · Papyrus quay / 4 of 5",
+      "id": "demotic-coptic-extension-33",
+      "rpg_location": "Supply stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Mina",
+        "intro": "The dry case on the riverbank contains later Coptic copies. Reassemble its index without mixing the scripts.",
+        "title": "Papyrus quay",
+        "context": ""
+      }
+    },
+    {
+      "question": "ⲏⲓ",
+      "evidence": "Recover the meaning.",
+      "lesson": "A roof and walls shelter a family.",
+      "answerOptions": [
+        "Sun",
+        "Name",
+        "House"
+      ],
+      "correctAnswer": "House",
+      "explanation": "ⲏⲓ · house — A roof and walls shelter a family. ",
+      "reinforcement": "The two trays are lined up beneath the lamp.",
+      "id": "demotic-coptic-extension-35",
+      "rpg_location": "Reading desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Mina",
+        "intro": "The dry case on the riverbank contains later Coptic copies. Reassemble its index without mixing the scripts.",
+        "title": "Papyrus quay",
+        "context": "The pictures are missing from this tray. Read the label and choose the meaning. Open the hint if you need a clue."
+      }
+    },
+    {
+      "question": "ⲣⲏ",
+      "evidence": "Which meaning fits?",
+      "lesson": "The round golden disc marks daylight.",
+      "answerOptions": [
+        "Water",
+        "Sun",
+        "Name"
+      ],
+      "correctAnswer": "Sun",
+      "explanation": "ⲣⲏ · sun — The round golden disc marks daylight. Demotic is represented by scholarly transliteration. The Coptic column uses Sahidic letters. These are teaching forms, not facsimiles.",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "demotic-coptic-extension-13",
+      "rpg_location": "Last markers",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Mina",
+        "intro": "The dry case on the riverbank contains later Coptic copies. Reassemble its index without mixing the scripts.",
+        "title": "Papyrus quay",
+        "context": ""
+      },
+      "milestone": "Your two sets are ready. Thekla needs them at Lamp gallery before dark."
+    },
+    {
+      "question": "ⲣⲏ",
+      "evidence": "Find the Demotic partner.",
+      "lesson": "The round golden disc marks daylight. The partner starts with “r”.",
+      "answerOptions": [
+        "mw",
+        "rꜥ",
+        "pr-ꜥꜣ"
+      ],
+      "correctAnswer": "rꜥ",
+      "explanation": "rꜥ ↔ ⲣⲏ · sun — The round golden disc marks daylight. ",
+      "reinforcement": "Next stop · Lamp gallery / 2 of 5",
+      "id": "demotic-coptic-extension-01",
+      "rpg_location": "Pairing table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Thekla",
+        "intro": "The gallery opens at moonrise. Set the two drawers side by side and restore the captions.",
+        "title": "Lamp gallery",
+        "context": "Choose the matching label for the facing page."
+      }
+    },
+    {
+      "question": "rn",
+      "evidence": "Find the Sahidic Coptic partner.",
+      "lesson": "The partner starts with “ⲣ”.",
+      "answerOptions": [
+        "ⲣⲁⲛ",
+        "ⲏⲓ",
+        "ⲣⲏ"
+      ],
+      "correctAnswer": "ⲣⲁⲛ",
+      "explanation": "rn ↔ ⲣⲁⲛ · name — The tag tells us what a person is called. ",
+      "reinforcement": "Next stop · Lamp gallery / 3 of 5",
+      "id": "demotic-coptic-extension-06",
+      "rpg_location": "Exchange stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Thekla",
+        "intro": "The gallery opens at moonrise. Set the two drawers side by side and restore the captions.",
+        "title": "Lamp gallery",
+        "context": ""
+      }
+    },
+    {
+      "question": "m＿",
+      "evidence": "Finish the Demotic word.",
+      "lesson": "The matching label in Sahidic Coptic reads ⲙⲟⲟⲩ.",
+      "answerOptions": [
+        "r",
+        "ꜥ",
+        "w"
+      ],
+      "correctAnswer": "w",
+      "explanation": "mw ↔ ⲙⲟⲟⲩ · water — A clear drop falls into the drinking jar. ",
+      "reinforcement": "The keeper turns the gallery key.",
+      "id": "demotic-coptic-extension-23",
+      "rpg_location": "Repair desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Thekla",
+        "intro": "The gallery opens at moonrise. Set the two drawers side by side and restore the captions.",
+        "title": "Lamp gallery",
+        "context": "The last stroke on the gallery tag has faded. Choose the missing ending for “water”."
+      }
+    },
+    {
+      "question": "ⲏ＿",
+      "evidence": "Finish the Sahidic Coptic word.",
+      "lesson": "The matching label in Demotic reads pr.",
+      "answerOptions": [
+        "ⲩ",
+        "ⲓ",
+        "ⲏ"
+      ],
+      "correctAnswer": "ⲓ",
+      "explanation": "pr ↔ ⲏⲓ · house — A roof and walls shelter a family. ",
+      "reinforcement": "Next stop · Lamp gallery / 5 of 5",
+      "id": "demotic-coptic-extension-34",
+      "rpg_location": "Last impression",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Thekla",
+        "intro": "The gallery opens at moonrise. Set the two drawers side by side and restore the captions.",
+        "title": "Lamp gallery",
+        "context": "The last stroke on the gallery tag has faded. Choose the missing ending for “house”."
+      }
+    },
+    {
+      "question": "Under glass",
+      "evidence": "Match in order · rn / ⲏⲓ / pr-ꜥꜣ",
+      "lesson": "The tag tells us what a person is called. · A roof and walls shelter a family. · The crown stands for the ruler.",
+      "answerOptions": [
+        "King · Name · House",
+        "King · House · Name",
+        "Name · King · House",
+        "Name · House · King",
+        "House · King · Name",
+        "House · Name · King"
+      ],
+      "correctAnswer": "Name · House · King",
+      "explanation": "Under glass — rn = Name • ⲏⲓ = House • pr-ꜥꜣ = King",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "demotic-coptic-extension-48",
+      "rpg_location": "Closing arch",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Thekla",
+        "intro": "The gallery opens at moonrise. Set the two drawers side by side and restore the captions.",
+        "title": "Lamp gallery",
+        "context": ""
+      },
+      "milestone": "The drawers slide home. Two sets of labels tell visitors exactly which writing they are seeing."
+    }
+  ],
+  "en_da": [
+    {
+      "question": "Harbour office • Restore the English record. The opposite page says “sømand”. Complete the line to show who acted.",
+      "answerOptions": [
+        "guard",
+        "clerk",
+        "sailor",
+        "postman"
+      ],
+      "correctAnswer": "sailor",
+      "explanation": "“sailor” ↔ “sømand” identifies who acted here. A sailor left three ropes beside the gate. En sømand lagde tre reb ved porten.",
+      "evidence": "A ____ left three ropes beside the gate.",
+      "lesson": "Who acted · Cover the English line and reconstruct it from the other record.",
+      "id": "english-danish-001",
+      "rpg_location": "Find the worker",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Jo",
+        "intro": "Our exhibition opens tomorrow and a page has vanished from the harbour ledger. Someone left cargo by the gate. Find the person named in this Danish note.",
+        "title": "A torn corner",
+        "context": ""
+      }
+    },
+    {
+      "question": "Harbour office • Restore the English record. The opposite page says “tre”. Complete the line to show how many.",
+      "answerOptions": [
+        "seven",
+        "twelve",
+        "six",
+        "three"
+      ],
+      "correctAnswer": "three",
+      "explanation": "“three” ↔ “tre” identifies how many here. A sailor left three ropes beside the gate. En sømand lagde tre reb ved porten.",
+      "evidence": "A sailor left ____ ropes beside the gate.",
+      "lesson": "How many · Cover the English line and reconstruct it from the other record.",
+      "id": "english-danish-002",
+      "rpg_location": "Warehouse counter",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Jo",
+        "intro": "Our exhibition opens tomorrow and a page has vanished from the harbour ledger. Someone left cargo by the gate. Find the person named in this Danish note.",
+        "title": "A torn corner",
+        "context": ""
+      }
+    },
+    {
+      "question": "Harbour office • Restore the English record. The opposite page says “reb”. Complete the line to show what was handled.",
+      "answerOptions": [
+        "bags",
+        "loaves",
+        "models",
+        "ropes"
+      ],
+      "correctAnswer": "ropes",
+      "explanation": "“ropes” ↔ “reb” identifies what was handled here. A sailor left three ropes beside the gate. En sømand lagde tre reb ved porten.",
+      "evidence": "A sailor left three ____ beside the gate.",
+      "lesson": "What was handled · Cover the English line and reconstruct it from the other record.",
+      "id": "english-danish-003",
+      "rpg_location": "Stock shelves",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Jo",
+        "intro": "Our exhibition opens tomorrow and a page has vanished from the harbour ledger. Someone left cargo by the gate. Find the person named in this Danish note.",
+        "title": "A torn corner",
+        "context": ""
+      }
+    },
+    {
+      "question": "Harbour office • Restore the Danish record. The opposite page says “sailor”. Complete the line to show who acted.",
+      "answerOptions": [
+        "bogtrykker",
+        "kurator",
+        "tømrer",
+        "sømand"
+      ],
+      "correctAnswer": "sømand",
+      "explanation": "“sailor” ↔ “sømand” identifies who acted here. A sailor left three ropes beside the gate. En sømand lagde tre reb ved porten.",
+      "evidence": "En ____ lagde tre reb ved porten.",
+      "lesson": "Who acted · Cover the Danish line and reconstruct it from the other record.",
+      "id": "english-danish-004",
+      "rpg_location": "Customs stamp",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Jo",
+        "intro": "Our exhibition opens tomorrow and a page has vanished from the harbour ledger. Someone left cargo by the gate. Find the person named in this Danish note.",
+        "title": "A torn corner",
+        "context": ""
+      }
+    },
+    {
+      "question": "Harbour office • Restore the Danish record. The opposite page says “three”. Complete the line to show how many.",
+      "answerOptions": [
+        "tre",
+        "tolv",
+        "ni",
+        "fem"
+      ],
+      "correctAnswer": "tre",
+      "explanation": "“three” ↔ “tre” identifies how many here. A sailor left three ropes beside the gate. En sømand lagde tre reb ved porten.",
+      "evidence": "En sømand lagde ____ reb ved porten.",
+      "lesson": "How many · Cover the Danish line and reconstruct it from the other record.",
+      "id": "english-danish-005",
+      "rpg_location": "Gate cart",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Jo",
+        "intro": "Our exhibition opens tomorrow and a page has vanished from the harbour ledger. Someone left cargo by the gate. Find the person named in this Danish note.",
+        "title": "A torn corner",
+        "context": ""
+      },
+      "milestone": "A scrap of paper was caught in the knot. The torn edge matches our ledger. A carpenter’s seal is pressed into the corner. Take it to the shipyard."
+    },
+    {
+      "question": "Shipyard • Restore the English record. The opposite page says “to”. Complete the line to show how many.",
+      "answerOptions": [
+        "two",
+        "seven",
+        "nine",
+        "eight"
+      ],
+      "correctAnswer": "two",
+      "explanation": "“two” ↔ “to” identifies how many here. A carpenter found two nails under the bench. En tømrer fandt to søm under bænken.",
+      "evidence": "A carpenter found ____ nails under the bench.",
+      "lesson": "How many · Cover the English line and reconstruct it from the other record.",
+      "id": "english-danish-011",
+      "rpg_location": "Parts counter",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Søren",
+        "intro": "That seal is mine. A traveller brought in a torn luggage tag. A gust sent my supplies flying. Help rebuild the repair record.",
+        "title": "The shipyard seal",
+        "context": ""
+      }
+    },
+    {
+      "question": "Shipyard • Restore the English record. The opposite page says “søm”. Complete the line to show what was handled.",
+      "answerOptions": [
+        "ropes",
+        "cups",
+        "photographs",
+        "nails"
+      ],
+      "correctAnswer": "nails",
+      "explanation": "“nails” ↔ “søm” identifies what was handled here. A carpenter found two nails under the bench. En tømrer fandt to søm under bænken.",
+      "evidence": "A carpenter found two ____ under the bench.",
+      "lesson": "What was handled · Cover the English line and reconstruct it from the other record.",
+      "id": "english-danish-012",
+      "rpg_location": "Tool rack",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Søren",
+        "intro": "That seal is mine. A traveller brought in a torn luggage tag. A gust sent my supplies flying. Help rebuild the repair record.",
+        "title": "The shipyard seal",
+        "context": ""
+      }
+    },
+    {
+      "question": "Shipyard • Restore the English record. The opposite page says “bænken”. Complete the line to show where it happened.",
+      "answerOptions": [
+        "clock",
+        "drawer",
+        "bench",
+        "lighthouse"
+      ],
+      "correctAnswer": "bench",
+      "explanation": "“bench” ↔ “bænken” identifies where it happened here. A carpenter found two nails under the bench. En tømrer fandt to søm under bænken.",
+      "evidence": "A carpenter found two nails under the ____.",
+      "lesson": "Where it happened · Cover the English line and reconstruct it from the other record.",
+      "id": "english-danish-013",
+      "rpg_location": "Search the yard",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Søren",
+        "intro": "That seal is mine. A traveller brought in a torn luggage tag. A gust sent my supplies flying. Help rebuild the repair record.",
+        "title": "The shipyard seal",
+        "context": ""
+      }
+    },
+    {
+      "question": "Shipyard • Restore the Danish record. The opposite page says “two”. Complete the line to show how many.",
+      "answerOptions": [
+        "ni",
+        "seks",
+        "to",
+        "fem"
+      ],
+      "correctAnswer": "to",
+      "explanation": "“two” ↔ “to” identifies how many here. A carpenter found two nails under the bench. En tømrer fandt to søm under bænken.",
+      "evidence": "En tømrer fandt ____ søm under bænken.",
+      "lesson": "How many · Cover the Danish line and reconstruct it from the other record.",
+      "id": "english-danish-014",
+      "rpg_location": "Repair stamp",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Søren",
+        "intro": "That seal is mine. A traveller brought in a torn luggage tag. A gust sent my supplies flying. Help rebuild the repair record.",
+        "title": "The shipyard seal",
+        "context": ""
+      }
+    },
+    {
+      "question": "Shipyard • Restore the Danish record. The opposite page says “nails”. Complete the line to show what was handled.",
+      "answerOptions": [
+        "kopper",
+        "breve",
+        "tasker",
+        "søm"
+      ],
+      "correctAnswer": "søm",
+      "explanation": "“nails” ↔ “søm” identifies what was handled here. A carpenter found two nails under the bench. En tømrer fandt to søm under bænken.",
+      "evidence": "En tømrer fandt to ____ under bænken.",
+      "lesson": "What was handled · Cover the Danish line and reconstruct it from the other record.",
+      "id": "english-danish-015",
+      "rpg_location": "Toolbox",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Søren",
+        "intro": "That seal is mine. A traveller brought in a torn luggage tag. A gust sent my supplies flying. Help rebuild the repair record.",
+        "title": "The shipyard seal",
+        "context": ""
+      },
+      "milestone": "The nails line up with two holes in a luggage tag. A ticket stub is sewn into the back. The next witness is at the landing."
+    },
+    {
+      "question": "Ferry landing • Restore the English record. The opposite page says “tasker”. Complete the line to show what was handled.",
+      "answerOptions": [
+        "ships",
+        "tickets",
+        "books",
+        "bags"
+      ],
+      "correctAnswer": "bags",
+      "explanation": "“bags” ↔ “tasker” identifies what was handled here. A passenger carried four bags onto the ferry. En passager bar fire tasker om bord på færgen.",
+      "evidence": "A passenger carried four ____ onto the ferry.",
+      "lesson": "What was handled · Cover the English line and reconstruct it from the other record.",
+      "id": "english-danish-021",
+      "rpg_location": "Quay stores",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Freja",
+        "intro": "That tag belongs to this morning’s crossing. Find the cargo, its route and the person who carried it.",
+        "title": "A traveller’s secret",
+        "context": ""
+      }
+    },
+    {
+      "question": "Ferry landing • Restore the English record. The opposite page says “færgen”. Complete the line to show where it happened.",
+      "answerOptions": [
+        "drawer",
+        "table",
+        "ferry",
+        "bridge"
+      ],
+      "correctAnswer": "ferry",
+      "explanation": "“ferry” ↔ “færgen” identifies where it happened here. A passenger carried four bags onto the ferry. En passager bar fire tasker om bord på færgen.",
+      "evidence": "A passenger carried four bags onto the ____.",
+      "lesson": "Where it happened · Cover the English line and reconstruct it from the other record.",
+      "id": "english-danish-022",
+      "rpg_location": "Trace the crossing",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Freja",
+        "intro": "That tag belongs to this morning’s crossing. Find the cargo, its route and the person who carried it.",
+        "title": "A traveller’s secret",
+        "context": ""
+      }
+    },
+    {
+      "question": "Ferry landing • Restore the English record. The opposite page says “passager”. Complete the line to show who acted.",
+      "answerOptions": [
+        "guard",
+        "passenger",
+        "merchant",
+        "clerk"
+      ],
+      "correctAnswer": "passenger",
+      "explanation": "“passenger” ↔ “passager” identifies who acted here. A passenger carried four bags onto the ferry. En passager bar fire tasker om bord på færgen.",
+      "evidence": "A ____ carried four bags onto the ferry.",
+      "lesson": "Who acted · Cover the English line and reconstruct it from the other record.",
+      "id": "english-danish-023",
+      "rpg_location": "Track the owner",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Freja",
+        "intro": "That tag belongs to this morning’s crossing. Find the cargo, its route and the person who carried it.",
+        "title": "A traveller’s secret",
+        "context": ""
+      }
+    },
+    {
+      "question": "Ferry landing • Restore the Danish record. The opposite page says “bags”. Complete the line to show what was handled.",
+      "answerOptions": [
+        "tasker",
+        "fotografier",
+        "søm",
+        "plakater"
+      ],
+      "correctAnswer": "tasker",
+      "explanation": "“bags” ↔ “tasker” identifies what was handled here. A passenger carried four bags onto the ferry. En passager bar fire tasker om bord på færgen.",
+      "evidence": "En passager bar fire ____ om bord på færgen.",
+      "lesson": "What was handled · Cover the Danish line and reconstruct it from the other record.",
+      "id": "english-danish-024",
+      "rpg_location": "Ticket office",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Freja",
+        "intro": "That tag belongs to this morning’s crossing. Find the cargo, its route and the person who carried it.",
+        "title": "A traveller’s secret",
+        "context": ""
+      }
+    },
+    {
+      "question": "Ferry landing • Restore the Danish record. The opposite page says “ferry”. Complete the line to show where it happened.",
+      "answerOptions": [
+        "færgen",
+        "køkkenet",
+        "uret",
+        "bænken"
+      ],
+      "correctAnswer": "færgen",
+      "explanation": "“ferry” ↔ “færgen” identifies where it happened here. A passenger carried four bags onto the ferry. En passager bar fire tasker om bord på færgen.",
+      "evidence": "En passager bar fire tasker om bord på ____.",
+      "lesson": "Where it happened · Cover the Danish line and reconstruct it from the other record.",
+      "id": "english-danish-025",
+      "rpg_location": "Boarding desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Freja",
+        "intro": "That tag belongs to this morning’s crossing. Find the cargo, its route and the person who carried it.",
+        "title": "A traveller’s secret",
+        "context": ""
+      },
+      "milestone": "The passenger opens the fourth bag. Your torn corner fits the sheet inside. Six round impressions surround a sketch of a clock. The rest of the page is blank."
+    }
+  ],
+  "es_na": [
+    {
+      "question": "suno",
+      "evidence": "Which meaning fits?",
+      "lesson": "The round golden disc marks daylight.",
+      "answerOptions": [
+        "House",
+        "Sun",
+        "Mountain"
+      ],
+      "correctAnswer": "Sun",
+      "explanation": "suno · sun — The round golden disc marks daylight. ",
+      "reinforcement": "A wet stamp peels away from the back of a card.",
+      "id": "esperanto-navajo-extension-01",
+      "rpg_location": "Picture posts",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Ada",
+        "intro": "Our pen pals sent pictures of the landscape. A shower washed the stamps loose. Restore the Esperanto set.",
+        "title": "Mesa post office",
+        "context": ""
+      }
+    },
+    {
+      "question": "monto · domo · fajro",
+      "evidence": "Find the word for “mountain”.",
+      "lesson": "Look for the label beginning with “m”.",
+      "answerOptions": [
+        "monto",
+        "domo",
+        "fajro"
+      ],
+      "correctAnswer": "monto",
+      "explanation": "monto · mountain — A high peak breaks the skyline. ",
+      "reinforcement": "Next stop · Mesa post office / 3 of 5",
+      "id": "esperanto-navajo-extension-03",
+      "rpg_location": "Supply stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Ada",
+        "intro": "Our pen pals sent pictures of the landscape. A shower washed the stamps loose. Restore the Esperanto set.",
+        "title": "Mesa post office",
+        "context": ""
+      }
+    },
+    {
+      "question": "domo · suno · akvo",
+      "evidence": "Find the word for “water”.",
+      "lesson": "Look for the label beginning with “a”.",
+      "answerOptions": [
+        "domo",
+        "suno",
+        "akvo"
+      ],
+      "correctAnswer": "akvo",
+      "explanation": "akvo · water — A clear drop falls into the drinking jar. ",
+      "reinforcement": "The mailbag is missing a reply from across the water.",
+      "id": "esperanto-navajo-extension-42",
+      "rpg_location": "Writing desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Ada",
+        "intro": "Our pen pals sent pictures of the landscape. A shower washed the stamps loose. Restore the Esperanto set.",
+        "title": "Mesa post office",
+        "context": "The postcard has lost its caption. A clear drop falls into the drinking jar."
+      }
+    },
+    {
+      "question": "domo",
+      "evidence": "Which meaning fits?",
+      "lesson": "A roof and walls shelter a family.",
+      "answerOptions": [
+        "Mountain",
+        "House",
+        "Sun"
+      ],
+      "correctAnswer": "House",
+      "explanation": "domo · house — A roof and walls shelter a family. ",
+      "reinforcement": "Next stop · Mesa post office / 5 of 5",
+      "id": "esperanto-navajo-extension-52",
+      "rpg_location": "Trail signs",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Ada",
+        "intro": "Our pen pals sent pictures of the landscape. A shower washed the stamps loose. Restore the Esperanto set.",
+        "title": "Mesa post office",
+        "context": ""
+      }
+    },
+    {
+      "question": "fajro",
+      "evidence": "Recover the meaning.",
+      "lesson": "A bright flame gives off heat.",
+      "answerOptions": [
+        "Fire",
+        "Sun",
+        "Water"
+      ],
+      "correctAnswer": "Fire",
+      "explanation": "fajro · fire — A bright flame gives off heat. Keep tone marks, nasal vowels and the glottal stop. Hooghan refers to a home or hogan. The postcards are fictional.",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "esperanto-navajo-extension-29",
+      "rpg_location": "Sorting case",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Ada",
+        "intro": "Our pen pals sent pictures of the landscape. A shower washed the stamps loose. Restore the Esperanto set.",
+        "title": "Mesa post office",
+        "context": "The pictures are missing from this tray. Read the label and choose the meaning. Open the hint if you need a clue."
+      },
+      "milestone": "Five pieces fit. A note from Sam points towards Reservoir stop. Take the second trail."
+    },
+    {
+      "question": "hooghan",
+      "evidence": "Which meaning fits?",
+      "lesson": "A roof and walls shelter a family.",
+      "answerOptions": [
+        "House",
+        "Sun",
+        "Mountain"
+      ],
+      "correctAnswer": "House",
+      "explanation": "hooghan · house — A roof and walls shelter a family. ",
+      "reinforcement": "A new photograph slides out of the album.",
+      "id": "esperanto-navajo-extension-28",
+      "rpg_location": "Landing signs",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Sam",
+        "intro": "The reply album has Diné Bizaad labels. Look closely at the marks on each vowel while sorting the pictures.",
+        "title": "Reservoir stop",
+        "context": ""
+      }
+    },
+    {
+      "question": "jóhonaaʼéí · tó · kǫʼ",
+      "evidence": "Find the word for “fire”.",
+      "lesson": "Look for the label beginning with “k”.",
+      "answerOptions": [
+        "jóhonaaʼéí",
+        "tó",
+        "kǫʼ"
+      ],
+      "correctAnswer": "kǫʼ",
+      "explanation": "kǫʼ · fire — A bright flame gives off heat. ",
+      "reinforcement": "Next stop · Reservoir stop / 3 of 5",
+      "id": "esperanto-navajo-extension-16",
+      "rpg_location": "Proof table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Sam",
+        "intro": "The reply album has Diné Bizaad labels. Look closely at the marks on each vowel while sorting the pictures.",
+        "title": "Reservoir stop",
+        "context": "The postcard has lost its caption. A bright flame gives off heat."
+      }
+    },
+    {
+      "question": "hooghan · jóhonaaʼéí · tó",
+      "evidence": "Find the word for “sun”.",
+      "lesson": "Look for the label beginning with “j”.",
+      "answerOptions": [
+        "hooghan",
+        "jóhonaaʼéí",
+        "tó"
+      ],
+      "correctAnswer": "jóhonaaʼéí",
+      "explanation": "jóhonaaʼéí · sun — The round golden disc marks daylight. ",
+      "reinforcement": "Next stop · Reservoir stop / 4 of 5",
+      "id": "esperanto-navajo-extension-55",
+      "rpg_location": "Supply stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Sam",
+        "intro": "The reply album has Diné Bizaad labels. Look closely at the marks on each vowel while sorting the pictures.",
+        "title": "Reservoir stop",
+        "context": ""
+      }
+    },
+    {
+      "question": "dził",
+      "evidence": "Recover the meaning.",
+      "lesson": "A high peak breaks the skyline.",
+      "answerOptions": [
+        "Mountain",
+        "Water",
+        "Fire"
+      ],
+      "correctAnswer": "Mountain",
+      "explanation": "dził · mountain — A high peak breaks the skyline. ",
+      "reinforcement": "There is space for just one more stamp.",
+      "id": "esperanto-navajo-extension-43",
+      "rpg_location": "Reading desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Sam",
+        "intro": "The reply album has Diné Bizaad labels. Look closely at the marks on each vowel while sorting the pictures.",
+        "title": "Reservoir stop",
+        "context": "The pictures are missing from this tray. Read the label and choose the meaning. Open the hint if you need a clue."
+      }
+    },
+    {
+      "question": "tó",
+      "evidence": "Which meaning fits?",
+      "lesson": "A clear drop falls into the drinking jar.",
+      "answerOptions": [
+        "Fire",
+        "Sun",
+        "Water"
+      ],
+      "correctAnswer": "Water",
+      "explanation": "tó · water — A clear drop falls into the drinking jar. Keep tone marks, nasal vowels and the glottal stop. Hooghan refers to a home or hogan. The postcards are fictional.",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "esperanto-navajo-extension-08",
+      "rpg_location": "Last markers",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Sam",
+        "intro": "The reply album has Diné Bizaad labels. Look closely at the marks on each vowel while sorting the pictures.",
+        "title": "Reservoir stop",
+        "context": ""
+      },
+      "milestone": "Your two sets are ready. June needs them at Evening exchange before dark."
+    },
+    {
+      "question": "tó",
+      "evidence": "Find the Esperanto partner.",
+      "lesson": "A clear drop falls into the drinking jar. The partner starts with “a”.",
+      "answerOptions": [
+        "domo",
+        "suno",
+        "akvo"
+      ],
+      "correctAnswer": "akvo",
+      "explanation": "akvo ↔ tó · water — A clear drop falls into the drinking jar. ",
+      "reinforcement": "Next stop · Evening exchange / 2 of 5",
+      "id": "esperanto-navajo-extension-10",
+      "rpg_location": "Pairing table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "June",
+        "intro": "The mail van leaves at twilight. Pair the two albums by meaning before you tie the parcel.",
+        "title": "Evening exchange",
+        "context": "Choose the matching label for the facing page."
+      }
+    },
+    {
+      "question": "fajro",
+      "evidence": "Find the Diné Bizaad partner.",
+      "lesson": "The partner starts with “k”.",
+      "answerOptions": [
+        "tó",
+        "kǫʼ",
+        "dził"
+      ],
+      "correctAnswer": "kǫʼ",
+      "explanation": "fajro ↔ kǫʼ · fire — A bright flame gives off heat. ",
+      "reinforcement": "Next stop · Evening exchange / 3 of 5",
+      "id": "esperanto-navajo-extension-20",
+      "rpg_location": "Exchange stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "June",
+        "intro": "The mail van leaves at twilight. Pair the two albums by meaning before you tie the parcel.",
+        "title": "Evening exchange",
+        "context": ""
+      }
+    },
+    {
+      "question": "sun＿",
+      "evidence": "Finish the Esperanto word.",
+      "lesson": "The matching label in Diné Bizaad reads jóhonaaʼéí.",
+      "answerOptions": [
+        "o",
+        "s",
+        "u"
+      ],
+      "correctAnswer": "o",
+      "explanation": "suno ↔ jóhonaaʼéí · sun — The round golden disc marks daylight. ",
+      "reinforcement": "The van flashes its headlights.",
+      "id": "esperanto-navajo-extension-37",
+      "rpg_location": "Repair desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "June",
+        "intro": "The mail van leaves at twilight. Pair the two albums by meaning before you tie the parcel.",
+        "title": "Evening exchange",
+        "context": "The last stroke on the postcard has faded. Choose the missing ending for “sun”."
+      }
+    },
+    {
+      "question": "dzi＿",
+      "evidence": "Finish the Diné Bizaad word.",
+      "lesson": "The matching label in Esperanto reads monto.",
+      "answerOptions": [
+        "í",
+        "ó",
+        "ł"
+      ],
+      "correctAnswer": "ł",
+      "explanation": "monto ↔ dził · mountain — A high peak breaks the skyline. ",
+      "reinforcement": "Next stop · Evening exchange / 5 of 5",
+      "id": "esperanto-navajo-extension-48",
+      "rpg_location": "Last impression",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "June",
+        "intro": "The mail van leaves at twilight. Pair the two albums by meaning before you tie the parcel.",
+        "title": "Evening exchange",
+        "context": "The last stroke on the postcard has faded. Choose the missing ending for “mountain”."
+      }
+    },
+    {
+      "question": "Return post",
+      "evidence": "Match in order · domo / kǫʼ / monto",
+      "lesson": "A roof and walls shelter a family. · A bright flame gives off heat. · A high peak breaks the skyline.",
+      "answerOptions": [
+        "Mountain · House · Fire",
+        "Mountain · Fire · House",
+        "House · Mountain · Fire",
+        "House · Fire · Mountain",
+        "Fire · Mountain · House",
+        "Fire · House · Mountain"
+      ],
+      "correctAnswer": "House · Fire · Mountain",
+      "explanation": "Return post — domo = House • kǫʼ = Fire • monto = Mountain",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "esperanto-navajo-extension-31",
+      "rpg_location": "Closing arch",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "June",
+        "intro": "The mail van leaves at twilight. Pair the two albums by meaning before you tie the parcel.",
+        "title": "Evening exchange",
+        "context": ""
+      },
+      "milestone": "A postcard slips through the slot. Both clubs have drawn the same mountain from different sides."
+    }
+  ],
+  "fa_op": [
+    {
+      "question": "شاه",
+      "evidence": "Which meaning fits?",
+      "lesson": "The crown stands for the ruler.",
+      "answerOptions": [
+        "Land",
+        "Sky",
+        "King"
+      ],
+      "correctAnswer": "King",
+      "explanation": "شاه · king — The crown stands for the ruler. ",
+      "reinforcement": "A loose tile reveals a second pattern underneath.",
+      "id": "farsi-old-persian-extension-14",
+      "rpg_location": "Picture posts",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Laleh",
+        "intro": "A windstorm scattered the garden museum’s labels. Begin with the modern Persian picture tiles.",
+        "title": "Garden school",
+        "context": ""
+      }
+    },
+    {
+      "question": "زمین · سرزمین · آسمان",
+      "evidence": "Find the word for “land”.",
+      "lesson": "Look for the label beginning with “س”.",
+      "answerOptions": [
+        "زمین",
+        "سرزمین",
+        "آسمان"
+      ],
+      "correctAnswer": "سرزمین",
+      "explanation": "سرزمین · land — The folded map marks a country with a border. ",
+      "reinforcement": "Next stop · Garden school / 3 of 5",
+      "id": "farsi-old-persian-extension-10",
+      "rpg_location": "Supply stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Laleh",
+        "intro": "A windstorm scattered the garden museum’s labels. Begin with the modern Persian picture tiles.",
+        "title": "Garden school",
+        "context": ""
+      }
+    },
+    {
+      "question": "خدا · آسمان · شاه",
+      "evidence": "Find the word for “god”.",
+      "lesson": "Look for the label beginning with “خ”.",
+      "answerOptions": [
+        "خدا",
+        "آسمان",
+        "شاه"
+      ],
+      "correctAnswer": "خدا",
+      "explanation": "خدا · god — The star on this game token stands for a deity. ",
+      "reinforcement": "An arrow in the mosaic points to the terrace.",
+      "id": "farsi-old-persian-extension-13",
+      "rpg_location": "Writing desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Laleh",
+        "intro": "A windstorm scattered the garden museum’s labels. Begin with the modern Persian picture tiles.",
+        "title": "Garden school",
+        "context": "The museum tile has lost its caption. The star on this game token stands for a deity."
+      }
+    },
+    {
+      "question": "آسمان",
+      "evidence": "Which meaning fits?",
+      "lesson": "A cloud floats high overhead.",
+      "answerOptions": [
+        "King",
+        "Land",
+        "Sky"
+      ],
+      "correctAnswer": "Sky",
+      "explanation": "آسمان · sky — A cloud floats high overhead. ",
+      "reinforcement": "Next stop · Garden school / 5 of 5",
+      "id": "farsi-old-persian-extension-08",
+      "rpg_location": "Trail signs",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Laleh",
+        "intro": "A windstorm scattered the garden museum’s labels. Begin with the modern Persian picture tiles.",
+        "title": "Garden school",
+        "context": ""
+      }
+    },
+    {
+      "question": "زمین",
+      "evidence": "Recover the meaning.",
+      "lesson": "Roots grow in the brown soil underfoot.",
+      "answerOptions": [
+        "God",
+        "Earth",
+        "King"
+      ],
+      "correctAnswer": "Earth",
+      "explanation": "زمین · earth — Roots grow in the brown soil underfoot. Read modern Persian right to left. Old Persian uses Romanised study stems here. Land means a country, earth means the ground.",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "farsi-old-persian-extension-25",
+      "rpg_location": "Sorting case",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Laleh",
+        "intro": "A windstorm scattered the garden museum’s labels. Begin with the modern Persian picture tiles.",
+        "title": "Garden school",
+        "context": "The pictures are missing from this tray. Read the label and choose the meaning. Open the hint if you need a clue."
+      },
+      "milestone": "Five pieces fit. A note from Dara points towards Rock terrace. Take the second trail."
+    },
+    {
+      "question": "asman",
+      "evidence": "Which meaning fits?",
+      "lesson": "A cloud floats high overhead.",
+      "answerOptions": [
+        "Land",
+        "Sky",
+        "King"
+      ],
+      "correctAnswer": "Sky",
+      "explanation": "asman · sky — A cloud floats high overhead. ",
+      "reinforcement": "A beam from the mirror catches a carved line.",
+      "id": "farsi-old-persian-extension-04",
+      "rpg_location": "Landing signs",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Dara",
+        "intro": "Our second tray uses transliterated Old Persian. These study copies come from a different era. Read the stems carefully.",
+        "title": "Rock terrace",
+        "context": ""
+      }
+    },
+    {
+      "question": "būmi · xšāyaθiya · baga",
+      "evidence": "Find the word for “earth”.",
+      "lesson": "Look for the label beginning with “b”.",
+      "answerOptions": [
+        "būmi",
+        "xšāyaθiya",
+        "baga"
+      ],
+      "correctAnswer": "būmi",
+      "explanation": "būmi · earth — Roots grow in the brown soil underfoot. ",
+      "reinforcement": "Next stop · Rock terrace / 3 of 5",
+      "id": "farsi-old-persian-extension-16",
+      "rpg_location": "Proof table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Dara",
+        "intro": "Our second tray uses transliterated Old Persian. These study copies come from a different era. Read the stems carefully.",
+        "title": "Rock terrace",
+        "context": "The museum tile has lost its caption. Roots grow in the brown soil underfoot."
+      }
+    },
+    {
+      "question": "baga · asman · xšāyaθiya",
+      "evidence": "Find the word for “king”.",
+      "lesson": "Look for the label beginning with “x”.",
+      "answerOptions": [
+        "baga",
+        "asman",
+        "xšāyaθiya"
+      ],
+      "correctAnswer": "xšāyaθiya",
+      "explanation": "xšāyaθiya · king — The crown stands for the ruler. ",
+      "reinforcement": "Next stop · Rock terrace / 4 of 5",
+      "id": "farsi-old-persian-extension-46",
+      "rpg_location": "Supply stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Dara",
+        "intro": "Our second tray uses transliterated Old Persian. These study copies come from a different era. Read the stems carefully.",
+        "title": "Rock terrace",
+        "context": ""
+      }
+    },
+    {
+      "question": "dahyu",
+      "evidence": "Recover the meaning.",
+      "lesson": "The folded map marks a country with a border.",
+      "answerOptions": [
+        "Earth",
+        "Land",
+        "God"
+      ],
+      "correctAnswer": "Land",
+      "explanation": "dahyu · land — The folded map marks a country with a border. ",
+      "reinforcement": "The two sets of tiles fit into one brass frame.",
+      "id": "farsi-old-persian-extension-36",
+      "rpg_location": "Reading desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Dara",
+        "intro": "Our second tray uses transliterated Old Persian. These study copies come from a different era. Read the stems carefully.",
+        "title": "Rock terrace",
+        "context": "The pictures are missing from this tray. Read the label and choose the meaning. Open the hint if you need a clue."
+      }
+    },
+    {
+      "question": "baga",
+      "evidence": "Which meaning fits?",
+      "lesson": "The star on this game token stands for a deity.",
+      "answerOptions": [
+        "God",
+        "Earth",
+        "King"
+      ],
+      "correctAnswer": "God",
+      "explanation": "baga · god — The star on this game token stands for a deity. Read modern Persian right to left. Old Persian uses Romanised study stems here. Land means a country, earth means the ground.",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "farsi-old-persian-extension-06",
+      "rpg_location": "Last markers",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Dara",
+        "intro": "Our second tray uses transliterated Old Persian. These study copies come from a different era. Read the stems carefully.",
+        "title": "Rock terrace",
+        "context": ""
+      },
+      "milestone": "Your two sets are ready. Mina needs them at Mirror court before dark."
+    },
+    {
+      "question": "baga",
+      "evidence": "Find the Farsi partner.",
+      "lesson": "The star on this game token stands for a deity. The partner starts with “خ”.",
+      "answerOptions": [
+        "خدا",
+        "آسمان",
+        "شاه"
+      ],
+      "correctAnswer": "خدا",
+      "explanation": "خدا ↔ baga · god — The star on this game token stands for a deity. ",
+      "reinforcement": "Next stop · Mirror court / 2 of 5",
+      "id": "farsi-old-persian-extension-03",
+      "rpg_location": "Pairing table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Mina",
+        "intro": "Visitors are arriving for the projection show. Match the old and modern words to illuminate the court.",
+        "title": "Mirror court",
+        "context": "Choose the matching label for the facing page."
+      }
+    },
+    {
+      "question": "زمین",
+      "evidence": "Find the Old Persian partner.",
+      "lesson": "The partner starts with “b”.",
+      "answerOptions": [
+        "dahyu",
+        "baga",
+        "būmi"
+      ],
+      "correctAnswer": "būmi",
+      "explanation": "زمین ↔ būmi · earth — Roots grow in the brown soil underfoot. ",
+      "reinforcement": "Next stop · Mirror court / 3 of 5",
+      "id": "farsi-old-persian-extension-11",
+      "rpg_location": "Exchange stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Mina",
+        "intro": "Visitors are arriving for the projection show. Match the old and modern words to illuminate the court.",
+        "title": "Mirror court",
+        "context": ""
+      }
+    },
+    {
+      "question": "شا＿",
+      "evidence": "Finish the Farsi word.",
+      "lesson": "The matching label in Old Persian reads xšāyaθiya.",
+      "answerOptions": [
+        "ن",
+        "ه",
+        "ا"
+      ],
+      "correctAnswer": "ه",
+      "explanation": "شاه ↔ xšāyaθiya · king — The crown stands for the ruler. ",
+      "reinforcement": "The projection lamp hums.",
+      "id": "farsi-old-persian-extension-17",
+      "rpg_location": "Repair desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Mina",
+        "intro": "Visitors are arriving for the projection show. Match the old and modern words to illuminate the court.",
+        "title": "Mirror court",
+        "context": "The last stroke on the museum tile has faded. Choose the missing ending for “king”."
+      }
+    },
+    {
+      "question": "dahy＿",
+      "evidence": "Finish the Old Persian word.",
+      "lesson": "The matching label in Farsi reads سرزمین.",
+      "answerOptions": [
+        "u",
+        "a",
+        "n"
+      ],
+      "correctAnswer": "u",
+      "explanation": "سرزمین ↔ dahyu · land — The folded map marks a country with a border. ",
+      "reinforcement": "Next stop · Mirror court / 5 of 5",
+      "id": "farsi-old-persian-extension-41",
+      "rpg_location": "Last impression",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Mina",
+        "intro": "Visitors are arriving for the projection show. Match the old and modern words to illuminate the court.",
+        "title": "Mirror court",
+        "context": "The last stroke on the museum tile has faded. Choose the missing ending for “land”."
+      }
+    },
+    {
+      "question": "A garden of light",
+      "evidence": "Match in order · سرزمین / asman / زمین",
+      "lesson": "The folded map marks a country with a border. · A cloud floats high overhead. · Roots grow in the brown soil underfoot.",
+      "answerOptions": [
+        "Earth · Land · Sky",
+        "Earth · Sky · Land",
+        "Land · Earth · Sky",
+        "Land · Sky · Earth",
+        "Sky · Earth · Land",
+        "Sky · Land · Earth"
+      ],
+      "correctAnswer": "Land · Sky · Earth",
+      "explanation": "A garden of light — سرزمین = Land • asman = Sky • زمین = Earth",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "farsi-old-persian-extension-55",
+      "rpg_location": "Closing arch",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Mina",
+        "intro": "Visitors are arriving for the projection show. Match the old and modern words to illuminate the court.",
+        "title": "Mirror court",
+        "context": ""
+      },
+      "milestone": "The projector lights the colonnade. Each carving now has a modern caption and a separate ancient reading."
+    }
+  ],
+  "he_la": [
+    {
+      "question": "ספר",
+      "evidence": "Which meaning fits?",
+      "lesson": "A stack of bound pages opens at the spine.",
+      "answerOptions": [
+        "Book",
+        "House",
+        "Water"
+      ],
+      "correctAnswer": "Book",
+      "explanation": "ספר · book — A stack of bound pages opens at the spine. ",
+      "reinforcement": "A letter block rolls out from under the press.",
+      "id": "hebrew-ladino-extension-02",
+      "rpg_location": "Picture posts",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Yael",
+        "intro": "A gust swept the picture blocks off the printer’s bench. Reset the Hebrew headings for a children’s book.",
+        "title": "Print lane",
+        "context": ""
+      }
+    },
+    {
+      "question": "מים · שמש · בית",
+      "evidence": "Find the word for “house”.",
+      "lesson": "Look for the label beginning with “ב”.",
+      "answerOptions": [
+        "מים",
+        "שמש",
+        "בית"
+      ],
+      "correctAnswer": "בית",
+      "explanation": "בית · house — A roof and walls shelter a family. ",
+      "reinforcement": "Next stop · Print lane / 3 of 5",
+      "id": "hebrew-ladino-extension-08",
+      "rpg_location": "Supply stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Yael",
+        "intro": "A gust swept the picture blocks off the printer’s bench. Reset the Hebrew headings for a children’s book.",
+        "title": "Print lane",
+        "context": ""
+      }
+    },
+    {
+      "question": "ספר · ים · מים",
+      "evidence": "Find the word for “sea”.",
+      "lesson": "Look for the label beginning with “י”.",
+      "answerOptions": [
+        "ספר",
+        "ים",
+        "מים"
+      ],
+      "correctAnswer": "ים",
+      "explanation": "ים · sea — Several waves mark the open salt water. ",
+      "reinforcement": "A folded proof carries the binder’s mark.",
+      "id": "hebrew-ladino-extension-13",
+      "rpg_location": "Writing desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Yael",
+        "intro": "A gust swept the picture blocks off the printer’s bench. Reset the Hebrew headings for a children’s book.",
+        "title": "Print lane",
+        "context": "The printing block has lost its caption. Several waves mark the open salt water."
+      }
+    },
+    {
+      "question": "מים",
+      "evidence": "Which meaning fits?",
+      "lesson": "A clear drop falls into the drinking jar.",
+      "answerOptions": [
+        "Water",
+        "Book",
+        "House"
+      ],
+      "correctAnswer": "Water",
+      "explanation": "מים · water — A clear drop falls into the drinking jar. ",
+      "reinforcement": "Next stop · Print lane / 5 of 5",
+      "id": "hebrew-ladino-extension-07",
+      "rpg_location": "Trail signs",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Yael",
+        "intro": "A gust swept the picture blocks off the printer’s bench. Reset the Hebrew headings for a children’s book.",
+        "title": "Print lane",
+        "context": ""
+      }
+    },
+    {
+      "question": "שמש",
+      "evidence": "Recover the meaning.",
+      "lesson": "The round golden disc marks daylight.",
+      "answerOptions": [
+        "Book",
+        "Sea",
+        "Sun"
+      ],
+      "correctAnswer": "Sun",
+      "explanation": "שמש · sun — The round golden disc marks daylight. Hebrew reads right to left. This edition uses one Latin spelling convention for Ladino. Other editions vary.",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "hebrew-ladino-extension-39",
+      "rpg_location": "Sorting case",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Yael",
+        "intro": "A gust swept the picture blocks off the printer’s bench. Reset the Hebrew headings for a children’s book.",
+        "title": "Print lane",
+        "context": "The pictures are missing from this tray. Read the label and choose the meaning. Open the hint if you need a clue."
+      },
+      "milestone": "Five pieces fit. A note from Rafael points towards Seaside bindery. Take the second trail."
+    },
+    {
+      "question": "agua",
+      "evidence": "Which meaning fits?",
+      "lesson": "A clear drop falls into the drinking jar.",
+      "answerOptions": [
+        "Book",
+        "House",
+        "Water"
+      ],
+      "correctAnswer": "Water",
+      "explanation": "agua · water — A clear drop falls into the drinking jar. ",
+      "reinforcement": "The binding thread leads to a missing page.",
+      "id": "hebrew-ladino-extension-43",
+      "rpg_location": "Landing signs",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Rafael",
+        "intro": "The binder found a Ladino proof inside the cover. Recover the Latin-letter captions for the facing pages.",
+        "title": "Seaside bindery",
+        "context": ""
+      }
+    },
+    {
+      "question": "mar · sol · livro",
+      "evidence": "Find the word for “sun”.",
+      "lesson": "Look for the label beginning with “s”.",
+      "answerOptions": [
+        "mar",
+        "sol",
+        "livro"
+      ],
+      "correctAnswer": "sol",
+      "explanation": "sol · sun — The round golden disc marks daylight. ",
+      "reinforcement": "Next stop · Seaside bindery / 3 of 5",
+      "id": "hebrew-ladino-extension-17",
+      "rpg_location": "Proof table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Rafael",
+        "intro": "The binder found a Ladino proof inside the cover. Recover the Latin-letter captions for the facing pages.",
+        "title": "Seaside bindery",
+        "context": "The printing block has lost its caption. The round golden disc marks daylight."
+      }
+    },
+    {
+      "question": "livro · mar · agua",
+      "evidence": "Find the word for “book”.",
+      "lesson": "Look for the label beginning with “l”.",
+      "answerOptions": [
+        "livro",
+        "mar",
+        "agua"
+      ],
+      "correctAnswer": "livro",
+      "explanation": "livro · book — A stack of bound pages opens at the spine. ",
+      "reinforcement": "Next stop · Seaside bindery / 4 of 5",
+      "id": "hebrew-ladino-extension-48",
+      "rpg_location": "Supply stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Rafael",
+        "intro": "The binder found a Ladino proof inside the cover. Recover the Latin-letter captions for the facing pages.",
+        "title": "Seaside bindery",
+        "context": ""
+      }
+    },
+    {
+      "question": "kaza",
+      "evidence": "Recover the meaning.",
+      "lesson": "A roof and walls shelter a family.",
+      "answerOptions": [
+        "Sea",
+        "Sun",
+        "House"
+      ],
+      "correctAnswer": "House",
+      "explanation": "kaza · house — A roof and walls shelter a family. ",
+      "reinforcement": "The two halves of the book finally line up.",
+      "id": "hebrew-ladino-extension-15",
+      "rpg_location": "Reading desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Rafael",
+        "intro": "The binder found a Ladino proof inside the cover. Recover the Latin-letter captions for the facing pages.",
+        "title": "Seaside bindery",
+        "context": "The pictures are missing from this tray. Read the label and choose the meaning. Open the hint if you need a clue."
+      }
+    },
+    {
+      "question": "mar",
+      "evidence": "Which meaning fits?",
+      "lesson": "Several waves mark the open salt water.",
+      "answerOptions": [
+        "Book",
+        "Sea",
+        "Sun"
+      ],
+      "correctAnswer": "Sea",
+      "explanation": "mar · sea — Several waves mark the open salt water. Hebrew reads right to left. This edition uses one Latin spelling convention for Ladino. Other editions vary.",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "hebrew-ladino-extension-50",
+      "rpg_location": "Last markers",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Rafael",
+        "intro": "The binder found a Ladino proof inside the cover. Recover the Latin-letter captions for the facing pages.",
+        "title": "Seaside bindery",
+        "context": ""
+      },
+      "milestone": "Your two sets are ready. Luna needs them at Book market before dark."
+    },
+    {
+      "question": "mar",
+      "evidence": "Find the Hebrew partner.",
+      "lesson": "Several waves mark the open salt water. The partner starts with “י”.",
+      "answerOptions": [
+        "ספר",
+        "ים",
+        "מים"
+      ],
+      "correctAnswer": "ים",
+      "explanation": "ים ↔ mar · sea — Several waves mark the open salt water. ",
+      "reinforcement": "Next stop · Book market / 2 of 5",
+      "id": "hebrew-ladino-extension-06",
+      "rpg_location": "Pairing table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Luna",
+        "intro": "The first readers are waiting. Pair the pages by meaning and pull the lever for the night edition.",
+        "title": "Book market",
+        "context": "Choose the matching label for the facing page."
+      }
+    },
+    {
+      "question": "שמש",
+      "evidence": "Find the Ladino partner.",
+      "lesson": "The partner starts with “s”.",
+      "answerOptions": [
+        "sol",
+        "kaza",
+        "mar"
+      ],
+      "correctAnswer": "sol",
+      "explanation": "שמש ↔ sol · sun — The round golden disc marks daylight. ",
+      "reinforcement": "Next stop · Book market / 3 of 5",
+      "id": "hebrew-ladino-extension-27",
+      "rpg_location": "Exchange stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Luna",
+        "intro": "The first readers are waiting. Pair the pages by meaning and pull the lever for the night edition.",
+        "title": "Book market",
+        "context": ""
+      }
+    },
+    {
+      "question": "ספ＿",
+      "evidence": "Finish the Hebrew word.",
+      "lesson": "The matching label in Ladino reads livro.",
+      "answerOptions": [
+        "ת",
+        "ם",
+        "ר"
+      ],
+      "correctAnswer": "ר",
+      "explanation": "ספר ↔ livro · book — A stack of bound pages opens at the spine. ",
+      "reinforcement": "The rollers begin to turn.",
+      "id": "hebrew-ladino-extension-51",
+      "rpg_location": "Repair desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Luna",
+        "intro": "The first readers are waiting. Pair the pages by meaning and pull the lever for the night edition.",
+        "title": "Book market",
+        "context": "The last stroke on the printing block has faded. Choose the missing ending for “book”."
+      }
+    },
+    {
+      "question": "kaz＿",
+      "evidence": "Finish the Ladino word.",
+      "lesson": "The matching label in Hebrew reads בית.",
+      "answerOptions": [
+        "o",
+        "a",
+        "r"
+      ],
+      "correctAnswer": "a",
+      "explanation": "בית ↔ kaza · house — A roof and walls shelter a family. ",
+      "reinforcement": "Next stop · Book market / 5 of 5",
+      "id": "hebrew-ladino-extension-37",
+      "rpg_location": "Last impression",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Luna",
+        "intro": "The first readers are waiting. Pair the pages by meaning and pull the lever for the night edition.",
+        "title": "Book market",
+        "context": "The last stroke on the printing block has faded. Choose the missing ending for “house”."
+      }
+    },
+    {
+      "question": "Fresh ink",
+      "evidence": "Match in order · שמש / kaza / מים",
+      "lesson": "The round golden disc marks daylight. · A roof and walls shelter a family. · A clear drop falls into the drinking jar.",
+      "answerOptions": [
+        "Water · Sun · House",
+        "Water · House · Sun",
+        "Sun · Water · House",
+        "Sun · House · Water",
+        "House · Water · Sun",
+        "House · Sun · Water"
+      ],
+      "correctAnswer": "Sun · House · Water",
+      "explanation": "Fresh ink — שמש = Sun • kaza = House • מים = Water",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "hebrew-ladino-extension-40",
+      "rpg_location": "Closing arch",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Luna",
+        "intro": "The first readers are waiting. Pair the pages by meaning and pull the lever for the night edition.",
+        "title": "Book market",
+        "context": ""
+      },
+      "milestone": "The press clacks. A child opens the first copy and follows the pictures from either end."
+    }
+  ],
+  "ic_on": [
+    {
+      "question": "fjall",
+      "evidence": "Which meaning fits?",
+      "lesson": "A high peak breaks the skyline.",
+      "answerOptions": [
+        "Sea",
+        "Mountain",
+        "Ship"
+      ],
+      "correctAnswer": "Mountain",
+      "explanation": "fjall · mountain — A high peak breaks the skyline. ",
+      "reinforcement": "A gull drops a scrap of chart on the path.",
+      "id": "icelandic-old-norse-extension-02",
+      "rpg_location": "Picture posts",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Sóla",
+        "intro": "The rescue boat needs a landmark chart. Recover the modern Icelandic signs before the mist reaches the valley.",
+        "title": "Turf valley",
+        "context": ""
+      }
+    },
+    {
+      "question": "skip · sjór · hestur",
+      "evidence": "Find the word for “ship”.",
+      "lesson": "Look for the label beginning with “s”.",
+      "answerOptions": [
+        "skip",
+        "sjór",
+        "hestur"
+      ],
+      "correctAnswer": "skip",
+      "explanation": "skip · ship — Wind fills the sail of a vessel. ",
+      "reinforcement": "Next stop · Turf valley / 3 of 5",
+      "id": "icelandic-old-norse-extension-10",
+      "rpg_location": "Supply stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Sóla",
+        "intro": "The rescue boat needs a landmark chart. Recover the modern Icelandic signs before the mist reaches the valley.",
+        "title": "Turf valley",
+        "context": ""
+      }
+    },
+    {
+      "question": "sjór · fjall · steinn",
+      "evidence": "Find the word for “stone”.",
+      "lesson": "Look for the label beginning with “s”.",
+      "answerOptions": [
+        "sjór",
+        "fjall",
+        "steinn"
+      ],
+      "correctAnswer": "steinn",
+      "explanation": "steinn · stone — A hard grey pebble weighs down the chart. ",
+      "reinforcement": "A line of ink points to the fjord landing.",
+      "id": "icelandic-old-norse-extension-44",
+      "rpg_location": "Writing desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Sóla",
+        "intro": "The rescue boat needs a landmark chart. Recover the modern Icelandic signs before the mist reaches the valley.",
+        "title": "Turf valley",
+        "context": "The chart symbol has lost its caption. A hard grey pebble weighs down the chart."
+      }
+    },
+    {
+      "question": "sjór",
+      "evidence": "Which meaning fits?",
+      "lesson": "Several waves mark the open salt water.",
+      "answerOptions": [
+        "Ship",
+        "Sea",
+        "Mountain"
+      ],
+      "correctAnswer": "Sea",
+      "explanation": "sjór · sea — Several waves mark the open salt water. ",
+      "reinforcement": "Next stop · Turf valley / 5 of 5",
+      "id": "icelandic-old-norse-extension-14",
+      "rpg_location": "Trail signs",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Sóla",
+        "intro": "The rescue boat needs a landmark chart. Recover the modern Icelandic signs before the mist reaches the valley.",
+        "title": "Turf valley",
+        "context": ""
+      }
+    },
+    {
+      "question": "hestur",
+      "evidence": "Recover the meaning.",
+      "lesson": "A mane and hooves mark a riding animal.",
+      "answerOptions": [
+        "Horse",
+        "Mountain",
+        "Stone"
+      ],
+      "correctAnswer": "Horse",
+      "explanation": "hestur · horse — A mane and hooves mark a riding animal. Normalised Old Norse and modern Icelandic share many spellings. Compare hestr and hestur. Shared spelling does not prove shared pronunciation.",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "icelandic-old-norse-extension-32",
+      "rpg_location": "Sorting case",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Sóla",
+        "intro": "The rescue boat needs a landmark chart. Recover the modern Icelandic signs before the mist reaches the valley.",
+        "title": "Turf valley",
+        "context": "The pictures are missing from this tray. Read the label and choose the meaning. Open the hint if you need a clue."
+      },
+      "milestone": "Five pieces fit. A note from Ari points towards Fjord landing. Take the second trail."
+    },
+    {
+      "question": "sjór",
+      "evidence": "Which meaning fits?",
+      "lesson": "Several waves mark the open salt water.",
+      "answerOptions": [
+        "Sea",
+        "Mountain",
+        "Ship"
+      ],
+      "correctAnswer": "Sea",
+      "explanation": "sjór · sea — Several waves mark the open salt water. ",
+      "reinforcement": "An old drawing matches a notch in the ridge.",
+      "id": "icelandic-old-norse-extension-23",
+      "rpg_location": "Landing signs",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Ari",
+        "intro": "A copy of an old sailing tale marks the same inlet. Match its Old Norse words to the coast.",
+        "title": "Fjord landing",
+        "context": ""
+      }
+    },
+    {
+      "question": "fjall · steinn · hestr",
+      "evidence": "Find the word for “horse”.",
+      "lesson": "Look for the label beginning with “h”.",
+      "answerOptions": [
+        "fjall",
+        "steinn",
+        "hestr"
+      ],
+      "correctAnswer": "hestr",
+      "explanation": "hestr · horse — A mane and hooves mark a riding animal. ",
+      "reinforcement": "Next stop · Fjord landing / 3 of 5",
+      "id": "icelandic-old-norse-extension-28",
+      "rpg_location": "Proof table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Ari",
+        "intro": "A copy of an old sailing tale marks the same inlet. Match its Old Norse words to the coast.",
+        "title": "Fjord landing",
+        "context": "The chart symbol has lost its caption. A mane and hooves mark a riding animal."
+      }
+    },
+    {
+      "question": "sjór · fjall · steinn",
+      "evidence": "Find the word for “mountain”.",
+      "lesson": "Look for the label beginning with “f”.",
+      "answerOptions": [
+        "sjór",
+        "fjall",
+        "steinn"
+      ],
+      "correctAnswer": "fjall",
+      "explanation": "fjall · mountain — A high peak breaks the skyline. ",
+      "reinforcement": "Next stop · Fjord landing / 4 of 5",
+      "id": "icelandic-old-norse-extension-12",
+      "rpg_location": "Supply stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Ari",
+        "intro": "A copy of an old sailing tale marks the same inlet. Match its Old Norse words to the coast.",
+        "title": "Fjord landing",
+        "context": ""
+      }
+    },
+    {
+      "question": "skip",
+      "evidence": "Recover the meaning.",
+      "lesson": "Wind fills the sail of a vessel.",
+      "answerOptions": [
+        "Ship",
+        "Stone",
+        "Horse"
+      ],
+      "correctAnswer": "Ship",
+      "explanation": "skip · ship — Wind fills the sail of a vessel. ",
+      "reinforcement": "A light blinks twice from the boat.",
+      "id": "icelandic-old-norse-extension-22",
+      "rpg_location": "Reading desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Ari",
+        "intro": "A copy of an old sailing tale marks the same inlet. Match its Old Norse words to the coast.",
+        "title": "Fjord landing",
+        "context": "The pictures are missing from this tray. Read the label and choose the meaning. Open the hint if you need a clue."
+      }
+    },
+    {
+      "question": "steinn",
+      "evidence": "Which meaning fits?",
+      "lesson": "A hard grey pebble weighs down the chart.",
+      "answerOptions": [
+        "Horse",
+        "Mountain",
+        "Stone"
+      ],
+      "correctAnswer": "Stone",
+      "explanation": "steinn · stone — A hard grey pebble weighs down the chart. Normalised Old Norse and modern Icelandic share many spellings. Compare hestr and hestur. Shared spelling does not prove shared pronunciation.",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "icelandic-old-norse-extension-43",
+      "rpg_location": "Last markers",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Ari",
+        "intro": "A copy of an old sailing tale marks the same inlet. Match its Old Norse words to the coast.",
+        "title": "Fjord landing",
+        "context": ""
+      },
+      "milestone": "Your two sets are ready. Edda needs them at Aurora watch before dark."
+    },
+    {
+      "question": "steinn",
+      "evidence": "Find the Icelandic partner.",
+      "lesson": "A hard grey pebble weighs down the chart. The partner starts with “s”.",
+      "answerOptions": [
+        "sjór",
+        "fjall",
+        "steinn"
+      ],
+      "correctAnswer": "steinn",
+      "explanation": "steinn ↔ steinn · stone — A hard grey pebble weighs down the chart. ",
+      "reinforcement": "Next stop · Aurora watch / 2 of 5",
+      "id": "icelandic-old-norse-extension-03",
+      "rpg_location": "Pairing table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Edda",
+        "intro": "The boat is a speck offshore. Pair the chart with the tale and set the beacon to guide it home.",
+        "title": "Aurora watch",
+        "context": "Choose the matching label for the facing page."
+      }
+    },
+    {
+      "question": "hestur",
+      "evidence": "Find the Old Norse partner.",
+      "lesson": "The partner starts with “h”.",
+      "answerOptions": [
+        "steinn",
+        "hestr",
+        "skip"
+      ],
+      "correctAnswer": "hestr",
+      "explanation": "hestur ↔ hestr · horse — A mane and hooves mark a riding animal. ",
+      "reinforcement": "Next stop · Aurora watch / 3 of 5",
+      "id": "icelandic-old-norse-extension-36",
+      "rpg_location": "Exchange stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Edda",
+        "intro": "The boat is a speck offshore. Pair the chart with the tale and set the beacon to guide it home.",
+        "title": "Aurora watch",
+        "context": ""
+      }
+    },
+    {
+      "question": "fjal＿",
+      "evidence": "Finish the Icelandic word.",
+      "lesson": "The matching label in Old Norse reads fjall.",
+      "answerOptions": [
+        "l",
+        "p",
+        "n"
+      ],
+      "correctAnswer": "l",
+      "explanation": "fjall ↔ fjall · mountain — A high peak breaks the skyline. ",
+      "reinforcement": "The beacon lens begins to spin.",
+      "id": "icelandic-old-norse-extension-37",
+      "rpg_location": "Repair desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Edda",
+        "intro": "The boat is a speck offshore. Pair the chart with the tale and set the beacon to guide it home.",
+        "title": "Aurora watch",
+        "context": "The last stroke on the chart symbol has faded. Choose the missing ending for “mountain”."
+      }
+    },
+    {
+      "question": "ski＿",
+      "evidence": "Finish the Old Norse word.",
+      "lesson": "The matching label in Icelandic reads skip.",
+      "answerOptions": [
+        "l",
+        "n",
+        "p"
+      ],
+      "correctAnswer": "p",
+      "explanation": "skip ↔ skip · ship — Wind fills the sail of a vessel. ",
+      "reinforcement": "Next stop · Aurora watch / 5 of 5",
+      "id": "icelandic-old-norse-extension-34",
+      "rpg_location": "Last impression",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Edda",
+        "intro": "The boat is a speck offshore. Pair the chart with the tale and set the beacon to guide it home.",
+        "title": "Aurora watch",
+        "context": "The last stroke on the chart symbol has faded. Choose the missing ending for “ship”."
+      }
+    },
+    {
+      "question": "A sail in the lights",
+      "evidence": "Match in order · sjór / hestr / skip",
+      "lesson": "Several waves mark the open salt water. · A mane and hooves mark a riding animal. · Wind fills the sail of a vessel.",
+      "answerOptions": [
+        "Ship · Sea · Horse",
+        "Ship · Horse · Sea",
+        "Sea · Ship · Horse",
+        "Sea · Horse · Ship",
+        "Horse · Ship · Sea",
+        "Horse · Sea · Ship"
+      ],
+      "correctAnswer": "Sea · Horse · Ship",
+      "explanation": "A sail in the lights — sjór = Sea • hestr = Horse • skip = Ship",
+      "reinforcement": "The last piece clicks into place.",
+      "id": "icelandic-old-norse-extension-55",
+      "rpg_location": "Closing arch",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Edda",
+        "intro": "The boat is a speck offshore. Pair the chart with the tale and set the beacon to guide it home.",
+        "title": "Aurora watch",
+        "context": ""
+      },
+      "milestone": "Three lamps flare. A sail turns into the fjord and the crew wave from the rail."
+    }
+  ],
+  "we_ir": [
+    {
+      "question": "Dilynwch y llwybr.",
+      "evidence": "Follow the ___.",
+      "lesson": "Look for a winding track between two grassy banks.",
+      "answerOptions": [
+        "River",
+        "Path",
+        "Boat"
+      ],
+      "correctAnswer": "Path",
+      "explanation": "llwybr · path — Dilynwch means “follow”. The words after it tell you what to follow.",
+      "reinforcement": "A damp map slip flutters out of the sign.",
+      "id": "welsh-irish-extension-05",
+      "rpg_location": "Trail markers",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Eleri",
+        "intro": "A gust scattered the labels for our travelling exhibition. Two scraps say glas. One belongs to a Welsh trail. Help me follow it to the ferry.",
+        "title": "The torn map",
+        "context": ""
+      }
+    },
+    {
+      "question": "Yr ___",
+      "evidence": "The river",
+      "lesson": "Llyn describes a lake. Afon is the word on the map with a winding current. The names come from different places in Wales.",
+      "answerOptions": [
+        "Llyn Parc",
+        "Llwybr Llyn Parc",
+        "Afon Afan"
+      ],
+      "correctAnswer": "Afon Afan",
+      "explanation": "afon · river — Afon Afan is the River Afan. Afon names the type of feature. Afan is its name. Llyn Parc is a lake.",
+      "reinforcement": "A bridge symbol appears on the next fold.",
+      "id": "welsh-irish-extension-19",
+      "rpg_location": "Map stall",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Eleri",
+        "intro": "A gust scattered the labels for our travelling exhibition. Two scraps say glas. One belongs to a Welsh trail. Help me follow it to the ferry.",
+        "title": "The torn map",
+        "context": ""
+      }
+    },
+    {
+      "question": "Croeswch y ___",
+      "evidence": "Cross the bridge. ·ont",
+      "lesson": "For this feminine noun the first p softens to the sound at the start of “boat”. The last three letters stay put.",
+      "answerOptions": [
+        "p",
+        "b",
+        "t"
+      ],
+      "correctAnswer": "b",
+      "explanation": "pont → y bont — Pont means “bridge”. After y here it becomes y bont, “the bridge”. Croeswch y bont means “Cross the bridge.”",
+      "reinforcement": "A scrap of ribbon catches on the far bank.",
+      "id": "welsh-irish-extension-12",
+      "rpg_location": "Stone bridge",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Eleri",
+        "intro": "A gust scattered the labels for our travelling exhibition. Two scraps say glas. One belongs to a Welsh trail. Help me follow it to the ferry.",
+        "title": "The torn map",
+        "context": "The dictionary spells it pont. After y the first sound softens. The bridge keeper says it now starts like the English word “bell”."
+      }
+    },
+    {
+      "question": "Y llwybr glas",
+      "evidence": "The ___ trail",
+      "lesson": "Use the Welsh trail key. A clear midday sky matches one ribbon. The green leaf belongs to a different display.",
+      "answerOptions": [
+        "Blue wave",
+        "Red sun",
+        "Green leaf"
+      ],
+      "correctAnswer": "Blue wave",
+      "explanation": "llwybr glas · blue trail — In this Welsh trail key, glas identifies blue. Coch identifies red. Keep the whole phrase with the colour.",
+      "reinforcement": "The ribbon bears the ferry office seal.",
+      "id": "welsh-irish-extension-15",
+      "rpg_location": "Ribbon posts",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Eleri",
+        "intro": "A gust scattered the labels for our travelling exhibition. Two scraps say glas. One belongs to a Welsh trail. Help me follow it to the ferry.",
+        "title": "The torn map",
+        "context": ""
+      }
+    },
+    {
+      "question": "Dilynwch …",
+      "evidence": "Follow the blue trail.",
+      "lesson": "Start with the command for “follow”. The Welsh colour goes after the word for trail.",
+      "answerOptions": [
+        "coch",
+        "afon",
+        "glas"
+      ],
+      "correctAnswer": "glas",
+      "explanation": "Dilynwch y llwybr glas. — Follow the blue trail. The walking guide supplies the command and the Welsh map supplies the colour. This ticket combines them.",
+      "reinforcement": "A boat arrives at the landing.",
+      "id": "welsh-irish-extension-09",
+      "rpg_location": "Ferry desk",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 0,
+        "lead": "Eleri",
+        "intro": "A gust scattered the labels for our travelling exhibition. Two scraps say glas. One belongs to a Welsh trail. Help me follow it to the ferry.",
+        "title": "The torn map",
+        "context": "Rebuild the instruction on the valley ticket. Use the walker’s direction and the colour from the trail guide."
+      },
+      "milestone": "Under the blue ribbon is an envelope from Niall. His island cabinet bears the same word, glas. Why would a cabinet need a trail colour?"
+    },
+    {
+      "question": "Cas ar ___",
+      "evidence": "Turn right.",
+      "lesson": "Ar chlé points left. Take the other turn, away from the rising water. Tap a direction to turn the pointer.",
+      "answerOptions": [
+        "ar chlé",
+        "ar dheis"
+      ],
+      "correctAnswer": "ar dheis",
+      "explanation": "Cas ar dheis. · Turn right. — Cas means “turn”. Ar dheis sends you right. Ar chlé sends you left.",
+      "reinforcement": "Salt spray reveals a boat name on the wall.",
+      "id": "welsh-irish-extension-18",
+      "rpg_location": "Island fork",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Niall",
+        "intro": "You found my envelope! The cabinet holds our half of the exhibition. The key went missing during the crossing. Look for its brass tag. The old sign says this, but the tide has turned.",
+        "title": "The island key",
+        "context": "The tide has covered the left lane. Turn the wooden arrow towards the safe lane. Niall’s old sign read Cas ar chlé, “Turn left”."
+      }
+    },
+    {
+      "question": "An ___",
+      "evidence": "The boat",
+      "lesson": "Bád is the single boat. Look for a single sail. The long mark over á belongs on both forms.",
+      "answerOptions": [
+        "Na báid",
+        "An droichead",
+        "An bád"
+      ],
+      "correctAnswer": "An bád",
+      "explanation": "an bád · the boat — Compare an bád, one boat, with na báid, the boats. The plural adds i before the last d.",
+      "reinforcement": "A beam of light sweeps across the deck.",
+      "id": "welsh-irish-extension-06",
+      "rpg_location": "Moorings",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Niall",
+        "intro": "You found my envelope! The cabinet holds our half of the exhibition. The key went missing during the crossing. Look for its brass tag. The old sign says this, but the tide has turned.",
+        "title": "The island key",
+        "context": ""
+      }
+    },
+    {
+      "question": "Teach solais",
+      "evidence": "A house of light",
+      "lesson": "Teach alone suggests a house. The second word points to a light visible far out at sea.",
+      "answerOptions": [
+        "Lighthouse",
+        "Cottage",
+        "Bridge"
+      ],
+      "correctAnswer": "Lighthouse",
+      "explanation": "teach solais · lighthouse — The two words together name a lighthouse. Translating just teach would have sent you to the cottage.",
+      "reinforcement": "The keeper hands you a tag from the lost property box.",
+      "id": "welsh-irish-extension-16",
+      "rpg_location": "Coastal landmarks",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Niall",
+        "intro": "You found my envelope! The cabinet holds our half of the exhibition. The key went missing during the crossing. Look for its brass tag. The old sign says this, but the tide has turned.",
+        "title": "The island key",
+        "context": ""
+      }
+    },
+    {
+      "question": "An ___",
+      "evidence": "The key",
+      "lesson": "Look for a toothed brass stem and a round handle. Leave the padlock in the box.",
+      "answerOptions": [
+        "glas",
+        "eochair",
+        "bád"
+      ],
+      "correctAnswer": "eochair",
+      "explanation": "eochair · key — The key is the part you hold and turn. The word on the cabinet names a different part.",
+      "reinforcement": "The brass key fits. A line appears on the door.",
+      "id": "welsh-irish-extension-53",
+      "rpg_location": "Lost property",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Niall",
+        "intro": "You found my envelope! The cabinet holds our half of the exhibition. The key went missing during the crossing. Look for its brass tag. The old sign says this, but the tide has turned.",
+        "title": "The island key",
+        "context": ""
+      }
+    },
+    {
+      "question": "Tá an glas ar an doras.",
+      "evidence": "The ___ is on the door.",
+      "lesson": "Read an glas with the door and the key. A swatch of paint won’t hold the door shut.",
+      "answerOptions": [
+        "Key",
+        "Green leaf",
+        "Lock"
+      ],
+      "correctAnswer": "Lock",
+      "explanation": "an glas · the lock — Glas is a noun in this sentence. The door and the key tell you which meaning fits.",
+      "reinforcement": "The latch gives way.",
+      "id": "welsh-irish-extension-13",
+      "rpg_location": "Cabinet latch",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 1,
+        "lead": "Niall",
+        "intro": "You found my envelope! The cabinet holds our half of the exhibition. The key went missing during the crossing. Look for its brass tag. The old sign says this, but the tide has turned.",
+        "title": "The island key",
+        "context": "The island label says glas. Which object on the door should carry that label?"
+      },
+      "milestone": "The key turns. Inside is a roll of exhibition labels and a note asking for both meanings of glas. Carys is waiting back in Wales."
+    },
+    {
+      "question": "Dilynwch y llwybr.",
+      "evidence": "Follow the path.",
+      "lesson": "The Irish word for a path begins with c and carries an accent on á. Bád was the boat.",
+      "answerOptions": [
+        "cosán",
+        "bád",
+        "glas"
+      ],
+      "correctAnswer": "cosán",
+      "explanation": "y llwybr ↔ an cosán — Both point to the path. Welsh uses Dilynwch and Irish uses Lean for the request to follow it.",
+      "reinforcement": "The first pair of lanterns glows.",
+      "id": "welsh-irish-extension-01",
+      "rpg_location": "Route table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Carys",
+        "intro": "The visitors are here! Our Welsh and Irish signs got mixed up. Help me send clear directions and put both scraps in the right displays.",
+        "title": "Lantern night",
+        "context": "The Welsh instruction needs an Irish partner. Use the Irish word pieces. Check the picture guide if you need help."
+      }
+    },
+    {
+      "question": "Y bont",
+      "evidence": "The bridge",
+      "lesson": "Read the signs you saw at the moorings. The crossing starts with dr. You can also check the Irish picture guide.",
+      "answerOptions": [
+        "an bád",
+        "an droichead",
+        "an cosán"
+      ],
+      "correctAnswer": "an droichead",
+      "explanation": "y bont ↔ an droichead — The two labels describe one bridge. Notice the words y and an in front of the nouns.",
+      "reinforcement": "Carys calls from the radio tent.",
+      "id": "welsh-irish-extension-07",
+      "rpg_location": "Bridge models",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Carys",
+        "intro": "The visitors are here! Our Welsh and Irish signs got mixed up. Help me send clear directions and put both scraps in the right displays.",
+        "title": "Lantern night",
+        "context": "This span carries visitors over the stream. Find the Irish label for the same crossing."
+      }
+    },
+    {
+      "question": "Trowch i’r chwith.",
+      "evidence": "Turn left.",
+      "lesson": "Think back to the flooded lane. Niall called the left turn ar chlé. The other phrase turns visitors right.",
+      "answerOptions": [
+        "Cas ar chlé.",
+        "Cas ar dheis."
+      ],
+      "correctAnswer": "Cas ar chlé.",
+      "explanation": "i’r chwith ↔ ar chlé — Both directions point left here. Trowch and Cas are the commands to turn.",
+      "reinforcement": "Two scraps marked glas arrive at the print table.",
+      "id": "welsh-irish-extension-24",
+      "rpg_location": "Radio tent",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Carys",
+        "intro": "The visitors are here! Our Welsh and Irish signs got mixed up. Help me send clear directions and put both scraps in the right displays.",
+        "title": "Lantern night",
+        "context": "The announcer needs the Irish version of this Welsh instruction. Aim the pointer and send one written cue."
+      }
+    },
+    {
+      "question": "Chomh glas le féar",
+      "evidence": "As ___ as grass",
+      "lesson": "Look at the colour of new grass. This is a comparison with a plant, far from the Welsh trail key and Niall’s door.",
+      "answerOptions": [
+        "Blue wave",
+        "Brass lock",
+        "Green leaf"
+      ],
+      "correctAnswer": "Green leaf",
+      "explanation": "chomh glas le féar · as green as grass — Here glas describes green. One Irish word can have more than one sense. The grass comparison and the locked door are different clues.",
+      "reinforcement": "The three symbols on the gate begin to glow.",
+      "id": "welsh-irish-extension-11",
+      "rpg_location": "Ink table",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Carys",
+        "intro": "The visitors are here! Our Welsh and Irish signs got mixed up. Help me send clear directions and put both scraps in the right displays.",
+        "title": "Lantern night",
+        "context": "A fresh blade of grass sits beside an Irish comparison. The Welsh ribbon is still in your bag. Which ink suits this Irish phrase?"
+      }
+    },
+    {
+      "question": "Glas",
+      "evidence": "Match in order · Y llwybr glas / Tá an glas ar an doras. / Chomh glas le féar",
+      "lesson": "Use the whole phrase. The trail has a ribbon, the door has hardware, and the grass grows in the field.",
+      "answerOptions": [
+        "Green leaf · Blue wave · Lock",
+        "Green leaf · Lock · Blue wave",
+        "Blue wave · Green leaf · Lock",
+        "Blue wave · Lock · Green leaf",
+        "Lock · Green leaf · Blue wave",
+        "Lock · Blue wave · Green leaf"
+      ],
+      "correctAnswer": "Blue wave · Lock · Green leaf",
+      "explanation": "Glas · three readings — The Welsh map marks a blue trail. The Irish door has a lock. The Irish comparison describes green grass. These examples do not give every meaning of glas.",
+      "reinforcement": "The lanterns flare into life.",
+      "id": "welsh-irish-extension-50",
+      "rpg_location": "Exhibition gate",
+      "assessment": "single_choice",
+      "scene": {
+        "room": 2,
+        "lead": "Carys",
+        "intro": "The visitors are here! Our Welsh and Irish signs got mixed up. Help me send clear directions and put both scraps in the right displays.",
+        "title": "Lantern night",
+        "context": ""
+      },
+      "milestone": "The gate swings open. Your two labels light the first display. Visitors can finally follow the trail and open the cabinet. Which story should they see first?"
+    }
+  ]
+}
