@@ -4,6 +4,8 @@
 	import { onMount, tick } from 'svelte';
 	import { valid, strength } from '#lib/rules';
 	const games = [
+        ['en_da','English · Danish','The Missing Page'],
+        ['we_ir','Welsh · Irish','The Glas Trail'],
 		['he_la', 'Hebrew · Ladino', 'The Printer’s Window'],
 		['ic_on', 'Icelandic · Old Norse', 'The Winter Beacon'],
 		['ak_su', 'Akkadian · Sumerian', 'The Clay Courier'],
@@ -140,7 +142,7 @@
 			}
 			active = g;
 			await tick();
-			frame.focus();
+			frame?.focus();
 		} catch (e) {
 			error = e.message;
 			audio.pause();
@@ -150,7 +152,6 @@
 	}
 	async function leave() {
 		busy = true;
-		audio.pause();
 		if (user) {
 			const game = active[0];
 			frame.contentWindow?.save?.();
@@ -201,13 +202,7 @@
 	onplay={() => (playing = true)}
 	onpause={() => (playing = false)}
 ></audio>
-{#if active}
-	<div class="stage">
-		<div class="bar">
-			<button onclick={leave} disabled={busy}>← Atlas</button><b>{active[1]}</b><small>
-				{status}
-			</small>
-			<button onclick={music}>{playing ? 'Ⅱ Pause' : '♫ Play'}</button>
+{#snippet controls()}			<button onclick={music}>{playing ? 'Ⅱ Pause' : '♫ Play'}</button>
 			<input
 				aria-label="Volume"
 				type="range"
@@ -222,11 +217,18 @@
 				bind:value={speed}
 				onchange={(e) => {
 					audio.playbackRate = +e.currentTarget.value;
-					frame.focus();
+					frame?.focus();
 				}}
 			>
 				{#each [0.5, 0.8, 1, 1.2, 1.5] as v}<option value={v}>{v}×</option>{/each}
-			</select>
+			</select>{/snippet}
+{#if active}
+	<div class="stage">
+		<div class="bar">
+			<button onclick={leave} disabled={busy}>← Atlas</button><b>{active[1]}</b><small>
+				{status}
+			</small>
+{@render controls()}
 		</div>
 		{#if error}<div role="alert">{error}</div>{/if}
 		<iframe
@@ -250,11 +252,12 @@
 					</button>{/if}
 			</nav>
 		</header>
+        <div class="bar soundtrack"><small>Fieldlingo music</small>{@render controls()}</div>
 		<section>
-			<small>FIELD NOTES　/　01 — 08</small>
+			<small>FIELD NOTES　/　01 — 10</small>
 			<h1>Choose your journey</h1>
 			<p>
-				Eight language pairs. Three chapters each. {user
+				Ten language pairs. Explore three opening chapters in each demo. {user
 					? 'Your discoveries travel with you.'
 					: 'Play as a guest on this device or sign in for separate cloud saves.'}
 			</p>
@@ -263,7 +266,7 @@
 		<div class="grid">
 			{#each games as game, i}
 				<button class="card" disabled={!ready || busy} onclick={() => launch(game)}>
-					<img src={'/' + game[0] + '.jpg'} alt="" /><small>0{i + 1}　{game[1]}</small><strong>
+					<img src={'/' + game[0] + '.jpg'} alt="" /><small>{String(i + 1).padStart(2,'0')}　{game[1]}</small><strong>
 						{game[2]} <span>↗</span>
 					</strong>
 				</button>
@@ -409,6 +412,11 @@
 		gap: 22px;
 	}
 	.card {
+		display:flex;
+		flex-direction:column;
+		justify-content:flex-start;
+		align-items:stretch;
+		min-width:0;
 		border-radius: 18px 18px 8px 8px;
 		overflow: hidden;
 		padding: 0 0 18px;
@@ -423,6 +431,7 @@
 		transform: translateY(-4px);
 	}
 	.card img {
+		flex:none;
 		width: 100%;
 		display: block;
 		aspect-ratio: 1.56;
@@ -437,11 +446,14 @@
 		letter-spacing: 0.25px;
 	}
 	strong {
+		display:flex;
+		justify-content:space-between;
+		gap:6px;
 		font: bold 21px Georgia;
 		margin-top: 8px;
 	}
 	strong span {
-		float: right;
+		flex:none;
 		color: #9e552f;
 	}
 	footer {
@@ -590,4 +602,6 @@
 			font-size: 24px;
 		}
 	}
+.soundtrack { margin: 14px 0 0 auto; border-radius: 28px; width:fit-content; max-width:100%; flex-wrap:wrap; justify-content:center }
+@media(max-width:600px){.soundtrack{margin:auto;margin-top:12px;gap:6px}}
 </style>

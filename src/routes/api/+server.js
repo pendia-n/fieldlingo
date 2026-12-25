@@ -74,7 +74,7 @@ export async function POST({ request, cookies, url }) {
 		?.name;
 	if (action === 'me') return reply({ name: name || '' });
 	if (!name || name !== b.name) return fail('Please sign in again.', 401);
-	if (!['ak_su', 'at_ko', 'ca_ba', 'de_co', 'es_na', 'fa_op', 'he_la', 'ic_on'].includes(game))
+	if (!['en_da','we_ir','ak_su', 'at_ko', 'ca_ba', 'de_co', 'es_na', 'fa_op', 'he_la', 'ic_on'].includes(game))
 		return fail('Unknown game');
 	if (action === 'load')
 		return reply({
@@ -91,7 +91,7 @@ export async function POST({ request, cookies, url }) {
 		!['opened', 'held', 'done', 'chests'].every((k) => Array.isArray(p[k])) ||
 		!p.chests.every((i) => [0, 1, 2].includes(i)) ||
 		!p.opened.every((v) => typeof v === 'boolean') ||
-		![null, 0, 1, 2].includes(p.carried)
+		(![null, 0, 1, 2].includes(p.carried) && !(game==='en_da' && typeof p.carried==='string' && p.carried.length<=80))
 	)
 		return fail('Invalid progress');
 	await query(
