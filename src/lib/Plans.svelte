@@ -33,8 +33,8 @@
 		{:else}
 			English–Danish includes 15 opening clues.
 		{/if}
-		Each specialist journey currently includes 15 playable clues. Full specialist campaigns are under
-		review.
+		Each specialist journey currently includes 15 vocabulary practice clues. These do not count toward
+		the 555 research cases per pair, which are still under review.
 		{#if atlas && !atlas.forSale}Checkout is currently unavailable.{/if}
 	</p>
 	{#if user && atlas}<p>

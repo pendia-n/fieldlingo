@@ -2,7 +2,6 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-import { release } from '../src/lib/server/progress.js';
 const source = readFileSync(process.argv[2] || '../game-demo/fieldlingo/json/english-danish.json');
 assert.equal(
 	createHash('sha256').update(source).digest('hex'),
@@ -203,28 +202,19 @@ const rows = JSON.parse(source).cases.map((c, i) => {
 		assert([en, da].includes(evidence));
 	}
 	return {
-		id: c.id,
-		pairId: c.pairId,
-		question,
-		evidence,
-		correctAnswer,
-		answerOptions,
-		lesson,
-		explanation,
-		reinforcement: c.reinforcement,
-		rpg_location: c.rpg_location,
-		source_hint: c.source_hint,
-		playerAction: i >= 200 ? question : c.playerAction,
-		objective: i >= 200 ? 'Follow the dispatch.' : c.objective,
-		sourceKind: c.sourceKind,
-		rightsStatus: c.rightsStatus,
-		assessment: c.assessment,
-		reviewStatus: 'published',
-		approval: {
-			reviewer: 'OpenAI Codex (AI language edit of fictional exercises)',
-			date: '2026-12-25'
+		...c,
+		researchSupplement: {
+			reviewStatus: 'draft',
+			lesson,
+			explanation,
+			...(i >= 200
+				? { optionalPractice: { question, evidence, correctAnswer, answerOptions } }
+				: {})
 		}
 	};
 });
-assert(release('en_da', rows));
+assert.deepEqual(
+	rows.map(({ researchSupplement, ...original }) => original),
+	JSON.parse(source).cases
+);
 console.log(JSON.stringify(rows));

@@ -288,7 +288,9 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 		book,
 		edition:
 			rows === openings[game]
-				? 'Opening journey'
+				? game === 'en_da'
+					? 'Opening journey'
+					: 'Vocabulary practice'
 				: game === 'en_da'
 					? 'Campaign · AI-edited fiction'
 					: 'Campaign',

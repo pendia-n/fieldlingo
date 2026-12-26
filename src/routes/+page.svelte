@@ -292,10 +292,16 @@
 			<section>
 				<small>FIELD NOTES　/　01 — 10</small>
 				<h1>Choose your journey</h1>
-				{#each games.filter(g=>page.url.pathname==='/journey/'+g[0]) as requested}
+				{#each games.filter((g) => page.url.pathname === '/journey/' + g[0]) as requested}
 					<section class="direct">
 						<strong>{requested[1]} · {requested[2]}</strong>
-						<button disabled={!ready || busy} onclick={()=>startCampaign(requested)}>{user ? atlas?.runs.some(r=>r.active && r.game===requested[0]) ? 'Continue journey' : 'Select this pair' : 'Sign in to play'}</button>
+						<button disabled={!ready || busy} onclick={() => startCampaign(requested)}>
+							{user
+								? atlas?.runs.some((r) => r.active && r.game === requested[0])
+									? 'Continue journey'
+									: 'Select this pair'
+								: 'Sign in to play'}
+						</button>
 					</section>
 				{/each}
 				<p>
@@ -333,7 +339,8 @@
 							{game[2]} <span>↗</span>
 						</strong>
 						<span class="trail">
-							{atlas?.totals?.[game[0]] ?? 15} clues ·
+							{atlas?.totals?.[game[0]] ?? 15}
+							{game[0] !== 'en_da' && atlas?.totals?.[game[0]] !== 555 ? 'practice clues' : 'clues'} ·
 							{#if user && atlas}
 								{@const run = atlas.runs.find((r) => r.game === game[0])}
 								{run?.active
@@ -694,8 +701,20 @@
 			font-size: 24px;
 		}
 	}
-	.direct {display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin:1rem 0;}
-	.direct button {background:#214338;color:#fff;padding:.8rem 1rem;border-radius:1rem;cursor:pointer}
+	.direct {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem;
+		margin: 1rem 0;
+	}
+	.direct button {
+		background: #214338;
+		color: #fff;
+		padding: 0.8rem 1rem;
+		border-radius: 1rem;
+		cursor: pointer;
+	}
 	.atlasTools {
 		display: flex;
 		align-items: center;

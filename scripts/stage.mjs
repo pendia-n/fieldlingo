@@ -29,8 +29,6 @@ for (const game of pairs) {
 				[quote(c.id), quote(game), position, quote(row)].join(',') +
 				') ON CONFLICT(id) DO UPDATE SET draft=excluded.draft,approval=NULL WHERE field_editorial.draft<>excluded.draft;'
 		);
-		if (readyCase(c))
-			sql.push('UPDATE field_editorial SET approval=draft WHERE id=' + quote(c.id) + ';');
 	}
 	console.log(game, rows.length, rows.filter(readyCase).length + ' ready');
 }
