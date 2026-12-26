@@ -1,6 +1,10 @@
 <script>
 	import { onMount } from 'svelte';
-	let { game, initial, api } = $props();
+	import ReadingDesk from './ReadingDesk.svelte';
+	import SourceTask from './SourceTask.svelte';
+	import Recall from './Recall.svelte';
+	import { suggestedReading } from './reading/index.js';
+	let { game, initial, api, onDirty } = $props();
 	const modules = import.meta.glob('./art/*.js');
 	let state = $derived(snapshot ?? initial),
 		snapshot = $state(null),
@@ -9,7 +13,7 @@
 		art,
 		view,
 		marker,
-		room = -1,
+		room = $state(-1),
 		portrait = $state(''),
 		panel = $state(''),
 		near = $state(false),
@@ -24,20 +28,36 @@
 		physics = { player, objects: [], path: [], face: 1, dz: 1, phase: 0, moving: false },
 		keys = new Set();
 	let heading = [0, 1];
+	let readingFrom = $state('book'),
+		recalled = $state(null),
+		visiting = $state(false);
+	let readingStart = $state(0);
+	function readFrom(from, item = null) {
+		stop();
+		readingStart = suggestedReading(
+			game,
+			state.passed,
+			state.total,
+			item?.focus ?? (from === 'feedback' ? state.feedback?.focus : task?.focus)
+		);
+		readingFrom = from;
+		panel = 'reading';
+	}
+	const home = $derived(task?.scene?.room ?? state.book.at(-1)?.room ?? 0);
+	const stops = $derived([...new Set([...state.book.map((item) => item.room), home])].sort());
 	let journal = $state(''),
-		response = $state(''),
 		notice = $state(''),
 		roundPassed = $state(false);
 	const direction = (k) =>
 		({ arrowup: 'w', arrowdown: 's', arrowleft: 'a', arrowright: 'd' })[k] || k;
-	function place() {
-		const n = task?.scene?.room ?? Math.min(2, Math.floor(state.passed / 5));
+	function place(n = home) {
+		visiting = n !== home;
 		if (n !== room) {
 			room = n;
 			view.scene(n);
 			player.x = player.z = 0;
 			portrait = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(art.portrait(n));
-			panel = task ? 'intro' : 'book';
+			panel = visiting ? '' : task ? 'intro' : 'book';
 		}
 		marker = {
 			id: 'desk',
@@ -47,7 +67,7 @@
 			z: 5 + (task?.index % 5 || 0) * 3.65,
 			scale: 1,
 			height: 88,
-			name: task?.location || 'Journal'
+			name: visiting ? 'Field journal' : task?.location || 'Journal'
 		};
 		const scenery = physics.objects.filter((o) => !o.role);
 		physics.objects.splice(0, physics.objects.length, ...scenery);
@@ -59,12 +79,21 @@
 				z: 2.9,
 				scale: 1,
 				height: 100,
-				name: task?.scene?.lead || 'Guide',
+				name: visiting ? 'Guide' : task?.scene?.lead || 'Guide',
 				value: n
+			},
+			{
+				id: 'npc',
+				role: 'reader',
+				name: 'Reading tutor',
+				x: 2.35,
+				z: 4.8,
+				scale: 0.98,
+				height: 104
 			},
 			marker
 		);
-		if (!task) panel = 'book';
+		if (!task && !visiting) panel = 'book';
 	}
 	function stop() {
 		walking = auto = false;
@@ -72,7 +101,12 @@
 		joy = [0, 0];
 	}
 	function interact() {
-		if (panel || !task || busy) return;
+		if (panel || busy) return;
+		if (visiting || !task) {
+			stop();
+			panel = 'book';
+			return;
+		}
 		if (!near) {
 			walking = true;
 			auto = false;
@@ -97,13 +131,13 @@
 			snapshot = await api(action, { game, ...fields });
 			if (action === 'answer') {
 				roundPassed = state.round !== priorRound || state.ending;
-				response = '';
 				text = state.unlocked.slice(prev).join(' ');
 				panel = 'feedback';
 			} else if (action === 'note' || action === 'finish') {
 				notice = action === 'note' ? 'Saved' : 'Exhibit opened';
 				panel = 'book';
 			} else if (state.feedback) {
+				roundPassed = state.round !== priorRound || state.ending;
 				text = state.unlocked.slice(prev).join(' ');
 				panel = 'feedback';
 			} else {
@@ -128,6 +162,7 @@
 		const k = direction(e.key.toLowerCase());
 		if (e.key.startsWith('Arrow')) e.preventDefault();
 		if (panel) {
+			if (panel === 'reading') return;
 			if (e.repeat) return;
 			if (panel === 'case' && task?.options?.[Number(k) - 1]) choose(task.options[Number(k) - 1]);
 			if (k === 'escape' || k === 'p') {
@@ -147,6 +182,7 @@
 			auto = !auto;
 			walking = false;
 		}
+		if (k === 'r') readFrom('book');
 		if (k === 'f') {
 			stop();
 			panel = 'book';
@@ -226,8 +262,12 @@
 		aria-label="Journey"
 		onpointerdown={(e) => {
 			const o = view?.pick(e.offsetX, e.offsetY);
-			if (o === marker) interact();
-			else if (o?.role === 'lead' && task) {
+			if (o?.role === 'reader') readFrom('book');
+			else if (o === marker) interact();
+			else if (o?.role === 'lead' && (visiting || !task)) {
+				stop();
+				panel = 'book';
+			} else if (o?.role === 'lead' && task) {
 				stop();
 				panel = 'intro';
 			}
@@ -244,7 +284,18 @@
 		<br />Round {state.round} · {state.success}/{state.required}
 		<progress value={state.success} max={state.required || 1}></progress>
 	</button>
-	{#if task}
+	<button class="read" onclick={() => readFrom('book')}>Read · R</button>
+	{#if visiting}
+		<button
+			class="goal"
+			onclick={() => {
+				stop();
+				place();
+			}}
+		>
+			Return to current stop →
+		</button>
+	{:else if task}
 		<button class="goal" onclick={interact}>
 			{near ? 'Inspect' : walking ? 'Walking to' : 'Walk to'}　{task.location} →
 		</button>
@@ -272,17 +323,29 @@
 	{#if panel}
 		<div class="veil">
 			<section>
-				{#if portrait}<img src={portrait} alt="" />{/if}
+				{#if portrait && !['reading', 'recall'].includes(panel)}<img src={portrait} alt="" />{/if}
 				<div class="body">
 					<small>
 						Round {state.round} / {state.rounds} · {state.success} / {state.required} clues
 					</small>
-					{#if panel === 'intro' && task}
+					{#if panel === 'reading'}
+						<ReadingDesk
+							{api}
+							{game}
+							{onDirty}
+							start={readingStart}
+							back={() => (panel = readingFrom)}
+						/>
+					{:else if panel === 'recall' && recalled}
+						<Recall item={recalled} back={() => (panel = 'book')} />
+					{:else if panel === 'intro' && task}
 						<h2>{task.scene?.lead} · {task.scene?.title || task.location}</h2>
 						<p>{task.scene?.intro || task.action}</p>
 						<p>
 							Tap your destination to walk there, or steer with the wheel or WASD. P interacts, O
-							keeps walking. Choose by tapping or pressing a number.
+							keeps walking. {task.options?.length
+								? 'Choose by tapping or pressing a number.'
+								: 'Inspect the source and record your findings.'}
 						</p>
 						<button
 							onclick={() => {
@@ -295,7 +358,8 @@
 					{:else if panel === 'case' && task}
 						<h2 dir="auto">{task.question}</h2>
 						<p>{task.scene?.context || ''}</p>
-						<p dir="auto">{task.evidence}</p>
+						{#if task.cue}<p>{task.cue}</p>{/if}
+						{#if task.evidence}<p dir="auto">{task.evidence}</p>{/if}
 						{#if task.locator}<p>Source · {task.locator}</p>{/if}
 						{#if task.rubric?.length}<ul>
 								{#each task.rubric as criterion}<li>{criterion}</li>{/each}
@@ -306,12 +370,15 @@
 							>
 								{i + 1}　<bdi>{option}</bdi>
 							</button>{/each}
-						{#if !task.options}<textarea bind:value={response} placeholder="Evidence and source"
-							></textarea><button
-								onclick={() => send('answer', { response, appearance: task.appearance })}
-							>
-								Submit
-							</button>{/if}
+						{#if !task.options?.length}
+							{#key task.appearance}
+								<SourceTask
+									{task}
+									{busy}
+									submit={(fields) => send('answer', { ...fields, appearance: task.appearance })}
+								/>
+							{/key}
+						{/if}
 						<button onclick={() => (hint = !hint)}>Hint</button><button onclick={close}>
 							Back
 						</button>
@@ -327,12 +394,15 @@
 						{#if roundPassed}<p>Round complete · {state.passed} clues recovered.</p>{/if}
 						<p>{state.feedback?.why}</p>
 						<p>
-							{state.feedback?.ok
-								? state.feedback.transfer
-								: 'This attempt counted. Missed clues return in a later round or on a fresh day.'}
+							{state.waiting
+								? 'Your evidence was submitted. You can practise while you wait. Check the journal for a decision.'
+								: state.feedback?.ok
+									? state.feedback.transfer
+									: 'This attempt counted. Missed clues return in a later round or on a fresh day.'}
 						</p>
 						<b>{text}</b>
 						<button onclick={next}>Continue →</button>
+						<button onclick={() => readFrom('feedback')}>Read &amp; write</button>
 					{:else}
 						<h2>{state.ending ? 'Journey complete' : 'Field journal'}</h2>
 						{#if !task && !state.ending}<p>
@@ -342,6 +412,24 @@
 							</p>
 							<button onclick={() => send('journey')}>Refresh</button>{/if}
 						<button onclick={close}>Explore</button>
+						<button onclick={() => readFrom('book')}>Reading desk</button>
+						{#if stops.length > 1}
+							<details>
+								<summary>Revisit a place</summary>
+								{#each stops as n}
+									<button
+										onclick={() => {
+											close();
+											place(n);
+										}}
+									>
+										{n === home
+											? 'Current stop'
+											: state.book.find((item) => item.room === n)?.location || 'Previous stop'}
+									</button>
+								{/each}
+							</details>
+						{/if}
 						<p>{state.edition} · {state.returning} clues to revisit</p>
 						{#if state.archive}<p>{state.archive} opening clues archived</p>{/if}
 						{#if state.ending}
@@ -367,6 +455,22 @@
 									Round {item.round + 1} · {item.location} · {item.question}
 								</summary>{item.why}
 								{#if item.locator}<p>{item.locator}</p>{/if}
+								{#each item.sources || [] as link, i}<a
+										href={link}
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										Source {i + 1} ↗
+									</a>{/each}
+								<button
+									onclick={() => {
+										recalled = item;
+										panel = 'recall';
+									}}
+								>
+									Practise from memory
+								</button>
+								<button onclick={() => readFrom('book', item)}>Read &amp; write</button>
 							</details>{/each}
 					{/if}
 				</div>
@@ -438,6 +542,30 @@
 	strong {
 		top: 12px;
 		left: 12px;
+	}
+	.read {
+		top: 12px;
+		right: 10px;
+		padding: 10px;
+		font-size: 14px;
+	}
+	.book {
+		max-width: calc(100% - 115px);
+	}
+	.veil {
+		z-index: 2;
+	}
+	strong {
+		z-index: 3;
+	}
+	a {
+		color: #1b5039;
+	}
+	@media (max-width: 480px) {
+		.book {
+			font-size: 13px;
+			padding: 8px;
+		}
 	}
 	.goal {
 		bottom: 152px;

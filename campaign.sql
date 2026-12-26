@@ -21,3 +21,8 @@ CREATE TABLE IF NOT EXISTS field_evidence(
  case_id TEXT NOT NULL, response TEXT NOT NULL, verdict INTEGER, feedback TEXT, reviewed_by TEXT,
  submitted INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS field_writing(
+ name TEXT NOT NULL REFERENCES players(name) ON DELETE CASCADE,
+ game TEXT NOT NULL, exercise TEXT NOT NULL, text TEXT NOT NULL,
+ revision INTEGER NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY(name,game,exercise)
+);

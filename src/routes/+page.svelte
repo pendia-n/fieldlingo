@@ -4,6 +4,10 @@
 	import Plans from '#lib/Plans.svelte';
 	import World from '#lib/World.svelte';
 	let initial = $state(null);
+	let writingDirty = false;
+	function canLeave() {
+		return !writingDirty || confirm('Leave without saving your writing?');
+	}
 	async function removeStarter() {
 		try {
 			await api('deselect', { game: 'en_da' });
@@ -159,6 +163,7 @@
 		}
 	}
 	async function leave() {
+		if (!canLeave()) return;
 		busy = true;
 		try {
 			await api('leave', { game: active[0] });
@@ -184,6 +189,10 @@
 		audio.volume = volume;
 		const handleBack = () => {
 			if (active && location.pathname !== '/journey/' + active[0]) {
+				if (!canLeave()) {
+					pushState('/journey/' + active[0], {});
+					return;
+				}
 				api('leave', { game: active[0] }).catch(() => {});
 				active = null;
 				audio.pause();
@@ -255,7 +264,7 @@
 			{@render controls()}
 		</div>
 		{#if error}<div role="alert">{error}</div>{/if}
-		<World game={active[0]} {initial} {api} />
+		<World game={active[0]} {initial} {api} onDirty={(value) => (writingDirty = value)} />
 	</div>
 {:else}
 	<main>
@@ -305,7 +314,8 @@
 					</section>
 				{/each}
 				<p>
-					Ten language pairs. Your journal tracks each round and the next available clue.
+					Ten language pairs. Solve clues on the trail, then visit the reading desk to write a
+					message or decipher an inscription.
 					{#if !user}Sign in to begin. Free includes English–Danish and three more pairs of your
 						choice.
 					{:else if atlas}

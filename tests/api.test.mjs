@@ -127,6 +127,23 @@ test('open cases require reviewer decision and are charged once', async () => {
 	assert.equal(next.passed, 1);
 	assert.equal(next.remaining, 2);
 });
+test('reading desk isolates accounts, validates exercise IDs and protects newer drafts', async () => {
+	const env = mk();
+	env.sqlite.exec("INSERT INTO players VALUES('second','','')");
+	const send = (name, action, data = {}) =>
+		play(env, name, 'device', { game: 'he_la', action, ...data });
+	const note = { exercise: 'reading-0', text: 'שלום', revision: 0 };
+	await assert.rejects(send('test', 'saveWriting', note));
+	const start = await send('test', 'activate');
+	await send('second', 'activate');
+	await assert.rejects(send('test', 'saveWriting', { ...note, exercise: 'reading-6' }));
+	assert.equal((await send('test', 'saveWriting', note)).revision, 1);
+	await assert.rejects(send('test', 'saveWriting', note));
+	assert.equal((await send('second', 'writing')).notes.length, 0);
+	assert.equal((await send('test', 'writing')).notes[0].text, note.text);
+	assert.equal((await send('test', 'journey')).remaining, start.remaining);
+	env.sqlite.close();
+});
 test('commercial rules validate ownership and restore entitlements by account', async () => {
 	const env = mk();
 	assert.throws(() => selection(plans[3], ['he_la', 'he_la', 'we_ir']));

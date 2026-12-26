@@ -4,6 +4,8 @@ import { release, syncSlots, deselect } from './progress.js';
 const library = { ...openings, ...catalog.cases };
 export const gameDay = (now) => new Date(now + 175 * 60000).toISOString().slice(0, 10);
 import { timeline } from './story.js';
+import { evidenceCard, evidenceResponse } from './evidence.js';
+import { validReading } from '../reading/index.js';
 import {
 	newProfile,
 	activate,
@@ -60,6 +62,48 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 		return { url };
 	}
 	if (!pairs.includes(game) || !inventory[game]) throw Error('This campaign is under review.');
+	if (action === 'writing' || action === 'saveWriting') {
+		if (!profile.runs[game] || !allowed(profile, game, access))
+			throw Error('Select this campaign first.');
+		if (action === 'writing') {
+			const rows = await query(
+				'SELECT exercise,text,revision FROM field_writing WHERE name=? AND game=?',
+				name,
+				game
+			).all();
+			return { notes: rows.results };
+		}
+		if (
+			typeof b.text !== 'string' ||
+			b.text.length > 2000 ||
+			!validReading(game, b.exercise) ||
+			!Number.isSafeInteger(b.revision) ||
+			b.revision < 0
+		)
+			throw Error('Invalid exercise or note.');
+		const result =
+			b.revision === 0
+				? await query(
+						'INSERT OR IGNORE INTO field_writing(name,game,exercise,text,revision,updated) VALUES(?,?,?,?,1,?)',
+						name,
+						game,
+						b.exercise,
+						b.text,
+						now
+					).run()
+				: await query(
+						'UPDATE field_writing SET text=?,revision=revision+1,updated=? WHERE name=? AND game=? AND exercise=? AND revision=?',
+						b.text,
+						now,
+						name,
+						game,
+						b.exercise,
+						b.revision
+					).run();
+		if (!result.meta.changes)
+			throw Error('This note has changed on another device. Copy your text before reloading.');
+		return { revision: b.revision + 1 };
+	}
 	if (inventory === library) {
 		const approved = await query(
 			'SELECT id,approval FROM field_editorial WHERE game=? AND approval IS NOT NULL ORDER BY position',
@@ -176,15 +220,14 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 		const index = prior?.index ?? current.index,
 			c = rows[index];
 		if (!prior && c.assessment === 'evidence_submission') {
-			if (typeof b.response !== 'string' || !b.response.trim() || b.response.length > 5000)
-				throw Error('Include your evidence and source locator.');
+			const response = evidenceResponse(c, b);
 			await query(
 				'INSERT OR IGNORE INTO field_evidence(id,name,game,case_id,response,submitted) VALUES(?,?,?,?,?,?)',
 				current.appearance,
 				name,
 				game,
 				c.id,
-				b.response,
+				response,
 				now
 			).run();
 			run.waiting = { ...current, day };
@@ -194,7 +237,12 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 			if (!prior && !c.answerOptions.includes(b.answer)) throw Error('Select an answer.');
 			const entry =
 				prior || submit(profile, game, access, day, b.appearance, b.answer === c.correctAnswer);
-			feedback = { ok: entry.ok, why: c.explanation, transfer: c.reinforcement };
+			feedback = {
+				ok: entry.ok,
+				why: c.explanation,
+				transfer: c.reinforcement,
+				focus: c.languageFocus
+			};
 		}
 	}
 	if (run.waiting) {
@@ -206,7 +254,12 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 		).first();
 		if (review?.reviewed_by && [0, 1].includes(review.verdict)) {
 			const entry = submit(profile, game, access, w.day, w.appearance, !!review.verdict, true);
-			feedback = { ok: entry.ok, why: review.feedback, transfer: rows[w.index].reinforcement };
+			feedback = {
+				ok: entry.ok,
+				why: review.feedback,
+				transfer: rows[w.index].reinforcement,
+				focus: rows[w.index].languageFocus
+			};
 			delete run.waiting;
 		}
 	}
@@ -233,6 +286,7 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 		const c = rows[next.index];
 		task = {
 			...next,
+			...evidenceCard(c),
 			scene: c.scene ?? {
 				room: Math.min(2, Math.floor((next.index * 3) / rows.length)),
 				lead: openings[game][Math.min(2, Math.floor((next.index * 3) / rows.length)) * 5].scene
@@ -242,12 +296,17 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 				context: c.objective || ''
 			},
 			id: c.id,
+			focus: c.languageFocus,
 			location: c.rpg_location,
 			action: c.playerAction,
 			question: c.question,
 			evidence: c.evidence,
 			options: c.answerOptions,
-			hint: c.lesson || 'Read the evidence before choosing. Check the speaker, place and quantity.',
+			hint:
+				c.lesson ||
+				c.hint ||
+				c.teachingCue ||
+				'Read the evidence before choosing. Check the speaker, place and quantity.',
 			rubric: c.rubric,
 			locator: c.locator
 		};
@@ -280,7 +339,14 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 				round: h.round,
 				location: c.rpg_location,
 				question: c.question,
+				focus: c.languageFocus,
 				why: c.explanation,
+				evidence: c.evidence,
+				options: c.answerOptions,
+				solution: c.correctAnswer,
+				transfer: c.reinforcement,
+				room: c.scene?.room ?? Math.min(2, Math.floor((h.index * 3) / rows.length)),
+				...evidenceCard(c),
 				locator: c.locator || c.source_hint
 			};
 		});

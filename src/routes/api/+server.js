@@ -85,6 +85,8 @@ export async function POST({ request, cookies, url }) {
 			'activate',
 			'deselect',
 			'journey',
+			'writing',
+			'saveWriting',
 			'answer',
 			'note',
 			'finish',
