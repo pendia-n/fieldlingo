@@ -324,13 +324,16 @@
 	{#if panel}
 		<div class="veil">
 			<section>
-				{#if portrait && !['reading', 'recall','practice'].includes(panel)}<img src={portrait} alt="" />{/if}
+				{#if portrait && !['reading', 'recall', 'practice'].includes(panel)}<img
+						src={portrait}
+						alt=""
+					/>{/if}
 				<div class="body">
 					<small>
 						Round {state.round} / {state.rounds} · {state.success} / {state.required} clues
 					</small>
 					{#if panel === 'practice'}
-						<Practice {game} {api} back={close}/>
+						<Practice {game} {api} back={close} />
 					{:else if panel === 'reading'}
 						<ReadingDesk
 							{api}
@@ -358,7 +361,10 @@
 						>
 							Find {task.location} →
 						</button>
-						<button onclick={()=>panel='practice'}>Open all {game==='en_da'?222:555} practice cases</button>
+						{#if task.independent}<p>
+								Personal expedition · {state.passed} / {state.total}. Follow the trail, record
+								evidence and assess your finding to advance. Source links are research leads.
+							</p>{/if}
 					{:else if panel === 'case' && task}
 						<h2 dir="auto">{task.question}</h2>
 						<p>{task.scene?.context || ''}</p>
@@ -416,7 +422,9 @@
 							</p>
 							<button onclick={() => send('journey')}>Refresh</button>{/if}
 						<button onclick={close}>Explore</button>
-						<button onclick={()=>panel='practice'}>Open all {game==='en_da'?222:555} practice cases</button>
+						<button onclick={() => (panel = 'practice')}>
+							Open all {game === 'en_da' ? 222 : 555} practice cases
+						</button>
 						<button onclick={() => readFrom('book')}>Reading desk</button>
 						{#if stops.length > 1}
 							<details>

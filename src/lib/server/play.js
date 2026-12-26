@@ -5,7 +5,7 @@ const library = { ...openings, ...catalog.cases };
 export const gameDay = (now) => new Date(now + 175 * 60000).toISOString().slice(0, 10);
 import { timeline } from './story.js';
 import { evidenceCard, evidenceResponse } from './evidence.js';
-import {practice} from './practice.js';
+import { practice } from './practice.js';
 import { validReading } from '../reading/index.js';
 import {
 	newProfile,
@@ -34,6 +34,12 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 			Object.entries(inventory).map(([id, rows]) => [id, rows.length])
 		);
 		if (inventory === library) {
+			const workbooks = await query(
+				'SELECT game,count(*) total FROM field_editorial GROUP BY game'
+			).all();
+			for (const w of workbooks.results)
+				if (w.game !== 'en_da' && pairs.includes(w.game) && w.total === count(w.game))
+					totals[w.game] = w.total;
 			const result = await query(
 				'SELECT game,count(*) total FROM field_editorial WHERE approval IS NOT NULL GROUP BY game'
 			).all();
@@ -63,9 +69,10 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 		return { url };
 	}
 	if (!pairs.includes(game) || !inventory[game]) throw Error('This campaign is under review.');
-	if(action==='practice'){
-		if(!profile.runs[game]||!allowed(profile,game,access))throw Error('Select this campaign first.');
-		return practice(query,name,game,b,now);
+	if (action === 'practice') {
+		if (!profile.runs[game] || !allowed(profile, game, access))
+			throw Error('Select this campaign first.');
+		return practice(query, name, game, b, now);
 	}
 	if (action === 'writing' || action === 'saveWriting') {
 		if (!profile.runs[game] || !allowed(profile, game, access))
@@ -109,6 +116,7 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 			throw Error('This note has changed on another device. Copy your text before reloading.');
 		return { revision: b.revision + 1 };
 	}
+	let independent = false;
 	if (inventory === library) {
 		const approved = await query(
 			'SELECT id,approval FROM field_editorial WHERE game=? AND approval IS NOT NULL ORDER BY position',
@@ -119,6 +127,19 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 			if (!release(game, full) || full.some((r, i) => r.id !== approved.results[i].id))
 				throw Error('The campaign edition is inconsistent.');
 			inventory = { ...inventory, [game]: full };
+		} else if (game !== 'en_da') {
+			// A personal field journal has its own story. Never write these results to the evidence review queue.
+			const workbook = await query(
+				"SELECT id,position,json_extract(draft,'$.question') AS question,json_extract(draft,'$.rpg_location') AS rpg_location,json_extract(draft,'$.languageFocus') AS languageFocus,json_extract(draft,'$.reinforcement') AS reinforcement FROM field_editorial WHERE game=? ORDER BY position",
+				game
+			).all();
+			if (
+				workbook.results.length !== count(game) ||
+				workbook.results.some((r, i) => r.position !== i)
+			)
+				throw Error('Could not load the complete journey.');
+			independent = true;
+			inventory = { ...inventory, [game]: workbook.results };
 		}
 	}
 	const rows =
@@ -146,12 +167,16 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 	}
 	if (action === 'activate') {
 		const before = profile.runs[game];
-		if (before?.ids?.length === openings[game].length && rows.length === count(game)) {
+		if (
+			(before?.ids?.length === openings[game].length && rows.length === count(game)) ||
+			(before?.independent && !independent)
+		) {
 			profile.archives ??= {};
 			profile.archives[game] = before;
 			delete profile.runs[game];
 		}
 		const started = activate(profile, game, access, b.replace, b.expectedRun, rows.length);
+		if (independent) started.independent = true;
 		if (game === 'en_da' && before && before !== started && profile.archives?.[game] === before) {
 			started.protected ||= before.protected;
 			for (const oldIndex of before.passed) {
@@ -224,7 +249,37 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 			throw Error('This case is closed. Refresh the trail.');
 		const index = prior?.index ?? current.index,
 			c = rows[index];
-		if (!prior && c.assessment === 'evidence_submission') {
+		if (independent) {
+			let entry = prior;
+			if (!entry) {
+				if (typeof b.metCriteria !== 'boolean') throw Error('Choose a self-assessment.');
+				const source = await query(
+					'SELECT draft FROM field_editorial WHERE game=? AND id=?',
+					game,
+					c.id
+				).first();
+				const exercise = JSON.parse(source.draft);
+				const response = evidenceResponse(exercise, b);
+				await query(
+					'INSERT INTO field_practice(name,game,case_id,response,completed,updated) VALUES(?,?,?,?,?,?) ON CONFLICT(name,game,case_id) DO UPDATE SET response=excluded.response,completed=excluded.completed,updated=excluded.updated',
+					name,
+					game,
+					c.id,
+					response,
+					Number(b.metCriteria),
+					now
+				).run();
+				entry = submit(profile, game, access, day, b.appearance, b.metCriteria);
+			}
+			feedback = {
+				ok: entry.ok,
+				why: entry.ok
+					? 'Self-assessed · Finding filed in your journal.'
+					: 'Your finding is saved for another attempt.',
+				transfer: c.reinforcement,
+				focus: c.languageFocus
+			};
+		} else if (!prior && c.assessment === 'evidence_submission') {
 			const response = evidenceResponse(c, b);
 			await query(
 				'INSERT OR IGNORE INTO field_evidence(id,name,game,case_id,response,submitted) VALUES(?,?,?,?,?,?)',
@@ -289,6 +344,9 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 	}
 	if (next) {
 		const c = rows[next.index];
+		const exercise = independent
+			? await practice(query, name, game, { position: next.index }, now)
+			: null;
 		task = {
 			...next,
 			...evidenceCard(c),
@@ -297,12 +355,24 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 				lead: openings[game][Math.min(2, Math.floor((next.index * 3) / rows.length)) * 5].scene
 					.lead,
 				title: c.rpg_location,
-				intro: c.playerAction || 'Follow the gold marker and inspect the record.',
+				intro:
+					exercise?.action || c.playerAction || 'Follow the gold marker and inspect the record.',
 				context: c.objective || ''
 			},
 			id: c.id,
 			focus: c.languageFocus,
 			location: c.rpg_location,
+			independent,
+			...(exercise
+				? {
+						sources: exercise.sources,
+						fields: exercise.fields,
+						requiredRecords: exercise.requiredRecords,
+						prompt: exercise.prompt,
+						cue: exercise.cue,
+						brief: exercise.brief
+					}
+				: {}),
 			action: c.playerAction,
 			question: c.question,
 			evidence: c.evidence,
@@ -312,7 +382,7 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 				c.hint ||
 				c.teachingCue ||
 				'Read the evidence before choosing. Check the speaker, place and quantity.',
-			rubric: c.rubric,
+			rubric: exercise?.rubric ?? c.rubric,
 			locator: c.locator
 		};
 	}
@@ -357,8 +427,9 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 		});
 	return {
 		book,
-		edition:
-			rows === openings[game]
+		edition: independent
+			? 'Personal expedition · self-assessed'
+			: rows === openings[game]
 				? game === 'en_da'
 					? 'Opening journey'
 					: 'Vocabulary practice'

@@ -1,7 +1,8 @@
 <script>
-	let { task, submit, busy, personal=false } = $props();
+	let { task, submit, busy, personal = false } = $props();
 	let records = $state(Array.from({ length: task.requiredRecords || 0 }, () => ({})));
 	let response = $state('');
+	let comparing = $state(false);
 </script>
 
 {#if task.prompt}<p>{task.prompt}</p>{/if}
@@ -12,6 +13,10 @@
 <form
 	onsubmit={(e) => {
 		e.preventDefault();
+		if (task.independent) {
+			comparing = true;
+			return;
+		}
 		submit({ records: $state.snapshot(records), response });
 	}}
 >
@@ -34,15 +39,36 @@
 			maxlength="5000"
 			bind:value={response}></textarea>
 	</label>
-	{#if personal}
-	<p>Save your own finding and compare it with the checklist. This exercise is ungraded.</p>
-	<button disabled={busy}>Save finding</button>
+	{#if task.independent}
+		{#if !comparing}
+			<button disabled={busy}>Compare my finding</button>
+		{:else}
+			<p>Check your finding against every point. Either choice uses one attempt.</p>
+			<ul>
+				{#each task.rubric as criterion}<li>{criterion}</li>{/each}
+			</ul>
+			{#each [true, false] as metCriteria}
+				<button
+					type="button"
+					disabled={busy}
+					onclick={(e) => {
+						if (e.currentTarget.form.reportValidity())
+							submit({ records: $state.snapshot(records), response, metCriteria });
+					}}
+				>
+					{metCriteria ? 'Meets all points · advance' : 'Needs work · return later'}
+				</button>
+			{/each}
+		{/if}
+	{:else if personal}
+		<p>Save your own finding and compare it with the checklist. This exercise is ungraded.</p>
+		<button disabled={busy}>Save finding</button>
 	{:else}
-	<p>
-		Use permitted material only. Submission uses one daily case. Your finding is reviewed before it
-		earns credit.
-	</p>
-	<button disabled={busy}>Submit for review</button>
+		<p>
+			Use permitted material only. Submission uses one daily case. Your finding is reviewed before
+			it earns credit.
+		</p>
+		<button disabled={busy}>Submit for review</button>
 	{/if}
 </form>
 
