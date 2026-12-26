@@ -49,6 +49,11 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 		const runs = Object.entries(profile.runs).map(([id, r]) => ({
 			game: id,
 			id: r.id,
+			round: Math.min(r.round+1,r.sizes.length),
+			rounds:r.sizes.length,
+			returning:Object.keys(r.missed).length,
+			daily:allowance(id,access),
+			finished:r.completed,
 			passed: r.passed.length,
 			active: allowed(profile, id, access),
 			protected: !!r.protected,
@@ -61,6 +66,7 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 				passed: 0,
 				remaining: remaining(profile, 'en_da', access, day)
 			});
+		for(const id of access.permanent)if(!runs.some(r=>r.game===id))runs.push({game:id,active:true,passed:0,remaining:remaining(profile,id,access,day),daily:allowance(id,access)});
 		return { access, runs, totals, ready: Object.keys(inventory), forSale: forSale(env) };
 	}
 	if (!name) throw Error('Sign in first.');
@@ -147,8 +153,13 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 	if (row?.active_session && row.active_session !== sid && now - row.touched < 90000)
 		throw Error('Another device has an active journey. Close it and wait 90 seconds.');
 	if (action === 'deselect') {
-		if (game !== 'en_da') throw Error('Invalid selection');
-		deselect(profile, access);
+		if (game==='en_da')deselect(profile, access);
+		else {
+			const current=profile.runs[game];
+			if(!current||current.id!==b.expectedRun||access.permanent.includes(game)||!allowed(profile,game,access))throw Error('Refresh your journeys.');
+			profile.slots=profile.slots.filter(id=>id!==game);
+			if(access.plan==='free'&&!current.protected)delete profile.runs[game];
+		}
 		const result = row
 			? await query(
 					'UPDATE field_profiles SET revision=revision+1,body=? WHERE name=? AND revision=?',
@@ -387,7 +398,7 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 		};
 	}
 	const rev = row?.revision || 0;
-	const session = action === 'leave' ? null : sid;
+	const session = action === 'leave'||b.selectOnly ? null : sid;
 	const update = row
 		? query(
 				'UPDATE field_profiles SET revision=revision+1,body=?,active_session=?,touched=? WHERE name=? AND revision=?',

@@ -46,12 +46,16 @@
 			{#if atlas?.access.portal}<button onclick={() => buy(null)}>Manage subscription</button>{/if}
 		</p>{/if}
 	{#if atlas?.forSale}
+		<details>
+			<summary>Permanent purchases only · {picked.length} selected</summary>
+			<p>Choose three or six pairs for checkout. The all-nine bundle includes every pair. Manage your active journeys in <a href="/journeys">My journeys</a>.</p>
 		<fieldset>
-			<legend>For a permanent bundle, choose three or six pairs, or unlock all nine below.</legend>
+			<legend>Choose permanent ownership</legend>
 			{#each games.slice(1) as g}<label>
 					<input type="checkbox" value={g[0]} bind:group={picked} />{g[1]}
 				</label>{/each}
 		</fieldset>
+		</details>
 	{/if}
 	<div class="plans">
 		{#each plans as plan}
@@ -70,7 +74,7 @@
 							: plan.slots + ' specialist pairs + English–Danish'}<br />{plan.daily} daily attempts per
 					{plan.amount && !plan.interval ? 'purchased ' : ''}pair
 				</p>
-				{#if plan.amount && atlas?.forSale}<button disabled={working} onclick={() => buy(plan)}>
+				{#if plan.amount && atlas?.forSale}<button disabled={working} onclick={() => {if(!plan.interval&&plan.slots!==9&&picked.length!==plan.slots){const picker=document.querySelector('#plans details');picker.open=true;picker.scrollIntoView();message='Select '+plan.slots+' pairs for this bundle.';return}buy(plan)}}>
 						Choose {plan.name}
 					</button>{/if}
 			</article>
@@ -85,6 +89,9 @@
 </section>
 
 <style>
+	details{padding:16px;background:#fffaf0;border:1px solid #d6c6ab;border-radius:14px}
+	summary{cursor:pointer;font-weight:bold}
+	fieldset{border:0}
 	section {
 		margin: 54px auto 16px;
 		padding: 32px 0;

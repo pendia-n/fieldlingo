@@ -2,6 +2,14 @@
 	import { page } from '$app/state';
 	import { pushState } from '$app/navigation';
 	import Plans from '#lib/Plans.svelte';
+	import Security from '#lib/Security.svelte';
+	let journalFirst=$state(false);
+	let dashboard=$derived(user && atlas && ['/', '/journeys','/account','/atlas'].includes(page.url.pathname));
+	let selected=$derived(atlas?.runs.filter(r=>r.active)??[]);
+	async function drop(r){
+		if(!confirm(atlas.access.plan==='free'&&!r.protected?'Remove this journey and reset its progress permanently?':'Remove this journey? Your progress will be saved.'))return;
+		try{await api('deselect',{game:r.game,expectedRun:r.id});await reloadAtlas()}catch(e){error=e.message}
+	}
 	import World from '#lib/World.svelte';
 	let initial = $state(null);
 	let writingDirty = false;
@@ -25,7 +33,7 @@
 			error = 'Could not refresh campaign access.';
 		}
 	}
-	async function startCampaign(g, replace) {
+	async function startCampaign(g, replace, selectOnly=false,journal=false) {
 		if (!user) return open('login');
 		if (busy) return;
 		busy = true;
@@ -46,9 +54,14 @@
 				return;
 			initial = await api('activate', {
 				game: g[0],
+				selectOnly,
 				replace: replace?.game,
 				expectedRun: replace?.id
 			});
+			replacement=null;
+			error='';
+			if(selectOnly){await reloadAtlas();window.scrollTo(0,0);return}
+			journalFirst=journal;
 			active = g;
 			if (location.pathname != '/journey/' + g[0]) pushState('/journey/' + g[0], {});
 			status = 'Online';
@@ -56,7 +69,7 @@
 			error = '';
 			if (!localStorage.getItem('fl-muted')) audio.play().catch(() => {});
 		} catch (e) {
-			if (e.message.includes('Confirm the exact')) replacement = g;
+			if (e.message.includes('Confirm the exact')) {replacement = g;setTimeout(()=>document.getElementById('replace')?.scrollIntoView(),0)}
 			else error = e.message;
 		} finally {
 			busy = false;
@@ -141,7 +154,7 @@
 			user = r.name;
 			await reloadAtlas();
 			dialog.close();
-			if (['/login', '/signup'].includes(location.pathname)) pushState('/atlas', {});
+			if (['/login', '/signup','/forgot-password'].includes(location.pathname)) location.assign('/journeys');
 			pwd = '';
 			auth = '';
 		} catch (e) {
@@ -218,6 +231,7 @@
 					)
 						startCampaign(wanted);
 					else if (wanted && !user) open('login');
+					if(!user&&['/account','/journeys'].includes(location.pathname))open('login');
 					if (!user && ['/login', '/signup'].includes(location.pathname))
 						open(location.pathname.slice(1));
 				});
@@ -264,14 +278,14 @@
 			{@render controls()}
 		</div>
 		{#if error}<div role="alert">{error}</div>{/if}
-		<World game={active[0]} {initial} {api} onDirty={(value) => (writingDirty = value)} />
+		<World game={active[0]} {initial} {api} {journalFirst} onDirty={(value) => (writingDirty = value)} />
 	</div>
 {:else}
 	<main>
 		<header>
 			<img alt="" src="/fieldlingo.svg" />Fieldlingo
 			<nav>
-				{#if user}<span>{user}</span><button onclick={logout}>Sign out</button>{:else}
+				{#if user}<a href="/account">{user} · Profile</a><button onclick={logout}>Sign out</button>{:else}
 					<button disabled={!ready} onclick={() => open('login')}>Sign in</button><button
 						class="ink"
 						disabled={!ready}
@@ -292,15 +306,44 @@
 			</a>　<a style="color:inherit" href="https://jothable.online">Write on Jothable ↗</a>
 		</aside>
 		<div class="atlasTools">
+			{#if user}<a href="/journeys">My journeys</a>{/if}
 			<a href="/atlas">Atlas</a><a href="/plans">Plans &amp; pricing</a><a href="/guide">
 				How to play
 			</a>
 			<div class="bar soundtrack"><small>Fieldlingo music</small>{@render controls()}</div>
 		</div>
-		{#if page.url.pathname !== '/plans'}
+		{#if page.url.pathname==='/forgot-password'}
+			<Security {api} {user}/>
+		{:else if page.url.pathname !== '/plans'}
+			{#if dashboard}
+				<small>FIELDLINGO · {atlas.access.plan==='free'&&atlas.access.permanent.length?'PERMANENT':atlas.access.plan.toUpperCase()} {atlas.access.plan!=='free'&&atlas.access.permanent.length?' + PERMANENT':''}</small>
+				<h1>{page.url.pathname==='/account'?'Your profile':'My journeys'}</h1>
+				<p>{user} · {selected.length} active · {selected.reduce((sum,r)=>sum+r.passed,0)} cases solved · {selected.reduce((sum,r)=>sum+r.remaining,0)} attempts left across active pairs today</p>
+				<p>{atlas.access.plan==='annual'?9:atlas.access.plan==='monthly'?7:4} selectable slots · {atlas.access.permanent.length} permanently owned · Daily reset 00:05 UTC+3</p>
+				{#if page.url.pathname==='/account'}<Security {api} {user}/>{/if}
+				<div class="grid">
+				{#each selected as r}
+					{@const g=games.find(x=>x[0]===r.game)}
+					{@const total=atlas.totals[r.game]}
+					<article class="journey">
+					 <img src={'/'+r.game+'.jpg'} alt=""/>
+					 <div><small>{g[1]} {atlas.access.permanent.includes(r.game)?'· Owned':''}</small>
+					 <h3>{g[2]}</h3>
+					 <progress value={r.passed} max={total}></progress>
+					 <p>{r.passed}/{total} · {Math.floor(r.passed*100/total)}% · {r.finished?'Complete':'Round '+(r.round||1)+(r.rounds?' of '+r.rounds:'')}</p>
+					 <p>{r.remaining}/{r.daily??(atlas.access.plan==='free'?3:5)} left today · {r.returning??0} to revisit</p>
+					 <button class="ink" disabled={busy} onclick={()=>startCampaign(g)}>{r.passed?'Continue':'Start'}</button>
+					 <button disabled={busy} onclick={()=>startCampaign(g,null,false,true)}>Journal</button>
+					 {#if !atlas.access.permanent.includes(r.game)&&(r.game!=='en_da'||atlas.access.plan!=='free'||atlas.access.permanent.length)}
+					  <button disabled={busy} onclick={()=>drop(r)}>Deselect</button>
+					 {/if}</div>
+					</article>
+				{/each}
+				</div>
+			{/if}
 			<section>
 				<small>FIELD NOTES　/　01 — 10</small>
-				<h1>Choose your journey</h1>
+				{#if dashboard}<h2>Available journeys</h2>{:else}<h1>Choose your journey</h1>{/if}
 				{#each games.filter((g) => page.url.pathname === '/journey/' + g[0]) as requested}
 					<section class="direct">
 						<strong>{requested[1]} · {requested[2]}</strong>
@@ -330,10 +373,10 @@
 			</section>
 			{#if error && !auth}<p role="alert">{error}</p>{/if}
 			{#if replacement}
-				<section>
+				<section id="replace">
 					<h2>Which campaign should {replacement[1]} replace?</h2>
 					{#each atlas.runs.filter((r) => r.active && (r.game !== 'en_da' || atlas.access.plan !== 'free') && !atlas.access.permanent.includes(r.game)) as r}
-						<button onclick={() => startCampaign(replacement, r)}>
+						<button onclick={() => startCampaign(replacement, r,true)}>
 							{games.find((x) => x[0] === r.game)[1]} · {r.passed} passed
 						</button>
 					{/each}
@@ -341,8 +384,8 @@
 				</section>
 			{/if}
 			<div class="grid">
-				{#each games as game, i}
-					<button class="card" disabled={!ready || busy} onclick={() => startCampaign(game)}>
+				{#each games.filter(g=>!dashboard||!selected.some(r=>r.game===g[0])) as game, i}
+					<button class="card" disabled={!ready || busy} onclick={() => startCampaign(game,null,!!dashboard)}>
 						<img src={'/' + game[0] + '.jpg'} alt="" /><small>
 							{String(i + 1).padStart(2, '0')}　{game[1]}
 						</small><strong>
@@ -357,14 +400,14 @@
 									? run.passed + ' solved · ' + run.remaining + ' left today'
 									: atlas.access.permanent.includes(game[0])
 										? 'Owned · Play'
-										: 'Select pair'}
+										: run?.passed?'Resume · '+run.passed+' solved':'+ Select pair'}
 							{:else}Sign in to play{/if}
 						</span>
 					</button>
 				{/each}
 			</div>
 		{/if}
-		<Plans {games} {atlas} {user} {api} signin={() => open('login')} />
+		{#if page.url.pathname==='/plans'||(!user&&page.url.pathname==='/')}<Plans {games} {atlas} {user} {api} signin={() => open('login')} />{/if}
 		<footer>
 			Fieldlingo · Language adventures <a href="https://jothable.online">Jothable</a><a
 				href="https://neu.jothable.online"
@@ -435,10 +478,18 @@
 		>
 			{auth === 'signup' ? 'Create account' : 'Sign in'}
 		</button>
+		{#if auth==='login'}<p><a href="/forgot-password">Forgot password?</a></p>{#if page.url.searchParams.has('changed')}<p>Password changed. Sign in again.</p>{/if}{/if}
 	</form>
 </dialog>
 
 <style>
+	.journey{background:#fffcf3;border:1px solid #d6c6ab;border-radius:18px;overflow:hidden}
+	.journey img{display:block;width:100%;aspect-ratio:1.9;object-fit:cover}
+	.journey div{padding:16px}
+	.journey h3{margin:8px 0;font:700 23px Georgia}
+	.journey p{font-size:14px;line-height:1.4;margin:8px 0}
+	.journey progress{accent-color:#27634c;width:100%;height:12px}
+	.journey button{padding:9px;margin:2px;font-size:14px}
 	:global(body) {
 		margin: 0;
 		background: #f8f2e3;

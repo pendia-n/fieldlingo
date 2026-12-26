@@ -5,7 +5,7 @@
 	import Recall from './Recall.svelte';
 	import Practice from './Practice.svelte';
 	import { suggestedReading } from './reading/index.js';
-	let { game, initial, api, onDirty } = $props();
+	let { game, initial, api, onDirty, journalFirst=false } = $props();
 	const modules = import.meta.glob('./art/*.js');
 	let state = $derived(snapshot ?? initial),
 		snapshot = $state(null),
@@ -239,6 +239,7 @@
 				art = m;
 				view = m.paintWorld(cv, physics);
 				place();
+				if(journalFirst)panel='book';
 				frame(performance.now());
 			})
 			.catch((e) => {
