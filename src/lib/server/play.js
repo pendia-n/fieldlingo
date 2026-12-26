@@ -5,6 +5,7 @@ const library = { ...openings, ...catalog.cases };
 export const gameDay = (now) => new Date(now + 175 * 60000).toISOString().slice(0, 10);
 import { timeline } from './story.js';
 import { evidenceCard, evidenceResponse } from './evidence.js';
+import {practice} from './practice.js';
 import { validReading } from '../reading/index.js';
 import {
 	newProfile,
@@ -62,6 +63,10 @@ export async function play(env, name, sid, b, inventory = library, now = Date.no
 		return { url };
 	}
 	if (!pairs.includes(game) || !inventory[game]) throw Error('This campaign is under review.');
+	if(action==='practice'){
+		if(!profile.runs[game]||!allowed(profile,game,access))throw Error('Select this campaign first.');
+		return practice(query,name,game,b,now);
+	}
 	if (action === 'writing' || action === 'saveWriting') {
 		if (!profile.runs[game] || !allowed(profile, game, access))
 			throw Error('Select this campaign first.');

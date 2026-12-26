@@ -1,0 +1,99 @@
+{
+  "en_da": {},
+  "we_ir": {
+    "S01": "https://www.gov.wales/welsh-language-corpora-and-standardisation",
+    "S02": "https://www.gov.wales/welsh-language-dictionaries-and-thesaurus",
+    "S03": "https://corcencc.org/",
+    "S04": "https://www.teanglann.ie/en/_about",
+    "S05": "https://www.corpas.ie/en/",
+    "S06": "https://www.asnc.cam.ac.uk/currentstudents/irish/resources.htm",
+    "S07": "https://www.open.edu/openlearn/languages/welsh/the-celtic-origins-the-welsh-language",
+    "S08": "https://archives.library.wales/index.php/irish-language-comparison-with-welsh-language-1797-nlw-ms-144c-glossaries-vocabularies-etc?sort=date&sf_culture=en&sortDir=asc",
+    "S09": "https://www.teanglann.ie/en/fuaim/",
+    "S10": "https://www.bbc.co.uk/bitesize/guides/zsv8wmn/revision/1"
+  },
+  "he_la": {
+    "HARVARD-LADINO": "https://cjs.fas.harvard.edu/academics/languages/ladino/",
+    "COLUMBIA-JEWISH-LANGUAGES": "https://guides.library.columbia.edu/c.php?g=201082&p=2201364",
+    "UW-SEPHARDIC-DIGITAL": "https://jewishstudies.washington.edu/sephardic-studies/sephardic-studies-digital-library-museum/",
+    "UW-SEPHARDIC-ARCHIVE": "https://content.lib.washington.edu/sephardicweb/index.html",
+    "ACADEMY-HISTORICAL-DICTIONARY": "https://eng.hebrew-academy.org.il/our-work/historical-dictionary-project/",
+    "ACADEMY-ONLINE-RESOURCES": "https://eng.hebrew-academy.org.il/our-work/online-resources/",
+    "NYPL-LADINO-ONLINE": "https://www.nypl.org/blog/2020/06/01/explore-ladino-language-online",
+    "YIVO-LADINO-COLLECTION": "https://yivo.org/Ladino-Collection",
+    "HUJI-SPOKEN-HEBREW": "https://en-digitalhumanities.huji.ac.il/hcsh-huji-corpus-spoken-hebrew",
+    "ACADEMY-MISSION": "https://eng.hebrew-academy.org.il/about-us/mission-and-vision/"
+  },
+  "ic_on": {
+    "university-iceland-programme": "https://english.hi.is/viking-and-medieval-norse-studies/ma",
+    "cambridge-old-norse-texts": "https://www.asnc.cam.ac.uk/spokenword/texts_on.php",
+    "cambridge-old-norse-grammar": "https://www.asnc.cam.ac.uk/spokenword/grammar_on.php",
+    "menota-archive": "https://www.menota.org/EN_forside.xhtml",
+    "arni-language": "https://www.arnastofnun.is/en/language",
+    "icelandic-morphology": "https://bin.arnastofnun.is/DMII/",
+    "old-icelandic-verbs": "https://langeslag.uni-goettingen.de/verbs/",
+    "icelandic-english-dictionary": "https://enska.arnastofnun.is/en/",
+    "icelandic-saga-database": "https://sagadb.org/",
+    "morphological-continuity": "https://iris.hi.is/en/publications/old-icelandic-and-modern-icelandic-the-morphological-continuity/"
+  },
+  "ca_ba": {
+    "S1": "https://llengua.gencat.cat/en/el-catala/origens-i-historia/index.html",
+    "S2": "https://geiec.iec.cat/",
+    "S3": "https://www.euskaltzaindia.eus/index.php?option=com_argitalpenak&Itemid=2051&view=katalogoa&lang=en&edukia=fitxa&argitalpena_id=741",
+    "S4": "https://journals.linguisticsociety.org/proceedings/index.php/BLS/article/download/3900/3629/5164",
+    "S5": "https://www.euskaltzaindia.eus/en/euskaltzaindia/organizational-chart/research-section/442-dialectology/7007-linguistic-atlas-basque-geographic-varieties-spoken-basque-thesaurus-project",
+    "S6": "https://www.ehu.eus/documents/2430735/0/A-brief-grammar-of-euskara.pdf",
+    "S7": "https://www.ehu.eus/en/web/eins/egungo-testuen-corpusa-etc-",
+    "S8": "https://ahotsak.eus/english/",
+    "S9": "https://diposit.ub.edu/dspace/handle/2445/11588"
+  },
+  "es_na": {
+    "e-fundamento": "https://www.akademio-de-esperanto.org/fundamento/gramatiko_angla.html",
+    "e-esperanto-net": "https://esperanto.net/en/esperanto-the-international-language/",
+    "n-talking-dictionary": "https://talkingdictionary.swarthmore.edu/navajo/",
+    "n-unm-sound-profile": "https://navajo.unm.edu/dinesound/html/",
+    "n-unm-books": "https://navajo.unm.edu/books/"
+  },
+  "fa_op": {
+    "UTX-OP": "https://lrc.la.utexas.edu/eieol/aveol/70",
+    "IRANICA-CUN": "https://www.iranicaonline.org/articles/cuneiform-script/",
+    "CAMBRIDGE-OP": "https://www.cambridge.org/core/books/ancient-persian/transformation-of-old-persian/129A73FCA1D0F7CA7455D0FCEDE2DAC6",
+    "UCSB-HISTORY": "https://persian.religion.ucsb.edu/home/history-of-persian/",
+    "UCHI-PERSIAN": "https://cmes.uchicago.edu/department/center-for-middle-eastern-studies/persian-language-resources",
+    "UTX-FARSI": "https://www.laits.utexas.edu/persian_teaching_resources/"
+  },
+  "de_co": {
+    "oxford-demotic": "https://www.ames.ox.ac.uk/demotic",
+    "uchicago-demotic-dictionary": "https://isac.uchicago.edu/research-projects/chicago-demotic-dictionary",
+    "coptic-scriptorium": "https://data.copticscriptorium.org/",
+    "satzinger-2017": "https://lockwoodonlinejournals.com/index.php/jcscs/article/view/135",
+    "mnamon-coptic": "https://mnamon.sns.it/index.php?page=Risorse&id=5&lang=en",
+    "uchicago-egyptian-program": "https://mes.uchicago.edu/languages/ancient-egyptian-language-program",
+    "oxford-egyptian": "https://www.ames.ox.ac.uk/egyptian",
+    "demotic-org": "https://www.demotic.org/",
+    "neh-coptic": "https://www.neh.gov/article/coptic-language-manuscripts",
+    "besa-aphthonia": "https://data.copticscriptorium.org/texts/besa_letters/to-aphthonia/analytic",
+    "sahidic-ruth": "https://data.copticscriptorium.org/texts/sahidicruth/",
+    "isac-demotic-ostraca": "https://isac.uchicago.edu/research/projects/isac-museum-demotic-ostraca-online"
+  },
+  "at_ko": {
+    "S1": "https://ccat.sas.upenn.edu/~jtreat/koine/classical.html",
+    "S2": "https://langcult.uccs.edu/programs/ancient-greek-latin/faq",
+    "S3": "https://www.cambridge.org/core/journals/classical-quarterly/article/varieties-of-greek-disorder-and-continuity/E21E52A41F9B13193A71A2D7DD0763C5",
+    "S4": "https://resolve.cambridge.org/core/services/aop-cambridge-core/content/view/DCA558342886E43CECE2EA6806B507BC/9780511486814c2_p14-49_CBO.pdf/attic-greek.pdf",
+    "S5": "https://guides.library.harvard.edu/interlibros/papyrology",
+    "S6": "https://theswissbay.ch/pdf/Books/Linguistics/Mega%20linguistics%20pack/Indo-European/Hellenic/Koine%20Greek%3B%20A%20Grammar%20of%20the%20Greek%20Papyri%20of%20the%20Roman%20and%20Byzantine%20Periods%20-%20Vol%20I%20%28Gignac%29.pdf",
+    "S7": "https://content.ucpress.edu/chapters/5647001.ch01.pdf",
+    "S8": "https://guides.lib.cua.edu/c.php?g=590082&p=4080750",
+    "S9": "https://www.cambridge.org/core/journals/cambridge-classical-journal/article/sound-of-attic-the-fabric-of-linguistic-imitation-in-greek-imperial-texts/339CD76AF8B6D68A99FD96443FB5F404"
+  },
+  "ak_su": {
+    "S1": "https://oracc.museum.upenn.edu/dcclt/intro/lexical_intro.html",
+    "S2": "https://cdli.earth/P218303",
+    "S3": "https://cdli.earth/P227771",
+    "S4": "https://www.metmuseum.org/art/collection/search/321878",
+    "S5": "https://www.ames.ox.ac.uk/akkadian",
+    "S6": "https://mnamon.sns.it/index.php?id=39&lang=en&page=Risorse",
+    "S7": "https://cdli.earth/articles/cdlj/2011-1.pdf"
+  }
+}

@@ -1,5 +1,5 @@
 <script>
-	let { task, submit, busy } = $props();
+	let { task, submit, busy, personal=false } = $props();
 	let records = $state(Array.from({ length: task.requiredRecords || 0 }, () => ({})));
 	let response = $state('');
 </script>
@@ -34,11 +34,16 @@
 			maxlength="5000"
 			bind:value={response}></textarea>
 	</label>
+	{#if personal}
+	<p>Save your own finding and compare it with the checklist. This exercise is ungraded.</p>
+	<button disabled={busy}>Save finding</button>
+	{:else}
 	<p>
 		Use permitted material only. Submission uses one daily case. Your finding is reviewed before it
 		earns credit.
 	</p>
 	<button disabled={busy}>Submit for review</button>
+	{/if}
 </form>
 
 <style>

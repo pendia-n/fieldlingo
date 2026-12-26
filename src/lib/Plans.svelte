@@ -33,8 +33,7 @@
 		{:else}
 			English–Danish includes 15 opening clues.
 		{/if}
-		Each specialist journey currently includes 15 vocabulary practice clues. These do not count toward
-		the 555 research cases per pair, which are still under review.
+		Each specialist pair includes 15 vocabulary clues and a private workbook of 555 original research exercises. Open the journal to practise. Independent findings earn no campaign credit.
 		{#if atlas && !atlas.forSale}Checkout is currently unavailable.{/if}
 	</p>
 	{#if user && atlas}<p>

@@ -1,3 +1,8 @@
+CREATE TABLE IF NOT EXISTS field_practice (
+ name TEXT NOT NULL REFERENCES players(name) ON DELETE CASCADE,
+ game TEXT NOT NULL, case_id TEXT NOT NULL, response TEXT NOT NULL,
+ completed INTEGER NOT NULL, updated INTEGER NOT NULL, PRIMARY KEY(name,game,case_id)
+);
 CREATE TABLE IF NOT EXISTS field_editorial(id TEXT PRIMARY KEY, game TEXT NOT NULL, position INTEGER NOT NULL, draft TEXT NOT NULL, approval TEXT, UNIQUE(game,position));
 CREATE INDEX IF NOT EXISTS field_editorial_game ON field_editorial(game,position);
 CREATE TABLE IF NOT EXISTS field_profiles(

@@ -3,6 +3,7 @@
 	import ReadingDesk from './ReadingDesk.svelte';
 	import SourceTask from './SourceTask.svelte';
 	import Recall from './Recall.svelte';
+	import Practice from './Practice.svelte';
 	import { suggestedReading } from './reading/index.js';
 	let { game, initial, api, onDirty } = $props();
 	const modules = import.meta.glob('./art/*.js');
@@ -323,12 +324,14 @@
 	{#if panel}
 		<div class="veil">
 			<section>
-				{#if portrait && !['reading', 'recall'].includes(panel)}<img src={portrait} alt="" />{/if}
+				{#if portrait && !['reading', 'recall','practice'].includes(panel)}<img src={portrait} alt="" />{/if}
 				<div class="body">
 					<small>
 						Round {state.round} / {state.rounds} · {state.success} / {state.required} clues
 					</small>
-					{#if panel === 'reading'}
+					{#if panel === 'practice'}
+						<Practice {game} {api} back={close}/>
+					{:else if panel === 'reading'}
 						<ReadingDesk
 							{api}
 							{game}
@@ -355,6 +358,7 @@
 						>
 							Find {task.location} →
 						</button>
+						<button onclick={()=>panel='practice'}>Open all {game==='en_da'?222:555} practice cases</button>
 					{:else if panel === 'case' && task}
 						<h2 dir="auto">{task.question}</h2>
 						<p>{task.scene?.context || ''}</p>
@@ -412,6 +416,7 @@
 							</p>
 							<button onclick={() => send('journey')}>Refresh</button>{/if}
 						<button onclick={close}>Explore</button>
+						<button onclick={()=>panel='practice'}>Open all {game==='en_da'?222:555} practice cases</button>
 						<button onclick={() => readFrom('book')}>Reading desk</button>
 						{#if stops.length > 1}
 							<details>

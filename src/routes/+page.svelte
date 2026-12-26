@@ -350,7 +350,7 @@
 						</strong>
 						<span class="trail">
 							{atlas?.totals?.[game[0]] ?? 15}
-							{game[0] !== 'en_da' && atlas?.totals?.[game[0]] !== 555 ? 'practice clues' : 'clues'} ·
+							{game[0] !== 'en_da' && atlas?.totals?.[game[0]] !== 555 ? 'clues + 555 workbook cases' : 'clues'} ·
 							{#if user && atlas}
 								{@const run = atlas.runs.find((r) => r.game === game[0])}
 								{run?.active
